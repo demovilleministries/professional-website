@@ -379,7 +379,12 @@ const PAYPAL_CLIENT_ID = "BAAROz6W6JJjGDpimYNwAeSXjRi7sZHSu1ehsmQOqvzUzvNXsknsxH
    server instead. Shape: { code, kind: "percent"|"dollars", amount,
    expires: "YYYY-MM-DD" or "", limit: number or 0 for none }.
    `uses` is counted in this visitor's browser only — the real limit is
-   enforced on the store app's server. */
+   enforced on the store app's server. OWNER-ONLY codes (like the
+   owner's free test code) NEVER go in this list: a code in this page is
+   a code anyone can read, so a free one here would let everyone check
+   out free. When a code isn't found, findCoupon says plainly that it
+   isn't accepted on the live site and that owner test codes work in
+   the store app — keep that message on every snapshot refresh. */
 const COUPONS = [
   /* No coupons are live on this site yet. The owner adds the first one
      from chat, and it is published here with the next snapshot. */
@@ -556,7 +561,7 @@ function couponDiscount(subtotal){
 }
 function findCoupon(code){
   const c = COUPONS.find(x => x.code.toUpperCase() === code.toUpperCase());
-  if (!c) return { error: "That coupon code isn't one of ours — check the spelling and try again." };
+  if (!c) return { error: "That code isn't accepted on this live site. Codes are checked right in this page, so only codes published here work here. If that's the store owner's test code, it works in the store app instead — private codes are kept there on purpose, never in this page where anyone could read them." };
   if (c.expires && new Date(c.expires + "T23:59:59") < new Date()) return { error: "That coupon has expired." };
   if (c.limit && (parseInt(localStorage.getItem("coupon-uses-" + c.code) || "0", 10) >= c.limit)) return { error: "That coupon has reached its limit and can't be used again." };
   return { coupon: c };
