@@ -280,7 +280,7 @@
       <h3 style="margin:.2rem 0 1rem">5 · Purchase</h3>
       <div class="grid2">
         <div class="field"><label for="f-buyer">Your name</label><input type="text" id="f-buyer" maxlength="60" placeholder="John Miller"></div>
-        <div class="field"><label for="f-email">Your email</label><input type="email" id="f-email" maxlength="80" placeholder="pastor@yourchurch.com"><p class="hint">This email becomes the registered administrator — the church's email or your own, your choice. Your license key and sign-in go here.</p></div>
+        <div class="field"><label for="f-email">Your email</label><input type="email" id="f-email" maxlength="80" placeholder="pastor@yourchurch.com"><p class="hint">Required — your website is delivered to this email, and we keep it on file so we can help you with your website. Use the church's email or your own personal one, your choice. When you first open your website, you'll create your administrator login with this same email, set your password and your rules, and start editing. You can add up to 9 more administrators later (10 total).</p></div>
       </div>
       <div class="totals" id="totalsBox"></div>
       <div class="field" style="margin-top:1rem">
@@ -295,8 +295,8 @@
       <label class="check" style="margin-top:1rem"><input type="checkbox" id="f-terms" onchange="renderPayButtons()">
         <span><span class="t">I agree to the <button type="button" style="background:none;border:none;color:var(--accent);font-weight:700;text-decoration:underline;padding:0" onclick="openOverlay('termsOverlay')">Terms &amp; Conditions</button></span><br><span class="d">What I'm buying, what stays mine, how domains and the hosted subdomain work, how subscriptions bill and cancel, and the refund promise. Written in plain words.</span></span></label>
       <p class="alert" id="buildError" role="alert" hidden></p>
-      <p class="small" style="font-weight:700;margin:1rem 0 .25rem">Pay — three ways, one place</p>
-      <p class="small muted" style="margin:0 0 .75rem">Pay with <strong>PayPal</strong>, with <strong>Apple Pay</strong> (on an iPhone it can pay straight from your Apple Cash balance), or by <strong>card</strong>. Whichever you pick, the money goes straight into the store's PayPal account — automatically.</p>
+      <p class="small" id="payHead" style="font-weight:700;margin:1rem 0 .25rem">Pay — three ways, one place</p>
+      <p class="small muted" id="payBlurb" style="margin:0 0 .75rem">Pay with <strong>PayPal</strong>, with <strong>Apple Pay</strong> (on an iPhone it can pay straight from your Apple Cash balance), or by <strong>card</strong>. Whichever you pick, the money goes straight into the store's PayPal account — automatically.</p>
       <div id="paypalButtons"></div>
       <p class="small muted" id="payHint">Fill in your name and email above and tick the Terms box — the pay buttons appear right here.</p>
       <div style="display:flex;gap:.5rem;margin-top:1rem">
@@ -683,12 +683,27 @@ function maybeRenderBuildButtons(force){
   const host = document.getElementById("paypalButtons");
   const hint = document.getElementById("payHint");
   const err = document.getElementById("buildError");
+  const head = document.getElementById("payHead");
+  const blurb = document.getElementById("payBlurb");
   if (!buildDetailsReady()) {
     host.innerHTML = ""; buildButtonsRendered = false;
     hint.hidden = false;
+    head.textContent = "Pay — three ways, one place"; blurb.hidden = false;
     return;
   }
   hint.hidden = true;
+  if (buildTotals().total === 0) {
+    // A coupon covers the whole price — PayPal can't take a $0 order, so
+    // the purchase completes right here, exactly like the store app.
+    buildButtonsRendered = false;
+    head.textContent = "Nothing to pay today";
+    blurb.hidden = true;
+    host.innerHTML = `
+      <p style="background:#edf2e8;color:#3f5a36;border:1px solid var(--border);border-radius:12px;padding:.75rem 1rem;font-weight:600;margin:0 0 .75rem">Your coupon covers the whole price — $0.00 due today, so there's nothing for PayPal or a card to charge. Tap “Complete my purchase” below and your website is delivered to your email.</p>
+      <button type="button" class="btn btn-main" onclick="onBuildPaid()">Complete my purchase — $0.00</button>`;
+    return;
+  }
+  head.textContent = "Pay — three ways, one place"; blurb.hidden = false;
   if (buildButtonsRendered && !force) return;
   buildButtonsRendered = true;
   loadPayPal()
@@ -724,7 +739,7 @@ function onBuildPaid(){
   document.getElementById("successBox").innerHTML = `
     <p style="margin:.25rem 0">License key <strong>${key}</strong> · The Ministry Website · <strong>${money(t.total)}</strong> paid${t.monthly > 0 ? ` · then ${money(t.monthly)}/mo for your hosting plan and any subscription features` : ""}${t.discount > 0 ? ` · coupon ${esc(build.coupon.code.toUpperCase())} took ${money(t.discount)} off` : ""}.</p>
     <p style="margin:.5rem 0">Your site is <strong>live right now</strong> at <strong>${esc(addr)}</strong>${build.domainOption === "own" ? " once you put the files there — your admin shows the two DNS records, and it's usually live within the hour, 3 hours at most" : ""}.</p>
-    <p class="small muted" style="margin:.5rem 0 0">Write the license key down — it's your proof of purchase alongside your PayPal receipt. Your website files and admin sign-in are emailed to ${esc(val("f-email"))} from the store. PayPal has emailed your payment receipt too.</p>`;
+    <p class="small muted" style="margin:.5rem 0 0">Write the license key down — it's your proof of purchase alongside your PayPal receipt. <strong>Your next step:</strong> your website was delivered to <strong>${esc(val("f-email"))}</strong>, and we keep that email on file so we can help you with your site. Now open your website and create your administrator login with that same email — creating the login is what makes you the administrator. Then you set the rules (who else can sign in) and start editing. PayPal has emailed your payment receipt too.</p>`;
   gotoStep(6);
 }
 
@@ -783,8 +798,8 @@ function pickIntegration(id){
       <label class="check"><input type="checkbox" id="i-terms" onchange="renderIntButtons()">
         <span><span class="t">I agree to the <button type="button" style="background:none;border:none;color:var(--accent);font-weight:700;text-decoration:underline;padding:0" onclick="openOverlay('termsOverlay')">Terms &amp; Conditions</button></span><br><span class="d">Including how subscriptions bill and cancel, and the integration refund promise if your site can't accept one.</span></span></label>
       <p class="alert" id="i-error" role="alert" hidden></p>
-      <p class="small" style="font-weight:700;margin:1rem 0 .25rem">Pay — PayPal, Apple Pay, or card</p>
-      <p class="small muted" style="margin:0 0 .75rem">All three settle into the store's PayPal account automatically. On an iPhone, Apple Pay can pay straight from your Apple Cash balance.</p>
+      <p class="small" id="i-payHead" style="font-weight:700;margin:1rem 0 .25rem">Pay — PayPal, Apple Pay, or card</p>
+      <p class="small muted" id="i-payBlurb" style="margin:0 0 .75rem">All three settle into the store's PayPal account automatically. On an iPhone, Apple Pay can pay straight from your Apple Cash balance.</p>
       <div id="i-paypal"></div>
       <p class="small muted" id="i-hint">Fill in your church's name and email above and tick the Terms box — the pay buttons appear right here.</p>
       <div style="margin-top:1rem"><button type="button" class="btn" onclick="document.getElementById('integrationCheckout').innerHTML=''">Not now</button></div>
@@ -816,9 +831,21 @@ function renderIntButtons(){
   const host = document.getElementById("i-paypal");
   const hint = document.getElementById("i-hint");
   const err = document.getElementById("i-error");
+  const head = document.getElementById("i-payHead");
+  const blurb = document.getElementById("i-payBlurb");
   const ready = Boolean(val("i-church") && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("i-email")) && document.getElementById("i-terms").checked);
-  if (!ready) { host.innerHTML = ""; hint.hidden = false; return; }
+  if (!ready) { host.innerHTML = ""; hint.hidden = false; head.textContent = "Pay — PayPal, Apple Pay, or card"; blurb.hidden = false; return; }
   hint.hidden = true;
+  if (pickedInt.price * 100 - intDiscount() === 0) {
+    // A coupon covers the whole price — nothing for PayPal to charge.
+    head.textContent = "Nothing to pay";
+    blurb.hidden = true;
+    host.innerHTML = `
+      <p style="background:#edf2e8;color:#3f5a36;border:1px solid var(--border);border-radius:12px;padding:.75rem 1rem;font-weight:600;margin:0 0 .75rem">Your coupon covers the whole price — $0.00 due, so there's nothing for PayPal or a card to charge.</p>
+      <button type="button" class="btn btn-main" onclick="completeIntFree()">Complete — $0.00</button>`;
+    return;
+  }
+  head.textContent = "Pay — PayPal, Apple Pay, or card"; blurb.hidden = false;
   loadPayPal()
     .then(paypal => renderFundingButtons(paypal, host, () => pickedInt.price * 100 - intDiscount(), () => {
       if (intCoupon) {
@@ -828,6 +855,13 @@ function renderIntButtons(){
       document.getElementById("integrationCheckout").innerHTML = `<p class="ok-banner" role="status" style="margin-top:1.5rem">✓ ${pickedInt.name} is yours — paid ${money(pickedInt.price * 100 - intDiscount())} through PayPal. Your receipt and the setup steps are on their way to ${esc(val("i-email")) || "your email"}.</p>`;
     }, m => { err.textContent = m; err.hidden = false; }))
     .catch(e => { err.textContent = e.message; err.hidden = false; });
+}
+function completeIntFree(){
+  if (intCoupon) {
+    const k = "coupon-uses-" + intCoupon.code.toUpperCase();
+    localStorage.setItem(k, String(parseInt(localStorage.getItem(k) || "0", 10) + 1));
+  }
+  document.getElementById("integrationCheckout").innerHTML = `<p class="ok-banner" role="status" style="margin-top:1.5rem">✓ ${pickedInt.name} is yours — $0.00 today${intCoupon ? ` with coupon ${esc(intCoupon.code.toUpperCase())}` : ""}; nothing was charged. Your setup steps are on their way to ${esc(val("i-email")) || "your email"}.</p>`;
 }
 document.addEventListener("input", e => { if (e.target && ["i-church","i-email"].includes(e.target.id)) renderIntButtons(); });
 
