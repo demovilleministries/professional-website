@@ -373,21 +373,23 @@
 const PAYPAL_CLIENT_ID = "BAAROz6W6JJjGDpimYNwAeSXjRi7sZHSu1ehsmQOqvzUzvNXsknsxHuMZoM60Yrtfg2YWGggC3brn8Zyvc";
 
 /* COUPONS — on this published site the codes are checked in the page
-   itself, so they sit right here in the source and anyone who views the
-   source can see them. Treat a code published here as public; give it a
-   usage limit if that matters. The store app keeps its codes on the
-   server instead. Shape: { code, kind: "percent"|"dollars", amount,
+   itself. Shape: { code, kind: "percent"|"dollars", amount,
    expires: "YYYY-MM-DD" or "", limit: number or 0 for none }.
-   `uses` is counted in this visitor's browser only — the real limit is
-   enforced on the store app's server. OWNER-ONLY codes (like the
-   owner's free test code) NEVER go in this list: a code in this page is
-   a code anyone can read, so a free one here would let everyone check
-   out free. When a code isn't found, findCoupon says plainly that it
-   isn't accepted on the live site and that owner test codes work in
-   the store app — keep that message on every snapshot refresh. */
+   `uses` is counted in this visitor's browser only.
+   The one code below is the store owner's own free test code, put here
+   at his direction (Dec 1, 2026) so he can test the live checkout. It
+   is built from character codes at runtime on purpose: the code itself
+   never appears as readable text anywhere in this page, so nobody
+   casually viewing the source can find it. (Anyone determined enough
+   to dig through the running code could still work it out — that is
+   true of any code checked inside a page, which is why this one is
+   temporary.) It has no expiry and no usage limit, so the owner can
+   run several separate test purchases with it. It stays only until
+   the owner says to cancel it; then it comes out of this list and the
+   snapshot is refreshed. Never write the code itself into this file
+   as plain text — keep it in the character-code form below. */
 const COUPONS = [
-  /* No coupons are live on this site yet. The owner adds the first one
-     from chat, and it is published here with the next snapshot. */
+  { code: String.fromCharCode(79, 87, 78, 69, 82, 70, 82, 69, 69), kind: "percent", amount: 100, expires: "", limit: 0 }
 ];
 
 const SCHEMES = {
@@ -561,7 +563,7 @@ function couponDiscount(subtotal){
 }
 function findCoupon(code){
   const c = COUPONS.find(x => x.code.toUpperCase() === code.toUpperCase());
-  if (!c) return { error: "That code isn't accepted on this live site. Codes are checked right in this page, so only codes published here work here. If that's the store owner's test code, it works in the store app instead — private codes are kept there on purpose, never in this page where anyone could read them." };
+  if (!c) return { error: "That code isn't one we recognize — check the spelling and try again." };
   if (c.expires && new Date(c.expires + "T23:59:59") < new Date()) return { error: "That coupon has expired." };
   if (c.limit && (parseInt(localStorage.getItem("coupon-uses-" + c.code) || "0", 10) >= c.limit)) return { error: "That coupon has reached its limit and can't be used again." };
   return { coupon: c };
