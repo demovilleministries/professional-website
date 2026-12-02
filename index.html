@@ -263,11 +263,11 @@
         <p class="small" style="margin:.75rem 0 0;line-height:1.55">The same hosted address, billed once a year — two months free next to monthly. Auto-renews at $50 per year, billed every 12 months through the PayPal subscription you approve after purchase.</p>
       </div>
     </div>
-    <p class="small" style="margin:1rem 0 0;max-width:48rem;line-height:1.6"><strong>Subscription features, only if you pick them:</strong> Calendar &amp; Notifications Pack $9/mo · Member Email Sending $8/mo · Bible Reading Plan by Email $5/mo — and a few more in the Build checklist. Each is first month $0, then monthly, billed only through a PayPal subscription you approve — never charged automatically. Their PayPal plans aren't set up yet, so today they're recorded when you pick them and billed nothing; they start billing once their plans exist and you approve them. The website itself never depends on any of them. Separately, the four member services (Email Notifications $8/mo · Member Notifications $10/mo · Pastor's Blog $6/mo · Media Library $9/mo) are turned on later, from your own admin, each with its own PayPal approval — those plans are live.</p>
+    <p class="small" style="margin:1rem 0 0;max-width:48rem;line-height:1.6"><strong>Every subscription this store sells bills through a real PayPal plan you approve</strong> — never automatically, and nothing is ever recorded as a recurring charge that can't actually be collected. The subscriptions are the hosted address above and the four member services (Email Notifications $8/mo · Member Notifications $10/mo · Pastor's Blog $6/mo · Media Library $9/mo), which are turned on later, from your own admin, each with its own PayPal approval — first month $0, then billed monthly through that approval. The website itself never depends on any of them.</p>
 
     <p class="steps-line">How it works: Build it · Preview it · Buy it · It's yours — no monthly fee for the website itself.</p>
     <p style="text-align:center" class="small">Already have a website?
-      <button type="button" style="background:none;border:none;color:var(--accent);font-weight:700;text-decoration:underline;font-size:.875rem" onclick="document.getElementById('integrations').scrollIntoView()">Add tools to it — email, notifications, blog &amp; more →</button>
+      <button type="button" style="background:none;border:none;color:var(--accent);font-weight:700;text-decoration:underline;font-size:.875rem" onclick="document.getElementById('integrations').scrollIntoView()">Add tools to it — giving button, livestream page, map listings &amp; more →</button>
     </p>
   </div>
 
@@ -328,7 +328,7 @@
   <!-- ==================== INTEGRATIONS ==================== -->
   <div class="pad" id="integrations" style="padding-top:1.5rem">
     <h2 style="font-size:1.6rem;margin:0">Add tools to a website you already have</h2>
-    <p class="muted" style="margin:.25rem 0 1rem;max-width:44rem">Email tools, notification tools, blog tools, advertising tools, and one-time setups — each works with most websites, ours or anyone else's. Subscriptions run on our side; one-time setups are handed over, yours from then on.</p>
+    <p class="muted" style="margin:.25rem 0 1rem;max-width:44rem">One-time setups — a giving button, a livestream page, social links, map listings, merch printing — each works with most websites, ours or anyone else's. We set it up once and hand it over, yours from then on. (The subscription tools — email, notifications, blog, media library — live inside the admin of a website bought here, under Member Services, each billed through its own PayPal plan.)</p>
     <div id="integrationCards" class="grid2" style="gap:1rem"></div>
     <div id="integrationCheckout"></div>
   </div>
@@ -744,10 +744,7 @@ const FEATURES = [
   { id:"live", label:"Live Page", desc:"Your own page embedding your YouTube stream or linking Facebook Live.", price:29, billing:"once" },
   { id:"announcements", label:"Live Announcement Box", desc:"Cycling messages under the header on every page, edited on the site.", price:19, billing:"once" },
   { id:"products", label:"Product Page / Church Store", desc:"Your own Shop page — list products with photo, price, and description.", price:39, billing:"once" },
-  { id:"subscribers", label:"Premium subscribers (email signup)", desc:"A polished signup section for your email list.", price:29, billing:"once" },
-  { id:"calendar", label:"Calendar & Notifications Pack", desc:"A calendar page with a live countdown, plus scheduled mass text/email.", price:9, billing:"monthly" },
-  { id:"memberemail", label:"Member Email Sending", desc:"Send announcement emails to your members from your admin.", price:8, billing:"monthly" },
-  { id:"bibleplan", label:"Bible Reading Plan by Email", desc:"A year-long plan on your Sermons page; members pick daily or weekly reminders.", price:5, billing:"monthly" }
+  { id:"subscribers", label:"Premium subscribers (email signup)", desc:"A polished signup section for your email list.", price:29, billing:"once" }
 ];
 const MENU_FOR = { services:"Service Times", sermons:"Sermons", events:"Events", ministries:"Ministries", pastor:"About", giving:"Give", visit:"Plan Your Visit", contact:"Contact", live:"Live", products:"Shop", calendar:"Calendar" };
 
@@ -856,11 +853,10 @@ function findCoupon(code){
 function buildTotals(){
   const chosen = chosenFeatures();
   const once = chosen.filter(f => f.billing === "once").reduce((s,f) => s + f.price * 100, 0);
-  // Today's total is the one-time part ONLY. Recurring items are never
-  // charged today: hosting bills through the PayPal subscription the
-  // buyer approves on the purchase-complete screen (first month $0, the
-  // charge from month two), and the subscription features have no
-  // PayPal plans yet, so they are recorded and billed nothing.
+  // Today's total is the one-time part ONLY. Hosting — the one
+  // recurring charge this checkout can carry — bills through the
+  // PayPal subscription the buyer approves on the purchase-complete
+  // screen (first month $0, the charge from month two).
   const subtotal = 4900 + once;
   const discount = couponDiscount(subtotal);
   const featuresMonthly = chosen.filter(f => f.billing === "monthly").reduce((s,f) => s + f.price * 100, 0);
@@ -879,14 +875,12 @@ function renderTotals(){
   rows.push(`<div class="row grand"><span>Total today</span><strong>${money(t.total)}</strong></div>`);
   if (t.monthly > 0) {
     let line = `Then ${money(t.monthly)}/month from month two`;
-    if (t.hostingMonthly > 0 && t.featuresMonthly > 0) line += ` — ${money(t.hostingMonthly)} hosting + ${money(t.featuresMonthly)} subscription features. Hosting bills only through the PayPal subscription you approve on the next screen — first month $0, PayPal collects your payment method there, and if you don't approve it, nothing is billed for hosting. The subscription features have no PayPal plans yet, so nothing is billed for them — your choices are recorded, and they'll bill only once their plans exist and you approve them in PayPal.`;
-    else if (t.hostingMonthly > 0) line += ` for your hosting plan — billed only through the PayPal subscription you approve on the next screen: first month $0, PayPal collects your payment method there, and if you don't approve it, nothing is ever billed.`;
-    else line += ` for your subscription features — these have no PayPal plans yet, so nothing is billed for them: your choices are recorded, and they'll bill only once their plans exist and you approve them in PayPal.`;
-    line += ` Your website itself never depends on them.`;
+    if (t.hostingMonthly > 0) line += ` for your hosting plan — billed only through the PayPal subscription you approve on the next screen: first month $0, PayPal collects your payment method there, and if you don't approve it, nothing is ever billed.`;
+    line += ` Your website itself never depends on it.`;
     rows.push(`<div class="row" style="color:var(--accent);font-weight:600"><span>${line}</span></div>`);
   }
   if (build.domainOption === "subdomain" && build.hosting === "yearly") rows.push(`<div class="row" style="color:var(--accent);font-weight:600"><span>Hosting bills $50/year (first month $0) through a PayPal subscription you approve on the next screen — never automatically from this one. Nothing is emailed to you about it; the subscription lives in your PayPal account, where you can cancel it any time.</span></div>`);
-  rows.push(`<div class="row"><span style="color:var(--dim)">The design is one payment with no monthly fee. Only the hosting plan and subscription features above can ever bill again — each is labeled, and each bills only through a PayPal subscription you approve.</span></div>`);
+  rows.push(`<div class="row"><span style="color:var(--dim)">The design is one payment with no monthly fee. Only the hosting plan above can ever bill again — it is labeled, and it bills only through a PayPal subscription you approve.</span></div>`);
   document.getElementById("totalsBox").innerHTML = rows.join("");
 }
 function buildSiteData(){
@@ -900,7 +894,7 @@ function buildSiteData(){
     address: val("f-address") || DEMO.address,
     city: val("f-city") || DEMO.city,
     stateZip: val("f-statezip") || DEMO.stateZip,
-    services: [{ name: val("f-svcname") || "Sunday Morning Worship", time: val("f-svctime") || "10:45 AM" }].concat(DEMO.services.slice(1)),
+    services: (function(){ const nm = val("f-svcname") || "Sunday Morning Worship"; const tm = val("f-svctime") || "10:45 AM"; const ix = DEMO.services.findIndex(s => s.name.toLowerCase() === nm.toLowerCase()); return ix >= 0 ? DEMO.services.map((s, i) => i === ix ? { name: s.name, time: tm } : s) : [{ name: nm, time: tm }].concat(DEMO.services.slice(1)); })(),
     ministries: mins.length ? mins : DEMO.ministries
   });
   return { d, menu };
@@ -962,7 +956,6 @@ function downloadLicenseFile(key){
   ];
   if (build.domainOption === "subdomain" && build.hosting === "monthly") lines.push("Hosting: $5/month — first month $0, billed from month two, only through the PayPal subscription approved by you.");
   if (build.domainOption === "subdomain" && build.hosting === "yearly") lines.push("Hosting: $50/year — first month $0, through a PayPal subscription approved by you.");
-  if (t.featuresMonthly > 0) lines.push("Subscription features chosen: " + money(t.featuresMonthly) + "/month — these have no PayPal plans yet, so nothing is billed for them; your choices are recorded.");
   lines.push("Purchased: " + new Date().toLocaleString(), "", "Keep this file — the license key is your proof of purchase. Nothing about this purchase was emailed to you; the purchase-complete screen is the delivery.");
   downloadFile("license-key.txt", lines.join("\n"));
 }
@@ -1172,16 +1165,10 @@ function onBuildPaid(){
   const needsMonthlySub = build.domainOption === "subdomain" && build.hosting === "monthly";
   const needsYearlySub = build.domainOption === "subdomain" && build.hosting === "yearly";
   let subHtml = "";
-  if (needsMonthlySub || needsYearlySub || t.featuresMonthly > 0) {
+  if (needsMonthlySub || needsYearlySub) {
     subHtml = `<div class="subbox"><p style="margin:0;font-weight:700;font-size:1.05rem">What bills, and when</p>`;
     if (needsMonthlySub) subHtml += `<p class="small" style="margin:.5rem 0 0">Hosting for ${esc(addr)}: <strong>$5/month</strong> — first month $0.</p><div id="subMonthly" style="margin-top:.75rem;max-width:28rem"></div>`;
     if (needsYearlySub) subHtml += `<p class="small" style="margin:.5rem 0 0">Hosting for ${esc(addr)}: <strong>$50/year</strong> — first month $0.</p><div id="subYearly" style="margin-top:.75rem;max-width:28rem"></div>`;
-    if (t.featuresMonthly > 0) {
-      const feats = t.chosen.filter(f => f.billing === "monthly");
-      subHtml += `<p class="small" style="margin:.75rem 0 0;font-weight:700">Subscription features you chose</p>` +
-        feats.map(f => `<div style="display:flex;justify-content:space-between;gap:1rem;margin:.3rem 0"><span>${f.label}</span><strong>$${f.price}/mo</strong></div>`).join("") +
-        `<p class="warn-banner" role="status" style="margin-top:.75rem">These features are recorded on your purchase, but they are <strong>not being billed</strong> — they don't have PayPal subscription plans yet, so no payment method was collected for them and nothing will be charged. When their plans are ready, they'll bill the same way hosting does: first month $0, then ${money(t.featuresMonthly)}/month, only once you approve them in PayPal.</p>`;
-    }
     subHtml += `</div>`;
   }
 
@@ -1207,10 +1194,6 @@ function onBuildPaid(){
 
 /* ----------------------- INTEGRATIONS ----------------------- */
 const INTEGRATIONS = [
-  { id:"int-email", category:"Email Tools", name:"Email Tools", price:8, billing:"monthly", blurb:"Send announcement and follow-up emails from your own domain, with signup forms that match your site.", adds:"A working email signup form, a sending setup in your name, and a starter list import." },
-  { id:"int-notify", category:"Notification Tools", name:"Notification Tools", price:10, billing:"monthly", blurb:"Text and email your people about services, cancellations, and events — from one simple screen.", adds:"A notification composer, member list, and scheduled sends." },
-  { id:"int-blog", category:"Blog Tools", name:"Blog Tools", price:6, billing:"monthly", blurb:"A pastor's blog that emails each new post to your subscribers on its own.", adds:"A blog page, an editor, and automatic email delivery of new posts." },
-  { id:"int-ads", category:"Advertising Tools", name:"Advertising Tools", price:9, billing:"monthly", blurb:"Promote your services and events with simple, tracked ads that point at your site.", adds:"Ad setup, tracking, and a monthly plain-words report." },
   { id:"int-giving", category:"One-Time Setups", name:"Online Giving Button", price:29, billing:"once", blurb:"A giving button on your site that opens your Tithe.ly or Givelify page — set up and tested with you.", adds:"The button, placed where givers look for it, linked to your giving account." },
   { id:"int-live", category:"One-Time Setups", name:"Livestream Page", price:24, billing:"once", blurb:"A clean Watch Live page embedding your YouTube stream or linking your Facebook Live.", adds:"The page, the embed, and a service-times strip that points to it." },
   { id:"int-social", category:"One-Time Setups", name:"Social Media Starter Pack", price:19, billing:"once", blurb:"Your Facebook, YouTube, Instagram, and X links wired into your site, with matching profile basics.", adds:"The links, the footer row, and profile setup help." },
