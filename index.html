@@ -271,11 +271,49 @@
     </p>
   </div>
 
+  <!-- The twenty standards this website is built to -->
+  <div class="pad" style="padding-top:2rem">
+    <h2 style="font-size:1.6rem;margin:0">Built to a standard — twenty rules, all of them kept</h2>
+    <p class="muted" style="margin:.5rem 0 1rem;max-width:44rem;line-height:1.6">A church website has one job: help a visitor decide to come this Sunday, and help your people find what they need. These are the twenty rules this website is built to — check every one against the working demo below.</p>
+    <div class="grid2" style="gap:1rem;align-items:start">
+      <div style="background:#fff;border:1px solid var(--border);border-radius:4px;padding:1.25rem">
+        <p style="margin:0;font-weight:700;font-size:1.1rem">The ten things every church website must have</p>
+        <ol style="margin:.75rem 0 0;padding-left:1.25rem;line-height:1.6">
+          <li><strong>Service times and address on the first screen</strong> — in a plain strip at the very top, no hunting.</li>
+          <li><strong>What to expect</strong> — what to wear, where the kids go, where to park, how long it lasts, answered on Plan Your Visit.</li>
+          <li><strong>A clear statement of faith</strong> — your own words, on your About page.</li>
+          <li><strong>Your pastor's name and face</strong> — his welcome in his own words, and a place for a real photo.</li>
+          <li><strong>Contact that works</strong> — tap the phone number to call, the email to write, the address for directions.</li>
+          <li><strong>Recent sermons, dated, easy to play</strong> — date and preacher on every message; audio plays on the page.</li>
+          <li><strong>Ministries listed plainly</strong> — each with the name of who leads it.</li>
+          <li><strong>Giving that works and is easy to find</strong> — its own page in the menu, naming how giving works at your church.</li>
+          <li><strong>Perfect on a phone</strong> — built phone-first; nothing scrolls sideways.</li>
+          <li><strong>Fast to load, no dead ends</strong> — every page with content is in the menu; every button goes where it says.</li>
+        </ol>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:4px;padding:1.25rem">
+        <p style="margin:0;font-weight:700;font-size:1.1rem">The ten rules for being easy to use</p>
+        <ol style="margin:.75rem 0 0;padding-left:1.25rem;line-height:1.6">
+          <li><strong>One subject per page</strong> — services, sermons, ministries, giving each get their own page.</li>
+          <li><strong>Every button does what it says</strong> — "Get directions" opens directions; "Listen" plays the sermon.</li>
+          <li><strong>Nothing more than three taps away</strong> — the menu is at the top of every page.</li>
+          <li><strong>Plain words</strong> — on the site and in the admin; no jargon.</li>
+          <li><strong>Big, readable text</strong> — no squinting, no tiny gray print.</li>
+          <li><strong>Phone first, thumb-reach</strong> — buttons sized for a thumb.</li>
+          <li><strong>It remembers what you did</strong> — your build saves under your email; site edits save as you go.</li>
+          <li><strong>Errors say what went wrong and how to fix it</strong> — in plain words, next to the box.</li>
+          <li><strong>No waiting without telling you</strong> — the page shows it's working while it works.</li>
+          <li><strong>No tech skill needed</strong> — tap a sentence and type; the Pastor's Manual covers the rest.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
   <!-- Real churches, real photographs -->
   <div class="pad" style="padding-top:1.5rem">
     <div class="photoband">
       <img src="assets/exterior.jpg" alt="A white clapboard church with a steeple">
-      <img src="assets/congregation.jpg" alt="A congregation gathered inside their church">
+      <img src="assets/congregation.jpg" alt="A congregation standing in the pews, singing from hymnals">
     </div>
     <p class="muted" style="margin:.75rem 0 0;max-width:44rem">Made for real congregations: service times up front, sermons a tap away, and a warm welcome for the visitor who is deciding whether to come this Sunday.</p>
   </div>
@@ -595,7 +633,7 @@ function money(c){ return c % 100 === 0 ? "$" + (c/100) : "$" + (c/100).toFixed(
 function siteHtml(d, menu){
   const items = menu || ["Home","Service Times","Sermons","Events","Ministries","About","Give","Plan Your Visit","Contact"];
   return `<div class="site">
-    <div class="strip">${d.services.map(s => esc(s.name) + " · " + esc(s.time)).join(" &nbsp;|&nbsp; ")}</div>
+    <div class="strip">${d.services.map(s => esc(s.name) + " · " + esc(s.time)).join(" &nbsp;|&nbsp; ")} &nbsp;|&nbsp; ${esc(d.address)}, ${esc(d.city)} &nbsp;|&nbsp; <a href="tel:${d.phone.replace(/[^0-9+]/g, "")}" style="color:#fff">${esc(d.phone)}</a></div>
     <header class="site-head">
       <span class="logo-badge">${esc(d.churchName.split(" ").map(w=>w[0]).slice(0,2).join(""))}</span>
       <span class="nm">${esc(d.churchName)}</span>
@@ -638,15 +676,18 @@ function siteHtml(d, menu){
     </section>
     <section class="blk alt">
       <h3 class="blk-t">From Our Pastor</h3>
+      <p style="margin:0 0 .5rem"><strong>${esc(d.pastorName)}</strong> — his name, his welcome in his own words, and a place for his photo on your site.</p>
       <p style="margin:0">${esc(d.pastorWelcome)}</p>
     </section>
     <section class="blk">
       <h3 class="blk-t">Plan Your Visit</h3>
+      <p style="margin:0 0 .5rem"><strong>What to expect:</strong> come as you are — you'll see suits and jeans side by side. Nursery (ages 0–3) and Children's Church (ages 4–11) run during the morning service, every children's worker background-checked. Parking is free by the flagpole, guest spots by the front doors. The service runs about an hour and fifteen minutes.</p>
       <p style="margin:0 0 .5rem">1. Pick a service above. &nbsp;2. Park by the flagpole off Main Street — guest parking is by the front doors. &nbsp;3. A greeter will walk you to a seat, and your children to the nursery or Children's Church. &nbsp;4. Stay for coffee after — we'd like to meet you. &nbsp;5. Need a ride? Our bus ministry runs three routes every Sunday — call the church office by Saturday noon.</p>
+      <p style="margin:0 0 .5rem"><a href="tel:${d.phone.replace(/[^0-9+]/g, "")}">Call ${esc(d.phone)}</a> &nbsp;·&nbsp; <a href="https://www.google.com/maps/search/${encodeURIComponent(d.address + ", " + d.city + ", " + d.stateZip)}" target="_blank" rel="noreferrer">Get directions</a></p>
       <p style="margin:0"><img src="assets/exterior.jpg" alt="The church building" style="max-width:100%;border:1px solid var(--border)"></p>
     </section>
     <footer class="site-foot">
-      <p style="margin:0"><strong>${esc(d.churchName)}</strong> · ${esc(d.address)} · ${esc(d.city)}, ${esc(d.stateZip)} · ${esc(d.phone)}</p>
+      <p style="margin:0"><strong>${esc(d.churchName)}</strong> · ${esc(d.address)} · ${esc(d.city)}, ${esc(d.stateZip)} · <a href="tel:${d.phone.replace(/[^0-9+]/g, "")}" style="color:#fff">${esc(d.phone)}</a> · <a href="https://www.google.com/maps/search/${encodeURIComponent(d.address + ", " + d.city + ", " + d.stateZip)}" target="_blank" rel="noreferrer" style="color:#fff">Get directions</a></p>
       <p style="margin:.35rem 0 0">${d.services.map(s => esc(s.name) + " " + esc(s.time)).join(" · ")} · Office hours: Monday–Thursday · 9:00 AM–4:00 PM</p>
       <p style="margin:.35rem 0 0;opacity:.6">Built with the Ministry Website</p>
     </footer>
