@@ -359,7 +359,7 @@
       <p class="ok-banner" id="restoredNote" role="status" style="margin:0 0 1rem" hidden></p>
       <p class="small muted" id="savedNote" style="margin:0 0 1rem" hidden></p>
       <div class="grid2">
-        <div class="field"><label for="f-church">Your church's name</label><input type="text" id="f-church" maxlength="80" placeholder="Grace Community Church"></div>
+        <div class="field"><label for="f-church">Your church's name</label><input type="text" id="f-church" maxlength="80" placeholder="Grace Baptist Church"></div>
         <div class="field"><label for="f-pastor">Pastor's name</label><input type="text" id="f-pastor" maxlength="60" placeholder="Pastor John Miller"></div>
         <div class="field"><label for="f-phone">Phone</label><input type="text" id="f-phone" maxlength="30" placeholder="(555) 123-4567"></div>
         <div class="field"><label for="f-address">Street address</label><input type="text" id="f-address" maxlength="120" placeholder="123 Main Street"></div>
@@ -563,14 +563,14 @@ const SCHEMES = {
 let scheme = "burgundy";
 
 const DEMO = {
-  churchName: "Grace Community Church",
+  churchName: "Grace Baptist Church",
   pastorName: "Pastor John Miller",
   phone: "(555) 123-4567",
-  email: "office@gracecommunity.example",
+  email: "office@gracebaptist.example",
   address: "123 Main Street", city: "Springfield", stateZip: "MO 65801",
   heroHeadline: "You are welcome here",
   heroSubtext: "Join us this Sunday for worship, the preaching of God's Word, and a church family that is glad you came.",
-  aboutText: "Grace Community Church is an independent, Bible-believing church. We sing the old hymns, preach from the King James Bible, and believe a church should feel like family. Whether you have been in church your whole life or have never walked through the doors, there is a seat saved for you.",
+  aboutText: "Grace Baptist Church is an independent, Bible-believing church. We sing the old hymns, preach from the King James Bible, and believe a church should feel like family. Whether you have been in church your whole life or have never walked through the doors, there is a seat saved for you.",
   pastorWelcome: "Friend, thank you for visiting our website. If you are looking for a church where the Bible is preached plainly and people know your name, I want to personally invite you to visit us this Sunday. Come as you are — we will save you a seat. — Pastor Miller",
   services: [
     { name: "Sunday School", time: "9:30 AM" },
@@ -1277,7 +1277,7 @@ function pickIntegration(id){
       <h3 style="margin:.2rem 0">Get ${pickedInt.name}</h3>
       <p class="small muted" style="margin:.25rem 0 1rem">${pickedInt.billing === "once" ? `One payment of $${pickedInt.price}. We set it up, test it with you, and hand it over — yours from then on.` : `$${pickedInt.price}/month. Today you pay the first month. After that, it continues only through a PayPal subscription you approve — this checkout doesn't start one, so nothing more is charged automatically.`}</p>
       <div class="grid2">
-        <div class="field"><label for="i-church">Your church's name</label><input type="text" id="i-church" maxlength="80" placeholder="Grace Community Church"></div>
+        <div class="field"><label for="i-church">Your church's name</label><input type="text" id="i-church" maxlength="80" placeholder="Grace Baptist Church"></div>
         <div class="field"><label for="i-email">Your email</label><input type="email" id="i-email" maxlength="80" placeholder="pastor@yourchurch.com"></div>
         <div class="field"><label for="i-site">Your website address</label><input type="text" id="i-site" maxlength="120" placeholder="gracechurch.com"><p class="hint">Where the integration goes — a site from us, or any site you already have. Leave blank if you don't have one yet.</p></div>
         <div class="field"><label for="i-coupon">Coupon code</label>
