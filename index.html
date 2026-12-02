@@ -39,7 +39,7 @@
   .swatches{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
   .swatch{border-radius:999px;padding:.45rem 1rem;font-size:.875rem;font-weight:700;background:#fff;border:1px solid var(--border)}
   .swatch[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .steps-line{margin-top:1.25rem;background:var(--green-bg);color:var(--green);border-radius:16px;padding:.75rem 1rem;text-align:center;font-size:.875rem;font-weight:700}
+  .steps-line{margin:1.25rem 0 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.8rem 1rem;text-align:center;font-size:.9rem;font-weight:600;color:#4a3d2f}
   .ok-banner{background:var(--green-bg);color:var(--green);border-radius:16px;padding:.6rem 1rem;font-size:.875rem;font-weight:700}
   .warn-banner{background:var(--warn-bg);color:var(--warn-ink);border-radius:16px;padding:.6rem 1rem;font-size:.875rem;font-weight:700}
   .field{margin-bottom:1rem}
@@ -102,28 +102,134 @@
   .site footer.site-foot strong{color:#fff}
   .muted{color:var(--dim)}
   .small{font-size:.875rem}
+  /* --- the storefront stage: a real church photograph, one huge
+     headline, the design in a laptop and a phone, floating glimpses --- */
+  .stage{position:relative;overflow:hidden;background:#101d33;color:#fff}
+  .stage .bgphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .stage .veil{position:absolute;inset:0;background:rgba(16,29,51,.84)}
+  .stage .inner{position:relative;padding:3rem 1.25rem 2.75rem;text-align:center}
+  @media(min-width:640px){.stage .inner{padding:4rem 2.5rem 3.25rem}}
+  .stage .rule{width:3.5rem;height:3px;background:#c9a227;margin:0 auto}
+  .stage h1{font-size:2.7rem;line-height:1.03;margin:1.5rem auto 0;max-width:46rem;color:#fff}
+  @media(min-width:640px){.stage h1{font-size:4.5rem}}
+  .stage .lede{margin:1.25rem auto 0;max-width:36rem;font-size:1.125rem;line-height:1.6;color:rgba(255,255,255,.86)}
+  .btn-hero{display:inline-block;border-radius:3px;background:#c9a227;color:#101d33;font-weight:700;font-size:1rem;padding:1rem 2.25rem;border:1px solid #c9a227;cursor:pointer}
+  .stage .quietlink{background:none;border:none;color:rgba(255,255,255,.86);font-weight:600;text-decoration:underline;text-underline-offset:4px;font-size:.9rem;cursor:pointer}
+  .devices{position:relative;max-width:48rem;margin:2.75rem auto 0}
+  .backscreen{position:absolute;top:2rem;width:58%;background:#fff;padding:.4rem;box-shadow:0 25px 50px rgba(0,0,0,.45)}
+  .backscreen .clip{position:relative;height:13rem;overflow:hidden}
+  .backscreen .scale{position:absolute;top:0;left:0;width:940px;transform:scale(.46);transform-origin:top left;pointer-events:none}
+  .backscreen img{width:100%;height:13rem;object-fit:cover;display:block}
+  .laptop{position:relative;z-index:3;display:block;width:100%;max-width:42rem;margin:0 auto;background:none;border:none;padding:0;text-align:left;cursor:pointer}
+  .laptop .lid{display:block;background:#17181c;border-radius:10px 10px 0 0;padding:.5rem .5rem 0;box-shadow:0 25px 50px rgba(0,0,0,.5)}
+  .laptop .cam{display:block;position:relative;height:1rem}
+  .laptop .cam i{position:absolute;top:.3rem;left:50%;transform:translateX(-50%);width:.4rem;height:.4rem;border-radius:50%;background:#3a3b40;display:block}
+  .laptop .screen{position:relative;display:block;height:15rem;overflow:hidden;background:#fff}
+  @media(min-width:640px){.laptop .screen{height:18rem}}
+  .laptop .screen .scale{position:absolute;top:0;left:0;width:940px;transform:scale(.62);transform-origin:top left;pointer-events:none}
+  .laptop .screen .tag{position:absolute;right:.5rem;bottom:.5rem;background:rgba(16,29,51,.92);color:#fff;border-radius:3px;padding:.4rem .75rem;font-size:.75rem;font-weight:700}
+  .laptop .base{display:block;position:relative;left:-3%;width:106%;height:.75rem;background:#26272c;border-radius:0 0 10px 10px;box-shadow:0 25px 50px rgba(0,0,0,.5)}
+  .phone{position:absolute;right:0;bottom:-1rem;z-index:4;width:8rem;display:none}
+  @media(min-width:768px){.phone{display:block}}
+  @media(min-width:1024px){.phone{right:-2rem}}
+  .phone .frame{background:#17181c;border-radius:1.7rem;padding:.4rem;box-shadow:0 25px 50px rgba(0,0,0,.5)}
+  .phone .screen{position:relative;height:15rem;overflow:hidden;border-radius:1.35rem;background:#fff}
+  .phone .notch{position:absolute;top:.3rem;left:50%;transform:translateX(-50%);width:2.5rem;height:.4rem;border-radius:999px;background:#17181c;z-index:2}
+  .phone .scale{position:absolute;top:0;left:0;width:940px;transform:scale(.128);transform-origin:top left;pointer-events:none}
+  .glimpse{position:absolute;z-index:5;background:#fff;color:var(--ink);border-radius:4px;box-shadow:0 18px 36px rgba(0,0,0,.4);padding:.6rem .9rem;text-align:left;max-width:12rem;display:none}
+  @media(min-width:1024px){.glimpse{display:block}}
+  .glimpse .k{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0}
+  .glimpse .v{font-size:.875rem;font-weight:700;line-height:1.35;margin:.15rem 0 0}
+  .glimpse.gold{background:#c9a227;color:#101d33}
+  .pricegrid{display:grid;gap:1rem;margin-top:1rem}
+  @media(min-width:640px){.pricegrid{grid-template-columns:1fr 1fr 1fr}}
+  .priceblock{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1.5rem;position:relative}
+  .priceblock.best{border:2px solid #101d33}
+  .priceblock .amt{font-family:"Fraunces",Georgia,serif;font-size:2.6rem;font-weight:700;line-height:1;margin:.75rem 0 0}
+  .priceblock .amt small{font-size:1rem;color:var(--dim);font-weight:600}
+  .chiprow{position:absolute;top:-.8rem;left:1rem;display:flex;gap:.4rem}
+  .valchip{background:#101d33;color:#fff;border-radius:3px;padding:.2rem .6rem;font-size:.72rem;font-weight:700}
+  .valchip.save{background:#c9a227;color:#101d33}
+  .photoband{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  .photoband img{width:100%;height:13rem;object-fit:cover;display:block;border:1px solid var(--border)}
+  @media(min-width:640px){.photoband img{height:18rem}}
+  .btn-box{border-radius:3px}
+  .dlbtn{display:inline-block;border-radius:999px;padding:.7rem 1.4rem;font-weight:700;border:1px solid var(--border);background:#fff;color:var(--green);cursor:pointer;margin:0 .4rem .5rem 0}
+  .subbox{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1rem 1.25rem;margin-top:1rem;text-align:left;color:var(--ink)}
 </style>
 </head>
 <body>
 <div class="wrap" id="top">
 
   <!-- ======================= THE STORE ======================= -->
-  <div class="pad" style="padding-top:1.25rem">
-    <h1>A website for your church or ministry — $49 once, yours for good.</h1>
-    <p class="sub">Pick your features, add your info, see it live, then buy it.</p>
-  </div>
-
-  <div class="pad" style="padding-top:.75rem">
-    <article class="card">
-      <button class="thumb" type="button" onclick="openPreview()" aria-label="Preview The Ministry Website live">
-        <span class="scale" id="thumbSite" aria-hidden="true"></span>
-        <span class="tag">Tap to preview it live</span>
-      </button>
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin-top:1rem">
-        <h2 style="font-size:1.5rem;margin:0">The Ministry Website</h2>
-        <p class="price">$49 <small>once</small></p>
+  <!-- The stage: a real church photograph as the full background, one
+       huge headline, one clear action, and the design shown the way
+       visitors will see it — in a laptop and a phone, with floating
+       glimpses of what they find. -->
+  <section class="stage" aria-label="A website for your church">
+    <img class="bgphoto" src="assets/congregation.jpg" alt="" aria-hidden="true">
+    <div class="veil" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="rule" aria-hidden="true"></div>
+      <h1>Every church deserves a website of its own.</h1>
+      <p class="lede">One design made for churches and ministries — service times, sermons, events, ministries, and giving — with your own words, colors, and photos, for $49 once, and it is yours for good.</p>
+      <div style="margin-top:2rem">
+        <button type="button" class="btn-hero" onclick="openBuild()">Build my website — $49</button>
+        <p style="margin:.8rem 0 0"><button type="button" class="quietlink" onclick="openPreview()">or preview it live first</button></p>
       </div>
-      <p style="margin:.5rem 0 0;max-width:48rem">One layout for churches and ministries. You pick the features; each one already has its place. Then you make it yours — your words, colors, logo, and photos.</p>
+
+      <div class="devices">
+        <div class="backscreen" style="left:0;transform:rotate(-3deg)" aria-hidden="true">
+          <div class="clip"><span class="scale" id="altSite"></span></div>
+        </div>
+        <div class="backscreen" style="right:0;transform:rotate(3deg)" aria-hidden="true">
+          <img src="assets/exterior.jpg" alt="">
+        </div>
+        <div style="height:16rem" aria-hidden="true"></div>
+
+        <button type="button" class="laptop" style="margin-top:-14rem" onclick="openPreview()" aria-label="Preview The Ministry Website live">
+          <span class="lid">
+            <span class="cam"><i></i></span>
+            <span class="screen">
+              <span class="scale" id="heroSite" aria-hidden="true"></span>
+              <span class="tag">Tap to preview it live</span>
+            </span>
+          </span>
+          <span class="base"></span>
+        </button>
+
+        <div class="phone" aria-hidden="true">
+          <div class="frame">
+            <div class="screen">
+              <span class="notch"></span>
+              <span class="scale" id="phoneSite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glimpse" style="top:.5rem;left:-.5rem" aria-hidden="true">
+          <p class="k">This Sunday</p>
+          <p class="v">Sunday Morning Worship · 10:45 AM</p>
+        </div>
+        <div class="glimpse" style="right:-.75rem;bottom:6rem" aria-hidden="true">
+          <p class="k">Latest sermon</p>
+          <p class="v">He Restoreth My Soul — Psalm 23, Part 3</p>
+        </div>
+        <div class="glimpse gold" style="bottom:1.5rem;left:-.75rem" aria-hidden="true">
+          <p class="v" style="margin:0">Plan Your Visit</p>
+          <p style="font-size:.75rem;line-height:1.35;margin:.15rem 0 0">We'll save you a seat — and a ride, if you need one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pad" style="padding-top:1.5rem">
+    <article class="card" style="border-radius:4px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:.5rem">
+        <h2 style="font-size:1.9rem;margin:0">The Ministry Website</h2>
+        <p class="price" style="font-size:2.4rem">$49 <small>once</small></p>
+      </div>
+      <p style="margin:.75rem 0 0;max-width:48rem;font-size:1.05rem">One layout for churches and ministries. You pick the features; each one already has its place. Then you make it yours — your words, colors, logo, and photos.</p>
       <p class="small muted" style="margin:.5rem 0 0">Includes: Home page · Service times · Sermons · Ministries · Events · About &amp; pastor · Plan your visit · Contact &amp; prayer</p>
       <div class="swatches" style="margin-top:1rem">
         <span class="small" style="font-weight:700;color:var(--dim)">Colors:</span>
@@ -131,10 +237,33 @@
         <button type="button" class="swatch" id="sw-navy" aria-pressed="false" onclick="setScheme('navy')">Midnight Navy</button>
       </div>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem">
-        <button type="button" class="btn" onclick="openPreview()">Preview</button>
-        <button type="button" class="btn btn-main" onclick="openBuild()">Build my website — $49</button>
+        <button type="button" class="btn btn-box" onclick="openPreview()">Preview</button>
+        <button type="button" class="btn btn-main btn-box" onclick="openBuild()">Build my website — $49</button>
       </div>
     </article>
+
+    <!-- Pricing, plainly: one price for the website, hosting in a row,
+         the yearly option marked best value where it saves money, and
+         honest renewal wording. -->
+    <div class="pricegrid">
+      <div class="priceblock">
+        <p style="margin:0;font-weight:700;font-size:1.1rem">The Ministry Website</p>
+        <p class="amt">$49 <small>once</small></p>
+        <p class="small" style="margin:.75rem 0 0;line-height:1.55">The website itself — one payment, yours for good. It never renews and never bills again. Building and previewing are free; you pay only when you buy.</p>
+      </div>
+      <div class="priceblock">
+        <p style="margin:0;font-weight:700;font-size:1.1rem">Hosted address — monthly</p>
+        <p class="amt">$5 <small>per month</small></p>
+        <p class="small" style="margin:.75rem 0 0;line-height:1.55">Only if we host your address at yourname.uttermostmission.com. First month $0. Auto-renews at $5 per month through the PayPal subscription you approve after purchase.</p>
+      </div>
+      <div class="priceblock best">
+        <div class="chiprow"><span class="valchip">Best value</span><span class="valchip save">Save 17%</span></div>
+        <p style="margin:0;font-weight:700;font-size:1.1rem">Hosted address — yearly</p>
+        <p class="amt">$50 <small>per year</small></p>
+        <p class="small" style="margin:.75rem 0 0;line-height:1.55">The same hosted address, billed once a year — two months free next to monthly. Auto-renews at $50 per year, billed every 12 months through the PayPal subscription you approve after purchase.</p>
+      </div>
+    </div>
+    <p class="small" style="margin:1rem 0 0;max-width:48rem;line-height:1.6"><strong>Subscription features, only if you pick them:</strong> Calendar &amp; Notifications Pack $9/mo · Member Email Sending $8/mo · Bible Reading Plan by Email $5/mo — and a few more in the Build checklist. Each is first month $0, then monthly, billed only through a PayPal subscription you approve — never charged automatically. Their PayPal plans aren't set up yet, so today they're recorded when you pick them and billed nothing; they start billing once their plans exist and you approve them. The website itself never depends on any of them. Separately, the four member services (Email Notifications $8/mo · Member Notifications $10/mo · Pastor's Blog $6/mo · Media Library $9/mo) are turned on later, from your own admin, each with its own PayPal approval — those plans are live.</p>
 
     <p class="steps-line">How it works: Build it · Preview it · Buy it · It's yours — no monthly fee for the website itself.</p>
     <p style="text-align:center" class="small">Already have a website?
@@ -142,14 +271,13 @@
     </p>
   </div>
 
-  <!-- ============ GET PAID — THE STORE OWNER'S PAYPAL ============ -->
-  <div class="pad" style="padding-top:1rem">
-    <section class="card" aria-label="Get paid — the store's PayPal">
-      <h2 style="font-size:1.5rem;margin:0 0 .5rem">Get paid — this store's PayPal</h2>
-      <p style="margin:0;max-width:48rem">This store's checkout is set up completely in this website. Every purchase here — the website and the add-on tools — is taken through the <strong>store owner's PayPal account</strong>: buyers pay by PayPal, Apple Pay (on an iPhone it can pay from their Apple Cash balance), or card, and the money settles into the owner's PayPal automatically.</p>
-      <p class="ok-banner" role="status" style="margin-top:1rem">✓ PayPal is connected — checkout on this page takes real payments into the store owner's PayPal account.</p>
-      <p class="small muted" style="margin:.75rem 0 0">Store owner: the connection is built into this published site. To change the PayPal account, update the Client ID in the store app and re-publish — the new connection goes live with the new copy.</p>
-    </section>
+  <!-- Real churches, real photographs -->
+  <div class="pad" style="padding-top:1.5rem">
+    <div class="photoband">
+      <img src="assets/exterior.jpg" alt="A white clapboard church with a steeple">
+      <img src="assets/congregation.jpg" alt="A congregation gathered inside their church">
+    </div>
+    <p class="muted" style="margin:.75rem 0 0;max-width:44rem">Made for real congregations: service times up front, sermons a tap away, and a warm welcome for the visitor who is deciding whether to come this Sunday.</p>
   </div>
 
   <!-- ======================= THE DEMO ======================= -->
@@ -198,8 +326,9 @@
   <div class="sheet">
     <button type="button" class="x" onclick="closeOverlay('buildOverlay')">✕ Close</button>
     <h2 style="margin:.2rem 0">Build your website</h2>
-    <p class="muted" style="margin:.25rem 0 1rem">Five short steps. You see your website with your own info in it before you pay.</p>
+    <p class="muted" style="margin:.25rem 0 1rem">Start with your email, then five short steps. Everything you enter is saved in this browser under your email as you go — close this, come back on this same device and browser, start with the same email, and your build is right where you left it. You see your website with your own info in it before you pay.</p>
     <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.25rem" id="stepChips">
+      <span class="stepchip" data-chip="0">Start · Your email</span>
       <span class="stepchip" data-chip="1">1 · Your church</span>
       <span class="stepchip" data-chip="2">2 · Features</span>
       <span class="stepchip" data-chip="3">3 · Preview</span>
@@ -207,9 +336,24 @@
       <span class="stepchip" data-chip="5">5 · Purchase</span>
     </div>
 
+    <!-- START — the email everything is saved under -->
+    <div class="bstep" data-step="0">
+      <h3 style="margin:.2rem 0 .5rem">Start — your email</h3>
+      <p class="muted small" style="margin:0 0 1rem">Your build is saved under your email as you go, so you can stop and pick it up again. Honest detail: on this page the saving happens <strong>in this browser, on this device</strong> — it doesn't follow you to another phone or computer. Nothing is emailed to you, and we don't send you anything for starting.</p>
+      <div class="field"><label for="f-start-email">Your email</label><input type="email" id="f-start-email" maxlength="80" placeholder="pastor@yourchurch.com"><p class="hint">Use the email you'll buy with — your purchase is recorded under it too.</p></div>
+      <p class="alert" id="startError" role="alert" hidden></p>
+      <p class="ok-banner" id="draftNote" role="status" hidden></p>
+      <div style="display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap">
+        <button type="button" class="btn btn-main" onclick="startBuild()">Start building →</button>
+      </div>
+      <p class="small muted" style="margin-top:1rem">Just looking? The preview needs no email — close this and tap Preview.</p>
+    </div>
+
     <!-- STEP 1 -->
     <div class="bstep" data-step="1">
-      <h3 style="margin:.2rem 0 1rem">1 · Your church &amp; your info</h3>
+      <h3 style="margin:.2rem 0 .5rem">1 · Your church &amp; your info</h3>
+      <p class="ok-banner" id="restoredNote" role="status" style="margin:0 0 1rem" hidden></p>
+      <p class="small muted" id="savedNote" style="margin:0 0 1rem" hidden></p>
       <div class="grid2">
         <div class="field"><label for="f-church">Your church's name</label><input type="text" id="f-church" maxlength="80" placeholder="Grace Community Church"></div>
         <div class="field"><label for="f-pastor">Pastor's name</label><input type="text" id="f-pastor" maxlength="60" placeholder="Pastor John Miller"></div>
@@ -257,15 +401,15 @@
       <label class="check"><input type="radio" name="domainopt" value="own" checked onchange="domainChanged()">
         <span><span class="t">I have my own domain &amp; hosting</span><br><span class="d">Your website is packaged as files you download and put on your hosting. $0 extra.</span></span><span class="p">$0</span></label>
       <label class="check"><input type="radio" name="domainopt" value="later" onchange="domainChanged()">
-        <span><span class="t">I'll buy a domain later</span><br><span class="d">Buy one in your church's name at a registrar (we point you to Cloudflare Registrar) and add it when you're ready. Your site is live at a temporary address meanwhile.</span></span><span class="p">$0</span></label>
+        <span><span class="t">I'll buy a domain later</span><br><span class="d">Buy one in your church's name at a registrar (we point you to Cloudflare Registrar) and add it when you're ready. Your website is ready here the moment you buy it; it goes live at your domain once you add it.</span></span><span class="p">$0</span></label>
       <label class="check"><input type="radio" name="domainopt" value="subdomain" onchange="domainChanged()">
-        <span><span class="t">Host it for me at uttermostmission.com</span><br><span class="d">Pick a name; your site lives at yourname.uttermostmission.com, hosted by us, and stays entirely yours.</span></span><span class="p">$5/mo or $50/yr</span></label>
+        <span><span class="t">Host it for me at uttermostmission.com</span><br><span class="d">Pick a name; it's recorded as yours at purchase and goes live at yourname.uttermostmission.com once it's set up after you approve its hosting subscription. Hosted by us, and the site stays entirely yours.</span></span><span class="p">$5/mo or $50/yr</span></label>
       <div id="domainFields">
         <div class="field" id="df-own"><label for="f-domain">Your domain</label><input type="text" id="f-domain" maxlength="120" placeholder="gracechurch.com"><p class="hint">Like gracechurch.com — the address you already own.</p></div>
         <div class="field" id="df-sub" hidden><label for="f-sub">Your name under uttermostmission.com</label><input type="text" id="f-sub" maxlength="40" placeholder="gracechurch"><p class="hint" id="subPreview">yourname.uttermostmission.com</p>
-          <div style="display:flex;gap:.5rem;margin-top:.5rem">
-            <button type="button" class="swatch" id="hp-monthly" aria-pressed="true" onclick="setHosting('monthly')">$5 / month</button>
-            <button type="button" class="swatch" id="hp-yearly" aria-pressed="false" onclick="setHosting('yearly')">$50 / year (two months free)</button>
+          <div style="display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap">
+            <button type="button" class="swatch" id="hp-monthly" aria-pressed="true" onclick="setHosting('monthly')">$5 / month — first month $0. Auto-renews at $5 per month, billed monthly through the PayPal subscription you approve after purchase.</button>
+            <button type="button" class="swatch" id="hp-yearly" aria-pressed="false" onclick="setHosting('yearly')">$50 / year — Best value · Save 17%. First month $0. Auto-renews at $50 per year, billed every 12 months through the PayPal subscription you approve after purchase.</button>
           </div>
         </div>
       </div>
@@ -280,7 +424,7 @@
       <h3 style="margin:.2rem 0 1rem">5 · Purchase</h3>
       <div class="grid2">
         <div class="field"><label for="f-buyer">Your name</label><input type="text" id="f-buyer" maxlength="60" placeholder="John Miller"></div>
-        <div class="field"><label for="f-email">Your email</label><input type="email" id="f-email" maxlength="80" placeholder="pastor@yourchurch.com"><p class="hint">Required — your website is delivered to this email, and we keep it on file so we can help you with your website. Use the church's email or your own personal one, your choice. When you first open your website, you'll create your administrator login with this same email, set your password and your rules, and start editing. You can add up to 9 more administrators later (10 total).</p></div>
+        <div class="field"><label for="f-email">Your email</label><input type="email" id="f-email" maxlength="80" placeholder="pastor@yourchurch.com"><p class="hint">Required — your purchase is recorded under this email, and it's the email your administrator login is created with. Use the church's email or your own personal one, your choice. Nothing is emailed to you: your license key and your website files are delivered on the next screen, right here, the moment you buy. When you first open your website, you'll create your administrator login with this same email, set your password and your rules, and start editing. You can add up to 9 more administrators later (10 total).</p></div>
       </div>
       <div class="totals" id="totalsBox"></div>
       <div class="field" style="margin-top:1rem">
@@ -307,7 +451,7 @@
 
     <!-- SUCCESS -->
     <div class="bstep" data-step="6" hidden>
-      <h3 style="margin:.2rem 0 .5rem;color:var(--green)">You're live — purchase complete!</h3>
+      <h3 style="margin:.2rem 0 .5rem;color:var(--green)">Purchase complete — your website is yours.</h3>
       <div id="successBox"></div>
       <div style="display:flex;gap:.5rem;margin-top:1rem">
         <button type="button" class="btn btn-main" onclick="closeOverlay('buildOverlay')">Back to the store</button>
@@ -326,16 +470,16 @@
       <p><strong>2 · Your license.</strong> Your payment licenses the design for one church or ministry — yours. Your words, photos, logo, and content are yours outright, always. You may not resell the design itself or give it to another church; each church needs its own license.</p>
       <p><strong>3 · Your content.</strong> What you put on your website is yours and your responsibility. We never claim any right to it, and your site runs without us.</p>
       <p><strong>4 · Your own domain &amp; hosting.</strong> If you bring your own domain and hosting, the design is packaged as files for you to put there. Keeping your domain renewed and your hosting running is yours to handle.</p>
-      <p><strong>5 · Buying a domain later.</strong> If you don't have a domain yet, your site is live at a temporary address. Buy a domain in your church's name at a registrar (we point you to Cloudflare Registrar) and add it in your admin whenever you're ready — no deadline, no extra charge from us.</p>
-      <p><strong>6 · Hosted subdomain.</strong> If you choose hosting at yourname.uttermostmission.com, the fee is $5/month or $50/year. The site stays entirely yours — your content, your files, downloadable any time. If hosting lapses, your files remain yours to take elsewhere.</p>
-      <p><strong>7 · Subscriptions.</strong> Subscription add-ons and tools bill monthly through PayPal until you cancel them there or by writing to us. Each can be cancelled on its own; your website itself never depends on them.</p>
+      <p><strong>5 · Buying a domain later.</strong> If you don't have a domain yet, your website is still ready the moment you buy it — you build and edit it here. Buy a domain in your church's name at a registrar (we point you to Cloudflare Registrar) and add it in your admin whenever you're ready — no deadline, no extra charge from us. Your site goes live at that domain once you add it; until then it isn't at a public address, and we won't claim it is.</p>
+      <p><strong>6 · Hosted subdomain.</strong> If you choose hosting at yourname.uttermostmission.com, the fee is $5/month or $50/year, billed only through a PayPal subscription you approve (the monthly and yearly plans each open with a free first month; the monthly charge runs from the second month). The name is recorded as yours at purchase, and the address goes live once it has been set up after your subscription is approved — your admin shows its real status until then. The site stays entirely yours — your content, your files, downloadable any time. If hosting lapses, your files remain yours to take elsewhere.</p>
+      <p><strong>7 · Subscriptions.</strong> A subscription bills only once you approve it in PayPal. Every subscription plan opens with a free first month; the charge runs from the second month, through PayPal, until you cancel it there. Choosing a subscription feature at checkout never by itself starts a charge, and a feature whose PayPal plan isn't set up yet isn't billed at all. Each subscription can be cancelled on its own; your website itself never depends on any of them.</p>
       <p><strong>8 · Integrations.</strong> One-time integrations are set up once and handed over. If your site can't accept an integration we sold you, we refund that integration in full.</p>
       <p><strong>9 · Coupons.</strong> A coupon code takes its discount off today's total at checkout. Coupons can't be combined, don't change later monthly amounts, and may have an expiry date or a usage limit, shown when the coupon is announced.</p>
       <p><strong>10 · Refunds.</strong> If the website can't be made to work for your church, write to us within 30 days of purchase and we refund the design price in full. Hosted-subdomain fees are refunded for any full unused month.</p>
       <p><strong>11 · Acceptable use.</strong> Your website is for your church or ministry. Don't use it for anything unlawful or to send spam.</p>
       <p><strong>12 · Liability.</strong> The website is provided as described here. Our liability for any claim is limited to what you paid us in the twelve months before the claim.</p>
       <p><strong>13 · Payments.</strong> Every payment is processed by PayPal into the store owner's PayPal account. At checkout you can pay three ways — with a PayPal account, with Apple Pay at the PayPal checkout (on an iPhone it can pay from your Apple Cash balance), or by card. Whichever you pick, the money settles into the owner's PayPal automatically; there is no separate step where anyone collects your money. Subscriptions renew through PayPal until you cancel them there or by writing to us. We never see or store your card number or your PayPal password — PayPal handles those on its own pages.</p>
-      <p><strong>14 · Privacy.</strong> We keep the name, email, and purchase details you give at checkout to deliver your website and support you. We don't sell your information.</p>
+      <p><strong>14 · Privacy.</strong> We keep the name, email, and purchase details you give at checkout to record your purchase and support you. We don't sell your information.</p>
     </div>
   </div>
 </div>
@@ -371,6 +515,22 @@
    store app on every store change.
    ===================================================================== */
 const PAYPAL_CLIENT_ID = "BAAROz6W6JJjGDpimYNwAeSXjRi7sZHSu1ehsmQOqvzUzvNXsknsxHuMZoM60Yrtfg2YWGggC3brn8Zyvc";
+
+/* PAYPAL SUBSCRIPTION PLANS — hosting bills through real PayPal
+   subscriptions the buyer approves on the purchase-complete screen.
+   The plans live in the store owner's PayPal (UttermostMission), under
+   the product "The Ministry Website" (PROD-80D99575HN269701P): Hosting
+   $5/month and Hosting $50/year, each with a 1-month free trial (first
+   month $0, billing from month two). These are the live plan IDs,
+   wired Dec 1, 2026. (The Build checkout's subscription features —
+   Calendar Pack $9, Member Email $8, Bible Plan $5 — have no PayPal
+   plans, so they are never billed from this page; the completion
+   screen says so. The four member services — Email Notifications $8,
+   Member Notifications $10, Pastor's Blog $6, Media Library $9 — have
+   their own plans under the same product, approved from a church's
+   own admin in the store app, not from this page.) */
+const HOSTING_MONTHLY_PLAN_ID = "P-9PC62417L35350704NMHVYRY";
+const HOSTING_YEARLY_PLAN_ID = "P-5SL48057N0160790BNMHVZMI";
 
 /* COUPONS — on this published site the codes are checked in the page
    itself. Shape: { code, kind: "percent"|"dollars", amount,
@@ -495,7 +655,9 @@ function siteHtml(d, menu){
 
 function paintSites(){
   const html = siteHtml(DEMO);
-  document.getElementById("thumbSite").innerHTML = html;
+  document.getElementById("heroSite").innerHTML = html;
+  document.getElementById("phoneSite").innerHTML = html;
+  document.getElementById("altSite").innerHTML = html;
   document.getElementById("demoSite").innerHTML = html;
   document.getElementById("previewSite").innerHTML = html;
   applyScheme();
@@ -508,6 +670,15 @@ function applyScheme(){
     el.style.setProperty("--caccent", s.accent);
     el.style.setProperty("--soft", s.soft);
   });
+  // The angled back screen always shows the other color scheme.
+  const alt = document.querySelector("#altSite .site");
+  if (alt) {
+    const a = SCHEMES[scheme === "navy" ? "burgundy" : "navy"];
+    alt.style.setProperty("--primary", a.primary);
+    alt.style.setProperty("--dark", a.dark);
+    alt.style.setProperty("--caccent", a.accent);
+    alt.style.setProperty("--soft", a.soft);
+  }
   ["sw-burgundy","sw2-burgundy"].forEach(id => { const b = document.getElementById(id); if (b) b.setAttribute("aria-pressed", scheme === "burgundy" ? "true" : "false"); });
   ["sw-navy","sw2-navy"].forEach(id => { const b = document.getElementById(id); if (b) b.setAttribute("aria-pressed", scheme === "navy" ? "true" : "false"); });
 }
@@ -539,8 +710,81 @@ const FEATURES = [
 ];
 const MENU_FOR = { services:"Service Times", sermons:"Sermons", events:"Events", ministries:"Ministries", pastor:"About", giving:"Give", visit:"Plan Your Visit", contact:"Contact", live:"Live", products:"Shop", calendar:"Calendar" };
 
-const build = { step:1, scheme:"burgundy", domainOption:"own", hosting:"monthly", coupon:null };
+const build = { step:1, scheme:"burgundy", domainOption:"own", hosting:"monthly", coupon:null, email:"" };
 function val(id){ const el = document.getElementById(id); return el ? el.value.trim() : ""; }
+function setVal(id, v){ const el = document.getElementById(id); if (el && typeof v === "string") el.value = v; }
+
+/* ------------------- START & SAVED PROGRESS -------------------
+   Starting the Build asks for an email first. Everything entered from
+   there is saved in this browser under that email (localStorage), so
+   the same person on the same device and browser can close the Build
+   and pick it up later by starting with the same email. It does not
+   follow them to another device or browser — the start step says so,
+   in plain words. */
+function draftKey(){ return "mw-draft-" + build.email.toLowerCase(); }
+function collectDraft(){
+  return {
+    church: val("f-church"), pastor: val("f-pastor"), phone: val("f-phone"),
+    address: val("f-address"), city: val("f-city"), statezip: val("f-statezip"),
+    svcname: val("f-svcname"), svctime: val("f-svctime"),
+    mins: [1,2,3].map(i => [val("min-name-" + i), val("min-bio-" + i)]),
+    features: chosenFeatures().map(f => f.id),
+    domainOption: build.domainOption, domain: val("f-domain"), sub: val("f-sub"),
+    hosting: build.hosting, scheme, buyer: val("f-buyer"), payEmail: val("f-email")
+  };
+}
+let draftTimer = null;
+function saveDraft(){
+  if (!build.email) return;
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => {
+    try { localStorage.setItem(draftKey(), JSON.stringify(collectDraft())); } catch (e) {}
+  }, 800);
+}
+function applyDraft(d){
+  setVal("f-church", d.church); setVal("f-pastor", d.pastor); setVal("f-phone", d.phone);
+  setVal("f-address", d.address); setVal("f-city", d.city); setVal("f-statezip", d.statezip);
+  if (d.svcname) setVal("f-svcname", d.svcname);
+  if (d.svctime) setVal("f-svctime", d.svctime);
+  (d.mins || []).forEach((m, i) => { setVal("min-name-" + (i + 1), m[0]); setVal("min-bio-" + (i + 1), m[1]); });
+  if (Array.isArray(d.features)) {
+    document.querySelectorAll("[data-feature]").forEach(el => { el.checked = d.features.includes(el.getAttribute("data-feature")); });
+  }
+  if (d.domainOption && d.domainOption !== build.domainOption) {
+    const radio = document.querySelector(`input[name="domainopt"][value="${d.domainOption}"]`);
+    if (radio) { radio.checked = true; build.domainOption = d.domainOption; domainChanged(); }
+  }
+  setVal("f-domain", d.domain); setVal("f-sub", d.sub);
+  if (d.sub) document.getElementById("subPreview").textContent = d.sub.toLowerCase() + ".uttermostmission.com";
+  if (d.hosting) setHosting(d.hosting);
+  if (d.scheme && SCHEMES[d.scheme]) setScheme(d.scheme);
+  setVal("f-buyer", d.buyer); setVal("f-email", d.payEmail);
+}
+function startBuild(){
+  const email = val("f-start-email");
+  const err = document.getElementById("startError");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    err.textContent = "That email doesn't look right — check it and try again. Your build is saved under it, so it has to be one you can type again later.";
+    err.hidden = false;
+    return;
+  }
+  err.hidden = true;
+  build.email = email;
+  if (!val("f-email")) setVal("f-email", email);
+  let restored = false;
+  try {
+    const raw = localStorage.getItem(draftKey());
+    if (raw) { applyDraft(JSON.parse(raw)); restored = true; }
+  } catch (e) {}
+  const note = document.getElementById("restoredNote");
+  if (restored) { note.textContent = "Welcome back — your saved build is restored, right where you left it."; note.hidden = false; }
+  else note.hidden = true;
+  const saved = document.getElementById("savedNote");
+  saved.textContent = "✓ Saving as you go, in this browser under " + email + ".";
+  saved.hidden = false;
+  saveDraft();
+  gotoStep(1);
+}
 
 function renderMinistryRows(){
   document.getElementById("ministryRows").innerHTML = [1,2,3].map(i => `
@@ -571,30 +815,42 @@ function findCoupon(code){
 function buildTotals(){
   const chosen = chosenFeatures();
   const once = chosen.filter(f => f.billing === "once").reduce((s,f) => s + f.price * 100, 0);
-  const monthlyFirst = chosen.filter(f => f.billing === "monthly").reduce((s,f) => s + f.price * 100, 0);
-  const hostingToday = build.domainOption === "subdomain" ? (build.hosting === "yearly" ? 5000 : 500) : 0;
-  const hostingMonthly = build.domainOption === "subdomain" && build.hosting === "monthly" ? 500 : 0;
-  const subtotal = 4900 + once + monthlyFirst + hostingToday;
+  // Today's total is the one-time part ONLY. Recurring items are never
+  // charged today: hosting bills through the PayPal subscription the
+  // buyer approves on the purchase-complete screen (first month $0, the
+  // charge from month two), and the subscription features have no
+  // PayPal plans yet, so they are recorded and billed nothing.
+  const subtotal = 4900 + once;
   const discount = couponDiscount(subtotal);
-  const monthly = chosen.filter(f => f.billing === "monthly").reduce((s,f) => s + f.price * 100, 0) + hostingMonthly;
-  return { chosen, subtotal, discount, total: subtotal - discount, monthly };
+  const featuresMonthly = chosen.filter(f => f.billing === "monthly").reduce((s,f) => s + f.price * 100, 0);
+  const hostingMonthly = build.domainOption === "subdomain" && build.hosting === "monthly" ? 500 : 0;
+  return { chosen, subtotal, discount, total: subtotal - discount, monthly: featuresMonthly + hostingMonthly, featuresMonthly, hostingMonthly };
 }
 function renderTotals(){
   const t = buildTotals();
   const rows = [`<div class="row"><span>The Ministry Website — one time, yours for good</span><strong>$49.00</strong></div>`];
-  t.chosen.filter(f => f.price > 0).forEach(f => rows.push(`<div class="row"><span>${f.label} (${f.billing === "once" ? "one-time" : "first month"})</span><strong>$${f.price}.00</strong></div>`));
-  if (build.domainOption === "subdomain") rows.push(`<div class="row"><span>Hosted subdomain ${esc(val("f-sub") || "yourname")}.uttermostmission.com — ${build.hosting === "yearly" ? "first year" : "first month"}</span><strong>${build.hosting === "yearly" ? "$50.00" : "$5.00"}</strong></div>`);
+  t.chosen.filter(f => f.price > 0).forEach(f => rows.push(`<div class="row"><span>${f.label} (${f.billing === "once" ? "one-time" : `subscription — $${f.price}/mo, first month $0`})</span><strong>${f.billing === "once" ? "$" + f.price + ".00" : "$0.00 today"}</strong></div>`));
+  if (build.domainOption === "subdomain" && build.hosting === "monthly") rows.push(`<div class="row"><span>Hosted subdomain ${esc(val("f-sub") || "yourname")}.uttermostmission.com — hosting, billed by subscription ($5/mo, first month $0)</span><strong>$0.00 today</strong></div>`);
+  if (build.domainOption === "subdomain" && build.hosting === "yearly") rows.push(`<div class="row"><span>Hosted subdomain ${esc(val("f-sub") || "yourname")}.uttermostmission.com — hosting, billed by subscription ($50/yr, first month $0)</span><strong>$0.00 today</strong></div>`);
   if (build.domainOption === "own") rows.push(`<div class="row"><span>Domain &amp; hosting — your own, packaged as files</span><strong>$0.00</strong></div>`);
   if (build.domainOption === "later") rows.push(`<div class="row"><span>Domain — you'll buy it at a registrar and add it later</span><strong>$0.00</strong></div>`);
   if (t.discount > 0 && build.coupon) rows.push(`<div class="row" style="color:var(--green);font-weight:700"><span>Coupon ${esc(build.coupon.code)}</span><strong>−${money(t.discount)}</strong></div>`);
   rows.push(`<div class="row grand"><span>Total today</span><strong>${money(t.total)}</strong></div>`);
-  if (t.monthly > 0) rows.push(`<div class="row" style="color:var(--accent);font-weight:600"><span>Then ${money(t.monthly)}/month for your hosting plan and subscription features — cancel any time; your website itself never depends on them.</span></div>`);
+  if (t.monthly > 0) {
+    let line = `Then ${money(t.monthly)}/month from month two`;
+    if (t.hostingMonthly > 0 && t.featuresMonthly > 0) line += ` — ${money(t.hostingMonthly)} hosting + ${money(t.featuresMonthly)} subscription features. Hosting bills only through the PayPal subscription you approve on the next screen — first month $0, PayPal collects your payment method there, and if you don't approve it, nothing is billed for hosting. The subscription features have no PayPal plans yet, so nothing is billed for them — your choices are recorded, and they'll bill only once their plans exist and you approve them in PayPal.`;
+    else if (t.hostingMonthly > 0) line += ` for your hosting plan — billed only through the PayPal subscription you approve on the next screen: first month $0, PayPal collects your payment method there, and if you don't approve it, nothing is ever billed.`;
+    else line += ` for your subscription features — these have no PayPal plans yet, so nothing is billed for them: your choices are recorded, and they'll bill only once their plans exist and you approve them in PayPal.`;
+    line += ` Your website itself never depends on them.`;
+    rows.push(`<div class="row" style="color:var(--accent);font-weight:600"><span>${line}</span></div>`);
+  }
+  if (build.domainOption === "subdomain" && build.hosting === "yearly") rows.push(`<div class="row" style="color:var(--accent);font-weight:600"><span>Hosting bills $50/year (first month $0) through a PayPal subscription you approve on the next screen — never automatically from this one. Nothing is emailed to you about it; the subscription lives in your PayPal account, where you can cancel it any time.</span></div>`);
+  rows.push(`<div class="row"><span style="color:var(--dim)">The design is one payment with no monthly fee. Only the hosting plan and subscription features above can ever bill again — each is labeled, and each bills only through a PayPal subscription you approve.</span></div>`);
   document.getElementById("totalsBox").innerHTML = rows.join("");
 }
-function renderBuildPreview(){
+function buildSiteData(){
   const chosen = chosenFeatures();
   const menu = ["Home"].concat(chosen.map(f => MENU_FOR[f.id]).filter(Boolean));
-  document.getElementById("menuPreview").innerHTML = menu.map(m => `<span class="stepchip" style="margin:0 .25rem .25rem 0;display:inline-block">${esc(m)}</span>`).join("");
   const mins = [1,2,3].map(i => ({ name: val("min-name-" + i), description: val("min-bio-" + i), leader: "" })).filter(m => m.name);
   const d = Object.assign({}, DEMO, {
     churchName: val("f-church") || DEMO.churchName,
@@ -606,33 +862,104 @@ function renderBuildPreview(){
     services: [{ name: val("f-svcname") || "Sunday Morning Worship", time: val("f-svctime") || "10:45 AM" }].concat(DEMO.services.slice(1)),
     ministries: mins.length ? mins : DEMO.ministries
   });
+  return { d, menu };
+}
+function renderBuildPreview(){
+  const { d, menu } = buildSiteData();
+  document.getElementById("menuPreview").innerHTML = menu.map(m => `<span class="stepchip" style="margin:0 .25rem .25rem 0;display:inline-block">${esc(m)}</span>`).join("");
   document.getElementById("buildPreview").innerHTML = siteHtml(d, menu);
   applyScheme();
+}
+
+/* ------------- DELIVERY — downloads on the completion screen -------------
+   No email is ever sent by this page, so the purchase is delivered on
+   the purchase-complete screen itself: the website as one standalone
+   HTML file (the buyer's own info in it, styled with the demo site's
+   own CSS, gathered from this page's stylesheet) and the license key
+   as a text file. */
+function downloadFile(name, text, type){
+  const blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function collectSiteCss(){
+  const out = [];
+  try {
+    for (const sheet of document.styleSheets) {
+      let rules; try { rules = sheet.cssRules; } catch (e) { continue; }
+      if (!rules) continue;
+      for (const r of rules) {
+        if (r.selectorText && r.selectorText.indexOf(".site") === 0) out.push(r.cssText);
+        else if (r.cssRules) {
+          const inner = [];
+          for (const ir of r.cssRules) if (ir.selectorText && ir.selectorText.indexOf(".site") === 0) inner.push(ir.cssText);
+          if (inner.length && r.conditionText) out.push("@media " + r.conditionText + "{" + inner.join("") + "}");
+        }
+      }
+    }
+  } catch (e) {}
+  return out.join("\n");
+}
+function standaloneSiteFile(){
+  const { d, menu } = buildSiteData();
+  const s = SCHEMES[scheme];
+  return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>" + esc(d.churchName) + "</title>\n<style>\nbody{margin:0;font-family:Georgia,'Times New Roman',serif;background:#fff}\n:root{--border:#e7dcc8;--ink:#2b2118;--dim:#7a6a58}\n.site{--primary:" + s.primary + ";--dark:" + s.dark + ";--caccent:" + s.accent + ";--soft:" + s.soft + "}\n" + collectSiteCss() + "\n</style>\n</head>\n<body>\n" + siteHtml(d, menu) + "\n</body>\n</html>";
+}
+function downloadSiteFile(){ downloadFile("index.html", standaloneSiteFile(), "text/html;charset=utf-8"); }
+function downloadLicenseFile(key){
+  const t = buildTotals();
+  const lines = [
+    "Uttermost Mission — The Ministry Website", "",
+    "License key: " + key,
+    "Church: " + (val("f-church") || ""),
+    "Buyer: " + (val("f-buyer") || ""),
+    "Purchase email: " + (val("f-email") || ""),
+    "Paid today: " + money(t.total)
+  ];
+  if (build.domainOption === "subdomain" && build.hosting === "monthly") lines.push("Hosting: $5/month — first month $0, billed from month two, only through the PayPal subscription approved by you.");
+  if (build.domainOption === "subdomain" && build.hosting === "yearly") lines.push("Hosting: $50/year — first month $0, through a PayPal subscription approved by you.");
+  if (t.featuresMonthly > 0) lines.push("Subscription features chosen: " + money(t.featuresMonthly) + "/month — these have no PayPal plans yet, so nothing is billed for them; your choices are recorded.");
+  lines.push("Purchased: " + new Date().toLocaleString(), "", "Keep this file — the license key is your proof of purchase. Nothing about this purchase was emailed to you; the purchase-complete screen is the delivery.");
+  downloadFile("license-key.txt", lines.join("\n"));
 }
 function gotoStep(n){
   build.step = n;
   document.querySelectorAll(".bstep").forEach(el => { el.hidden = String(n) !== el.getAttribute("data-step"); });
   document.querySelectorAll("#stepChips .stepchip").forEach(el => el.classList.toggle("on", Number(el.getAttribute("data-chip")) === n));
   if (n === 3) renderBuildPreview();
-  if (n === 5) { renderTotals(); maybeRenderBuildButtons(); }
+  if (n === 5) {
+    if (!val("f-email") && build.email) setVal("f-email", build.email);
+    renderTotals(); maybeRenderBuildButtons();
+  }
+  saveDraft();
   document.getElementById("buildOverlay").scrollTo(0, 0);
 }
-function openBuild(){ openOverlay("buildOverlay"); gotoStep(build.step > 5 ? 1 : build.step); }
+function openBuild(){
+  openOverlay("buildOverlay");
+  if (!build.email) { gotoStep(0); return; }
+  gotoStep(build.step >= 1 && build.step <= 5 ? build.step : 1);
+}
 function domainChanged(){
   build.domainOption = document.querySelector('input[name="domainopt"]:checked').value;
   document.getElementById("df-own").hidden = build.domainOption !== "own";
   document.getElementById("df-sub").hidden = build.domainOption !== "subdomain";
+  saveDraft();
 }
 function setHosting(h){
   build.hosting = h;
   document.getElementById("hp-monthly").setAttribute("aria-pressed", h === "monthly" ? "true" : "false");
   document.getElementById("hp-yearly").setAttribute("aria-pressed", h === "yearly" ? "true" : "false");
+  saveDraft();
 }
 document.addEventListener("input", e => {
   if (e.target && e.target.id === "f-sub") document.getElementById("subPreview").textContent = (e.target.value.trim().toLowerCase() || "yourname") + ".uttermostmission.com";
+  saveDraft();
   if (build.step === 5) maybeRenderBuildButtons();
 });
-document.addEventListener("change", e => { if (build.step === 5) maybeRenderBuildButtons(); });
+document.addEventListener("change", e => { saveDraft(); if (build.step === 5) maybeRenderBuildButtons(); });
 </script>
 
 <script>
@@ -677,6 +1004,50 @@ function licenseKey(){
   return "CHURCH-" + pick() + "-" + pick();
 }
 
+/* ------------- PAYPAL SUBSCRIPTIONS — hosting approval -------------
+   Subscriptions need their own SDK load (intent=subscription, vault)
+   under a separate namespace, so it can sit on the same page as the
+   capture checkout. Approving is what collects the buyer's payment
+   method — without it, nothing is billed, and the completion screen
+   says so. The approved subscription's ID is shown on screen and kept
+   in this browser under the purchase's license key. */
+let paypalSubsReady = null;
+function loadPayPalSubs(){
+  if (window.paypalSubs) return Promise.resolve(window.paypalSubs);
+  if (paypalSubsReady) return paypalSubsReady;
+  paypalSubsReady = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(PAYPAL_CLIENT_ID) + "&currency=USD&intent=subscription&vault=true&components=buttons";
+    s.setAttribute("data-namespace", "paypalSubs");
+    s.async = true;
+    s.onload = () => resolve(window.paypalSubs);
+    s.onerror = () => reject(new Error("PayPal's subscription button couldn't load — check your connection and reload this page. No subscription was started and nothing was billed."));
+    document.body.appendChild(s);
+  });
+  return paypalSubsReady;
+}
+function renderSubApproval(hostId, planId, customId, doneText){
+  const host = document.getElementById(hostId);
+  if (!host) return;
+  loadPayPalSubs().then(paypal => {
+    host.innerHTML = "";
+    try {
+      const b = paypal.Buttons({
+        style: { height: 48 },
+        createSubscription: (_d, actions) => actions.subscription.create({ plan_id: planId, custom_id: customId }),
+        onApprove: (data) => {
+          const id = data && data.subscriptionID ? data.subscriptionID : "";
+          try { localStorage.setItem("mw-sub-" + customId, id); } catch (e) {}
+          host.innerHTML = `<p class="ok-banner" role="status">✓ Set up in PayPal — subscription ${esc(id)}. ${doneText}</p>`;
+        },
+        onError: () => { host.innerHTML = `<p class="alert" role="alert">PayPal hit a problem setting up the subscription — nothing was billed. Reload this page to try again; your website purchase itself is complete either way.</p>`; },
+        onCancel: () => { const n = document.createElement("p"); n.className = "small muted"; n.textContent = "You closed the PayPal window — no subscription was started and nothing will be billed. The button stays here if you change your mind."; host.appendChild(n); }
+      });
+      b.render(host).catch(() => { host.innerHTML = `<p class="alert" role="alert">PayPal's subscription button couldn't load. No subscription was started and nothing was billed.</p>`; });
+    } catch (e) { host.innerHTML = `<p class="alert" role="alert">PayPal's subscription button couldn't load. No subscription was started and nothing was billed.</p>`; }
+  }).catch(e => { host.innerHTML = `<p class="alert" role="alert">${esc(e.message)}</p>`; });
+}
+
 /* ------------------- BUILD CHECKOUT BUTTONS ------------------- */
 function buildDetailsReady(){
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("f-email"));
@@ -706,7 +1077,7 @@ function maybeRenderBuildButtons(force){
     head.textContent = "Nothing to pay today";
     blurb.hidden = true;
     host.innerHTML = `
-      <p style="background:#edf2e8;color:#3f5a36;border:1px solid var(--border);border-radius:12px;padding:.75rem 1rem;font-weight:600;margin:0 0 .75rem">Your coupon covers the whole price — $0.00 due today, so there's nothing for PayPal or a card to charge. Tap “Complete my purchase” below and your website is delivered to your email.</p>
+      <p style="background:#edf2e8;color:#3f5a36;border:1px solid var(--border);border-radius:12px;padding:.75rem 1rem;font-weight:600;margin:0 0 .75rem">Your coupon covers the whole price — $0.00 due today, so there's nothing for PayPal or a card to charge. Tap “Complete my purchase” below: your license key and your website files are delivered on the next screen, right here. Nothing is emailed — with no payment, there is no PayPal receipt either; your license key is your proof of purchase.</p>
       <button type="button" class="btn btn-main" onclick="onBuildPaid()">Complete my purchase — $0.00</button>`;
     return;
   }
@@ -740,14 +1111,57 @@ function onBuildPaid(){
     localStorage.setItem(k, String(parseInt(localStorage.getItem(k) || "0", 10) + 1));
   }
   const key = licenseKey();
-  const addr = build.domainOption === "subdomain"
-    ? (val("f-sub").toLowerCase() || "yourname") + ".uttermostmission.com"
-    : build.domainOption === "own" ? val("f-domain") : "its temporary address";
+  const email = val("f-email");
+  const subName = (val("f-sub").toLowerCase().replace(/[^a-z0-9-]/g, "") || "yourname");
+  const addr = build.domainOption === "subdomain" ? subName + ".uttermostmission.com" : build.domainOption === "own" ? val("f-domain") : "";
+
+  let addrHtml = "";
+  if (build.domainOption === "subdomain") {
+    addrHtml = `<p style="margin:.5rem 0">Your address — <strong>${esc(addr)}</strong> — <strong>isn't live yet</strong>, and we won't pretend it is. The name is recorded as yours with this purchase. It goes live once it has been set up after you approve its hosting subscription below; your admin shows its real status until then.</p>`;
+  } else if (build.domainOption === "own") {
+    addrHtml = `<p style="margin:.5rem 0">Your website files are ready below. Put them on your hosting at <strong>${esc(addr)}</strong> and your site is live there — your admin shows the two DNS records to add, and it's usually live within the hour, 3 hours at most.</p>`;
+  } else {
+    addrHtml = `<p style="margin:.5rem 0">Your website is ready — the site you previewed here is it, and you can download its files below. When you've bought your domain, add it in your admin and your site goes live there.</p>`;
+  }
+
+  const receiptLine = t.total > 0
+    ? "For a payment PayPal processed, PayPal sends its own receipt — we don't send one, and nothing else about this purchase is emailed to you."
+    : "This purchase was $0, so no PayPal payment happened and no PayPal receipt exists — your license key is your proof of purchase, and nothing about this purchase is emailed to you.";
+
+  const needsMonthlySub = build.domainOption === "subdomain" && build.hosting === "monthly";
+  const needsYearlySub = build.domainOption === "subdomain" && build.hosting === "yearly";
+  let subHtml = "";
+  if (needsMonthlySub || needsYearlySub || t.featuresMonthly > 0) {
+    subHtml = `<div class="subbox"><p style="margin:0;font-weight:700;font-size:1.05rem">What bills, and when</p>`;
+    if (needsMonthlySub) subHtml += `<p class="small" style="margin:.5rem 0 0">Hosting for ${esc(addr)}: <strong>$5/month</strong> — first month $0.</p><div id="subMonthly" style="margin-top:.75rem;max-width:28rem"></div>`;
+    if (needsYearlySub) subHtml += `<p class="small" style="margin:.5rem 0 0">Hosting for ${esc(addr)}: <strong>$50/year</strong> — first month $0.</p><div id="subYearly" style="margin-top:.75rem;max-width:28rem"></div>`;
+    if (t.featuresMonthly > 0) {
+      const feats = t.chosen.filter(f => f.billing === "monthly");
+      subHtml += `<p class="small" style="margin:.75rem 0 0;font-weight:700">Subscription features you chose</p>` +
+        feats.map(f => `<div style="display:flex;justify-content:space-between;gap:1rem;margin:.3rem 0"><span>${f.label}</span><strong>$${f.price}/mo</strong></div>`).join("") +
+        `<p class="warn-banner" role="status" style="margin-top:.75rem">These features are recorded on your purchase, but they are <strong>not being billed</strong> — they don't have PayPal subscription plans yet, so no payment method was collected for them and nothing will be charged. When their plans are ready, they'll bill the same way hosting does: first month $0, then ${money(t.featuresMonthly)}/month, only once you approve them in PayPal.</p>`;
+    }
+    subHtml += `</div>`;
+  }
+
   document.getElementById("successBox").innerHTML = `
-    <p style="margin:.25rem 0">License key <strong>${key}</strong> · The Ministry Website · <strong>${money(t.total)}</strong> paid${t.monthly > 0 ? ` · then ${money(t.monthly)}/mo for your hosting plan and any subscription features` : ""}${t.discount > 0 ? ` · coupon ${esc(build.coupon.code.toUpperCase())} took ${money(t.discount)} off` : ""}.</p>
-    <p style="margin:.5rem 0">Your site is <strong>live right now</strong> at <strong>${esc(addr)}</strong>${build.domainOption === "own" ? " once you put the files there — your admin shows the two DNS records, and it's usually live within the hour, 3 hours at most" : ""}.</p>
-    <p class="small muted" style="margin:.5rem 0 0">Write the license key down — it's your proof of purchase alongside your PayPal receipt. <strong>Your next step:</strong> your website was delivered to <strong>${esc(val("f-email"))}</strong>, and we keep that email on file so we can help you with your site. Now open your website and create your administrator login with that same email — creating the login is what makes you the administrator. Then you set the rules (who else can sign in) and start editing. PayPal has emailed your payment receipt too.</p>`;
+    <p style="margin:.25rem 0">License key <strong>${key}</strong> · The Ministry Website · <strong>${money(t.total)}</strong> paid today${t.discount > 0 ? ` · coupon ${esc(build.coupon.code.toUpperCase())} took ${money(t.discount)} off` : ""}.</p>
+    ${addrHtml}
+    <p style="margin:.5rem 0"><button type="button" class="dlbtn" onclick="downloadSiteFile()">Download my website files</button><button type="button" class="dlbtn" style="color:var(--ink)" onclick="downloadLicenseFile('${key}')">Download my license key</button></p>
+    <p class="small muted" style="margin:.25rem 0 0">The website file is your site with your church's info in it — the sample photos are placeholders until you add your own in the admin. Keep the license file: the key is your proof of purchase.</p>
+    ${subHtml}
+    <p class="small muted" style="margin:.75rem 0 0"><strong>Your next step:</strong> open your website and create your administrator login with <strong>${esc(email)}</strong> — the email this purchase is recorded under. Creating the login is what makes you the administrator. Then you set the rules (who else can sign in) and start editing. ${receiptLine}</p>`;
+  if (build.email) { try { localStorage.removeItem(draftKey()); } catch (e) {} }
   gotoStep(6);
+
+  if (needsMonthlySub) {
+    if (HOSTING_MONTHLY_PLAN_ID) renderSubApproval("subMonthly", HOSTING_MONTHLY_PLAN_ID, key, "Your first month is $0; $5/month starts one month from today. The subscription lives in your PayPal account — manage or cancel it there any time.");
+    else document.getElementById("subMonthly").innerHTML = `<p class="warn-banner" role="status">Hosting billing is not set up yet — and nothing will be charged. Hosting bills through a PayPal subscription, and the store's hosting plan isn't connected on this page yet, so no payment method was collected. Once it's connected: first month $0, then $5/month from month two, approved by you in PayPal.</p>`;
+  }
+  if (needsYearlySub) {
+    if (HOSTING_YEARLY_PLAN_ID) renderSubApproval("subYearly", HOSTING_YEARLY_PLAN_ID, key, "Your first month is $0; then $50/year. The subscription lives in your PayPal account — manage or cancel it there any time.");
+    else document.getElementById("subYearly").innerHTML = `<p class="warn-banner" role="status">Yearly hosting is not being billed — the store's yearly hosting plan isn't connected on this page yet, so no payment method was collected and nothing will be charged. It bills $50/year once the plan is connected and you approve it in PayPal.</p>`;
+  }
 }
 
 /* ----------------------- INTEGRATIONS ----------------------- */
@@ -788,7 +1202,7 @@ function pickIntegration(id){
   box.innerHTML = `
     <form class="card" style="margin-top:1.5rem" onsubmit="return false">
       <h3 style="margin:.2rem 0">Get ${pickedInt.name}</h3>
-      <p class="small muted" style="margin:.25rem 0 1rem">${pickedInt.billing === "once" ? `One payment of $${pickedInt.price}. We set it up, test it with you, and hand it over — yours from then on.` : `$${pickedInt.price}/month, starting today. Cancel any time from the link in any receipt; it runs to the end of the paid month.`}</p>
+      <p class="small muted" style="margin:.25rem 0 1rem">${pickedInt.billing === "once" ? `One payment of $${pickedInt.price}. We set it up, test it with you, and hand it over — yours from then on.` : `$${pickedInt.price}/month. Today you pay the first month. After that, it continues only through a PayPal subscription you approve — this checkout doesn't start one, so nothing more is charged automatically.`}</p>
       <div class="grid2">
         <div class="field"><label for="i-church">Your church's name</label><input type="text" id="i-church" maxlength="80" placeholder="Grace Community Church"></div>
         <div class="field"><label for="i-email">Your email</label><input type="email" id="i-email" maxlength="80" placeholder="pastor@yourchurch.com"></div>
@@ -859,7 +1273,7 @@ function renderIntButtons(){
         const k = "coupon-uses-" + intCoupon.code.toUpperCase();
         localStorage.setItem(k, String(parseInt(localStorage.getItem(k) || "0", 10) + 1));
       }
-      document.getElementById("integrationCheckout").innerHTML = `<p class="ok-banner" role="status" style="margin-top:1.5rem">✓ ${pickedInt.name} is yours — paid ${money(pickedInt.price * 100 - intDiscount())} through PayPal. Your receipt and the setup steps are on their way to ${esc(val("i-email")) || "your email"}.</p>`;
+      document.getElementById("integrationCheckout").innerHTML = `<p class="ok-banner" role="status" style="margin-top:1.5rem">✓ ${pickedInt.name} is yours — paid ${money(pickedInt.price * 100 - intDiscount())} through PayPal. PayPal emails its own receipt for payments it processes; nothing else is emailed to you — we set it up with you from here.</p>`;
     }, m => { err.textContent = m; err.hidden = false; }))
     .catch(e => { err.textContent = e.message; err.hidden = false; });
 }
@@ -868,7 +1282,7 @@ function completeIntFree(){
     const k = "coupon-uses-" + intCoupon.code.toUpperCase();
     localStorage.setItem(k, String(parseInt(localStorage.getItem(k) || "0", 10) + 1));
   }
-  document.getElementById("integrationCheckout").innerHTML = `<p class="ok-banner" role="status" style="margin-top:1.5rem">✓ ${pickedInt.name} is yours — $0.00 today${intCoupon ? ` with coupon ${esc(intCoupon.code.toUpperCase())}` : ""}; nothing was charged. Your setup steps are on their way to ${esc(val("i-email")) || "your email"}.</p>`;
+  document.getElementById("integrationCheckout").innerHTML = `<p class="ok-banner" role="status" style="margin-top:1.5rem">✓ ${pickedInt.name} is yours — $0.00 today${intCoupon ? ` with coupon ${esc(intCoupon.code.toUpperCase())}` : ""}; nothing was charged, so there is no PayPal receipt for this one. We set it up with you from here — nothing is emailed.</p>`;
 }
 document.addEventListener("input", e => { if (e.target && ["i-church","i-email"].includes(e.target.id)) renderIntButtons(); });
 
