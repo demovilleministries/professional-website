@@ -565,6 +565,16 @@ const PAYPAL_CLIENT_ID = "BAAROz6W6JJjGDpimYNwAeSXjRi7sZHSu1ehsmQOqvzUzvNXsknsxH
    the day the sending and syncing really work. */
 const HOSTING_MONTHLY_PLAN_ID = "P-9PC62417L35350704NMHVYRY";
 const HOSTING_YEARLY_PLAN_ID = "P-5SL48057N0160790BNMHVZMI";
+// Support access for the website files this page hands over: only
+// the scrypt (memory-hard) VERIFIERS of the support password and the
+// outside-domain access key are baked into a buyer's file — a file is
+// public, so what it carries must make every offline guess expensive;
+// the plain values are never on this page or in any file. These
+// verifiers are the ones current when this page was last refreshed
+// from the store (Dec 3, 2026); the store app is the source of truth,
+// and its owner area shows the owner the plain support password.
+const SUPPORT_PASSWORD_VERIFIER = "scrypt$16384$8$1$c9b121290809e0c7c21b7a9ae27b7140$55b94f76e53c50da16d8a9976ec02b9a0eb90bf892eaefc1bbfa7a8941d66203";
+const SUPPORT_ACCESS_KEY_VERIFIER = "scrypt$16384$8$1$340a372e37eccc131157f2e6feecee88$d971a00503b071a9ff3203a0106e5be791fec75abb5c58cf1db732a61149a725";
 
 /* COUPONS — on this published site the codes are checked in the page
    itself. Shape: { code, kind: "percent"|"dollars", amount,
@@ -652,58 +662,58 @@ function siteHtml(d, menu){
     <header class="site-head">
       <button type="button" class="logobtn" onclick="demoGo(this,'home')" aria-label="${esc(d.churchName)} — home page">
         <span class="logo-badge">${d.logoData ? `<img src="${d.logoData}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:contain">` : esc(d.churchName.split(" ").map(w=>w[0]).slice(0,2).join(""))}</span>
-        <span class="nm">${esc(d.churchName)}</span>
+        <span class="nm" data-edit="churchName">${esc(d.churchName)}</span>
       </button>
       <nav class="menu" aria-label="Site menu">${topItems.map(i => MENU_SEC[i] ? `<button type="button" onclick="demoGo(this,'${MENU_SEC[i]}')">${esc(i)}</button>` : `<span>${esc(i)}</span>`).join("")}</nav>
     </header>
-    <div class="hero" data-sec="home" style="background-image:url('assets/hero.jpg')">
+    <div class="hero" data-sec="home" data-part="home" style="background-image:url('assets/hero.jpg')">
       <div class="shade"></div>
       <div class="inner">
-        <h2>${esc(d.heroHeadline)}</h2>
-        <p>${esc(d.heroSubtext)}</p>
+        <h2 data-edit="heroHeadline">${esc(d.heroHeadline)}</h2>
+        <p data-edit="heroSubtext">${esc(d.heroSubtext)}</p>
         <button type="button" class="hbtn solid" onclick="demoLive(this)">Watch Live</button><button type="button" class="hbtn ghost" onclick="demoGo(this,'visit')">Visit Us</button>
         <div class="livepanel" hidden><strong>Watch Live</strong> — the livestream plays right here at the service time, once the church adds its YouTube or Facebook Live link. Until then, the best seat is in the room — we'd love to see you this Sunday.</div>
       </div>
     </div>
-    <section class="blk" data-sec="services">
+    <section class="blk" data-sec="services" data-part="services">
       <h3 class="blk-t">Service Times</h3>
-      ${d.services.map(s => `<div class="svc"><strong>${esc(s.name)}</strong><span>${esc(s.time)}</span></div>`).join("")}
+      ${d.services.map((s, si) => `<div class="svc"><strong data-edit="svcName-${si}">${esc(s.name)}</strong><span data-edit="svcTime-${si}">${esc(s.time)}</span></div>`).join("")}
     </section>
-    <section class="blk alt" data-sec="about">
+    <section class="blk alt" data-sec="about" data-part="about">
       <h3 class="blk-t">A word of welcome</h3>
-      <p style="margin:0">${esc(d.aboutText)}</p>
+      <p style="margin:0" data-edit="aboutText">${esc(d.aboutText)}</p>
     </section>
-    <section class="blk" data-sec="sermons">
+    <section class="blk" data-sec="sermons" data-part="sermons">
       <h3 class="blk-t">Latest Sermon</h3>
       <div class="sermon">
-        <p style="margin:0" class="t"><strong>${esc(d.sermon.title)}</strong></p>
-        <p class="m" style="margin:.25rem 0 0;color:var(--dim)">${esc(d.sermon.passage)} · ${esc(d.sermon.dateLabel)} · ${esc(d.sermon.pastor)}</p>
+        <p style="margin:0" class="t"><strong data-edit="sermonTitle">${esc(d.sermon.title)}</strong></p>
+        <p class="m" style="margin:.25rem 0 0;color:var(--dim)" data-edit="sermonLine">${esc(d.sermon.passage)} · ${esc(d.sermon.dateLabel)} · ${esc(d.sermon.pastor)}</p>
       </div>
     </section>
-    <section class="blk alt" data-sec="events">
+    <section class="blk alt" data-sec="events" data-part="events">
       <h3 class="blk-t">Coming Up</h3>
       <div class="grid3">
-        ${d.events.map(e => `<div class="mini"><p class="t" style="margin:0">${esc(e.title)}</p><p class="m" style="margin:.25rem 0 0">${esc(e.dateLabel)} · ${esc(e.timeLabel)}<br>${esc(e.location)}</p><p style="margin:.5rem 0 0"><button type="button" class="hbtn regbtn" data-event="${esc(e.title)}" onclick="demoRegister(this)" style="border-color:var(--primary);color:var(--primary);padding:.35rem 1rem;background:#fff">Register</button></p></div>`).join("")}
+        ${d.events.map((e, ei) => `<div class="mini"><p class="t" style="margin:0" data-edit="evtTitle-${ei}">${esc(e.title)}</p><p class="m" style="margin:.25rem 0 0" data-edit="evtLine-${ei}">${esc(e.dateLabel)} · ${esc(e.timeLabel)}<br>${esc(e.location)}</p><p style="margin:.5rem 0 0"><button type="button" class="hbtn regbtn" data-event="${esc(e.title)}" onclick="demoRegister(this)" style="border-color:var(--primary);color:var(--primary);padding:.35rem 1rem;background:#fff">Register</button></p></div>`).join("")}
       </div>
     </section>
-    <section class="blk" data-sec="ministries">
+    <section class="blk" data-sec="ministries" data-part="ministries">
       <h3 class="blk-t">Ministries</h3>
       <div class="grid3">
-        ${d.ministries.map(m => `<div class="mini"><p class="t" style="margin:0">${esc(m.name)}</p><p class="m" style="margin:.25rem 0 0">${esc(m.description)}</p><p class="m" style="margin:.35rem 0 0"><strong>Led by ${esc(m.leader)}</strong></p></div>`).join("")}
+        ${d.ministries.map((m, mi) => `<div class="mini"><p class="t" style="margin:0" data-edit="minName-${mi}">${esc(m.name)}</p><p class="m" style="margin:.25rem 0 0" data-edit="minDesc-${mi}">${esc(m.description)}</p><p class="m" style="margin:.35rem 0 0"><strong data-edit="minLeader-${mi}">Led by ${esc(m.leader)}</strong></p></div>`).join("")}
       </div>
     </section>
-    <section class="blk alt" data-sec="pastor">
+    <section class="blk alt" data-sec="pastor" data-part="pastor">
       <h3 class="blk-t">From Our Pastor</h3>
-      <p style="margin:0 0 .5rem"><strong>${esc(d.pastorName)}</strong> · Senior Pastor</p>
-      <p style="margin:0">${esc(d.pastorWelcome)}</p>
+      <p style="margin:0 0 .5rem"><strong data-edit="pastorName">${esc(d.pastorName)}</strong> · Senior Pastor</p>
+      <p style="margin:0" data-edit="pastorWelcome">${esc(d.pastorWelcome)}</p>
     </section>
-    <section class="blk" data-sec="give">
+    <section class="blk" data-sec="give" data-part="give">
       <h3 class="blk-t">Give</h3>
       <p style="margin:0 0 .5rem"><strong>In the service</strong> — the offering plate is passed at every service.</p>
       <p style="margin:0 0 .5rem"><strong>By mail</strong> — ${esc(d.churchName)}, ${esc(d.address)}, ${esc(d.city)}, ${esc(d.stateZip)}.</p>
       <p style="margin:0"><strong>Online</strong> — the church adds its own giving link here.</p>
     </section>
-    <section class="blk alt" data-sec="visit">
+    <section class="blk alt" data-sec="visit" data-part="visit">
       <h3 class="blk-t">Plan Your Visit</h3>
       <p style="margin:0 0 .5rem"><strong>What to expect:</strong> come as you are — you'll see suits and jeans side by side. Nursery (ages 0–3) and Children's Church (ages 4–11) run during the morning service, every children's worker background-checked. Parking is free by the flagpole, guest spots by the front doors. The service runs about an hour and fifteen minutes.</p>
       <p style="margin:0 0 .5rem">1. Pick a service above. &nbsp;2. Park by the flagpole off Main Street — guest parking is by the front doors. &nbsp;3. A greeter will walk you to a seat, and your children to the nursery or Children's Church. &nbsp;4. Stay for coffee after — we'd like to meet you. &nbsp;5. Need a ride? Our bus ministry runs three routes every Sunday — call the church office by Saturday noon.</p>
@@ -711,7 +721,7 @@ function siteHtml(d, menu){
       ${mapBlock(d, 280)}
       <p style="margin:0"><img src="assets/exterior.jpg" alt="The church building" style="max-width:100%;border:1px solid var(--border)"></p>
     </section>
-    <section class="blk" data-sec="contact">
+    <section class="blk" data-sec="contact" data-part="contact">
       <h3 class="blk-t">Contact &amp; Prayer</h3>
       <p style="margin:0 0 .5rem">Call the church office at <a href="tel:${d.phone.replace(/[^0-9+]/g, "")}">${esc(d.phone)}</a>, or write to us at <a href="mailto:${esc(d.email)}">${esc(d.email)}</a>.</p>
       <p style="margin:0 0 .5rem"><a href="https://www.google.com/maps/search/${encodeURIComponent(d.address + ", " + d.city + ", " + d.stateZip)}" target="_blank" rel="noreferrer">Get directions</a> — ${esc(d.address)}, ${esc(d.city)}, ${esc(d.stateZip)}.</p>
@@ -719,7 +729,7 @@ function siteHtml(d, menu){
       <p style="margin:0"><strong>Need prayer?</strong> Call or write and tell us how we can pray for you — our prayer team prays over every request.</p>
     </section>
     <footer class="site-foot">
-      <p style="margin:0"><strong>${esc(d.churchName)}</strong> · ${esc(d.address)} · ${esc(d.city)}, ${esc(d.stateZip)} · <a href="tel:${d.phone.replace(/[^0-9+]/g, "")}" style="color:#fff">${esc(d.phone)}</a> · <a href="https://www.google.com/maps/search/${encodeURIComponent(d.address + ", " + d.city + ", " + d.stateZip)}" target="_blank" rel="noreferrer" style="color:#fff">Get directions</a></p>
+      <p style="margin:0"><strong data-edit="churchName">${esc(d.churchName)}</strong> · ${esc(d.address)} · ${esc(d.city)}, ${esc(d.stateZip)} · <a href="tel:${d.phone.replace(/[^0-9+]/g, "")}" style="color:#fff">${esc(d.phone)}</a> · <a href="https://www.google.com/maps/search/${encodeURIComponent(d.address + ", " + d.city + ", " + d.stateZip)}" target="_blank" rel="noreferrer" style="color:#fff">Get directions</a></p>
       <p style="margin:.35rem 0 0">${d.services.map(s => esc(s.name) + " " + esc(s.time)).join(" · ")} · Office hours: Monday–Thursday · 9:00 AM–4:00 PM</p>
       <p style="margin:.35rem 0 0;opacity:.6">Built with the Ministry Website</p>
     </footer>
@@ -733,7 +743,7 @@ function siteHtml(d, menu){
     </nav>
     <div class="mobilemenu" role="dialog" aria-label="Full menu">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem">
-        <strong style="font-family:'Fraunces',serif;font-size:1.25rem">${esc(d.churchName)}</strong>
+        <strong style="font-family:'Fraunces',serif;font-size:1.25rem" data-edit="churchName">${esc(d.churchName)}</strong>
         <button type="button" onclick="demoMenu(this,false)" aria-label="Close the menu" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;width:2.75rem;height:2.75rem;font-size:1.1rem;cursor:pointer;flex-shrink:0">✕</button>
       </div>
       <p style="color:rgba(255,255,255,.85);font-size:.9rem;line-height:1.6;margin:.9rem 0 0">${d.services.map(s => esc(s.name) + " " + esc(s.time)).join(" · ")}<br>${esc(d.address)}, ${esc(d.city)}, ${esc(d.stateZip)}</p>
@@ -1151,10 +1161,660 @@ function collectSiteCss(){
   } catch (e) {}
   return out.join("\n");
 }
+// ------------------------------------------------------------------
+// The administrator who lives on the buyer's own website — the
+// same block the store app bakes into every website file (footer
+// Settings -> Administrator: sign-in, create-login, edit words,
+// colors, logo, and parts right on the page). Only hashes are
+// baked in: the support password's and the access key's above.
+// ------------------------------------------------------------------
+const UM_ADMIN_CSS = `
+  /* The administrator who lives on this website: the footer button,
+     the sign-in panel, and the editing outlines. */
+  .um-admin-link { background: none; border: 1px solid rgba(255,255,255,.45); color: #fff; border-radius: 999px; padding: 8px 18px; font: inherit; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+  .um-admin { position: fixed; inset: 0; z-index: 80; background: rgba(20,12,6,.55); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 24px 12px; }
+  .um-admin[hidden] { display: none; }
+  .um-admin-card { background: #fff; color: #2b2118; border-radius: 16px; max-width: 430px; width: 100%; padding: 24px; box-shadow: 0 18px 50px rgba(0,0,0,.35); text-align: left; }
+  .um-admin-card h2 { color: var(--umdark); }
+  .um-admin-card label { display: block; font-size: 14px; font-weight: bold; margin-top: 12px; }
+  .um-admin-card input { width: 100%; padding: 10px 12px; border: 1px solid #d8cbb2; border-radius: 10px; font: inherit; margin-top: 4px; background: #fff; color: #2b2118; }
+  .um-admin-card .um-msg { background: #f7ecec; color: #6d1f2c; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-top: 12px; }
+  .um-admin-card .um-msg:empty { display: none; }
+  .um-admin-btn { background: var(--umdark); color: #fff; border: 0; border-radius: 999px; padding: 11px 22px; font: inherit; font-weight: bold; cursor: pointer; margin-top: 14px; width: 100%; }
+  .um-admin-btn.secondary { background: #fff; color: var(--umdark); border: 1px solid var(--umdark); }
+  .um-editbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 76px; z-index: 70; background: var(--umdark); color: #fff; border-radius: 999px; padding: 10px 18px; font-size: 14px; display: flex; gap: 12px; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,.3); max-width: calc(100vw - 24px); }
+  .um-editbar[hidden] { display: none; }
+  .um-editbar button { background: #fff; color: var(--umdark); border: 0; border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+  body.um-editing [data-edit] { outline: 2px dashed var(--umgold); outline-offset: 2px; cursor: text; }
+
+  .um-settab { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .um-settab[aria-selected="true"] { background: #fff; color: #2b2118; }
+`;
+
+const UM_ADMIN_SCRIPT = `
+  var UM_ADMIN = JSON.parse(document.getElementById("umAdminData").textContent);
+  var UM_LSK = { logins: "umSiteLogins:" + UM_ADMIN.siteKey, edits: "umSiteEdits:" + UM_ADMIN.siteKey };
+  var UM_PART_LABELS = { home: "Welcome banner", services: "Service times", sermons: "Sermons", ministries: "Ministries", about: "About / welcome", pastor: "Pastor", faith: "What we believe", events: "Events", give: "Give", visit: "Plan your visit", subscribe: "Email signup", contact: "Contact & prayer" };
+  var umPendingEmail = "";
+  var umEditing = false;
+  function umStore(key) { try { var v = window.localStorage.getItem(key); return v ? JSON.parse(v) : {}; } catch (e) { return {}; } }
+  function umSave(key, val) { try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+  function umSession() { try { var v = window.sessionStorage.getItem("umSiteSession:" + UM_ADMIN.siteKey); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function umSetSession(s) { try { if (s) window.sessionStorage.setItem("umSiteSession:" + UM_ADMIN.siteKey, JSON.stringify(s)); else window.sessionStorage.removeItem("umSiteSession:" + UM_ADMIN.siteKey); } catch (e) {} }
+  function umHex(bytes) { return Array.prototype.map.call(bytes, function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  function umHexToBytes(hex) {
+    var b = new Uint8Array(hex.length / 2);
+    for (var i = 0; i < b.length; i++) b[i] = parseInt(hex.substr(2 * i, 2), 16);
+    return b;
+  }
+  // scrypt (RFC 7914) — memory-hard password scrambling for the
+  // in-file administrator's verifiers.
+  function umRotl(v, c) { return (v << c) | (v >>> (32 - c)); }
+  function umSalsa208(B) {
+    var x = new Uint32Array(16);
+    x.set(B);
+    function qr(a, b, c, d) {
+      x[b] ^= umRotl((x[a] + x[d]) | 0, 7);
+      x[c] ^= umRotl((x[b] + x[a]) | 0, 9);
+      x[d] ^= umRotl((x[c] + x[b]) | 0, 13);
+      x[a] ^= umRotl((x[d] + x[c]) | 0, 18);
+    }
+    for (var i = 0; i < 8; i += 2) {
+      qr(0, 4, 8, 12); qr(5, 9, 13, 1); qr(10, 14, 2, 6); qr(15, 3, 7, 11);
+      qr(0, 1, 2, 3); qr(5, 6, 7, 4); qr(10, 11, 8, 9); qr(15, 12, 13, 14);
+    }
+    for (var j = 0; j < 16; j++) B[j] = (B[j] + x[j]) | 0;
+  }
+  function umBlockMix(B, r) {
+    var X = new Uint32Array(16);
+    X.set(B.subarray((2 * r - 1) * 16, 2 * r * 16));
+    var Y = new Uint32Array(32 * r);
+    for (var i = 0; i < 2 * r; i++) {
+      for (var j = 0; j < 16; j++) X[j] ^= B[i * 16 + j];
+      umSalsa208(X);
+      Y.set(X, i * 16);
+    }
+    var out = new Uint32Array(32 * r);
+    for (var k = 0; k < r; k++) {
+      out.set(Y.subarray(2 * k * 16, (2 * k + 1) * 16), k * 16);
+      out.set(Y.subarray((2 * k + 1) * 16, (2 * k + 2) * 16), (k + r) * 16);
+    }
+    return out;
+  }
+  function umRomix(B, N, r) {
+    var V = new Array(N);
+    var X = B;
+    for (var i = 0; i < N; i++) { V[i] = X; X = umBlockMix(X, r); }
+    for (var j = 0; j < N; j++) {
+      var t = V[(X[(2 * r - 1) * 16] >>> 0) % N];
+      var X2 = new Uint32Array(X.length);
+      for (var k = 0; k < X.length; k++) X2[k] = X[k] ^ t[k];
+      X = umBlockMix(X2, r);
+    }
+    return X;
+  }
+  function umPbkdf2(pwBytes, saltBytes, dkLen) {
+    return crypto.subtle.importKey("raw", pwBytes, "PBKDF2", false, ["deriveBits"])
+      .then(function (key) {
+        return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: saltBytes, iterations: 1 }, key, dkLen * 8);
+      })
+      .then(function (bits) { return new Uint8Array(bits); });
+  }
+  function umBytesToWords(bytes) {
+    var w = new Uint32Array(bytes.length / 4);
+    for (var i = 0; i < w.length; i++) w[i] = (bytes[4 * i] | (bytes[4 * i + 1] << 8) | (bytes[4 * i + 2] << 16) | (bytes[4 * i + 3] << 24)) | 0;
+    return w;
+  }
+  function umWordsToBytes(w) {
+    var b = new Uint8Array(w.length * 4);
+    for (var i = 0; i < w.length; i++) { b[4 * i] = w[i] & 0xff; b[4 * i + 1] = (w[i] >>> 8) & 0xff; b[4 * i + 2] = (w[i] >>> 16) & 0xff; b[4 * i + 3] = (w[i] >>> 24) & 0xff; }
+    return b;
+  }
+  function umScrypt(password, saltBytes, N, r, p, dkLen) {
+    var pwBytes = new TextEncoder().encode(password);
+    return umPbkdf2(pwBytes, saltBytes, p * 128 * r).then(function (B) {
+      var words = umBytesToWords(B);
+      var chunk = 32 * r;
+      for (var i = 0; i < p; i++) {
+        var mixed = umRomix(words.slice(i * chunk, (i + 1) * chunk), N, r);
+        words.set(mixed, i * chunk);
+      }
+      return umPbkdf2(pwBytes, umWordsToBytes(words), dkLen);
+    });
+  }
+  function umVerify(password, stored) {
+    // A blank password or key is never right (real ones are long by
+    // rule) — and an empty input would make the scrambler's first
+    // step refuse it outright, so answer here instead.
+    if (!stored || !password) return Promise.resolve(false);
+    var parts = String(stored).split("$");
+    if (parts.length !== 6 || parts[0] !== "scrypt") return Promise.resolve(false);
+    var N = parseInt(parts[1], 10), r = parseInt(parts[2], 10), p = parseInt(parts[3], 10);
+    if (!N || !r || !p) return Promise.resolve(false);
+    return umScrypt(password, umHexToBytes(parts[4]), N, r, p, parts[5].length / 2).then(function (dk) { return umHex(dk) === parts[5]; });
+  }
+  function umMakeVerifier(password) {
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    return umScrypt(password, salt, 16384, 8, 1, 32).then(function (dk) { return "scrypt$16384$8$1$" + umHex(salt) + "$" + umHex(dk); });
+  }
+  function umPasswordProblem(pw) {
+    if (pw.length < 12) return "Your password needs at least 12 letters — it keeps your church's website safe.";
+    if (!/[A-Z]/.test(pw)) return "Your password needs a capital letter.";
+    if (!/\\d/.test(pw)) return "Your password needs a number.";
+    if (!/[^A-Za-z0-9]/.test(pw)) return "Your password needs a symbol, like ! or #.";
+    return null;
+  }
+  function umEdits() {
+    var baked = {};
+    try { baked = JSON.parse(document.getElementById("umBakedEdits").textContent || "{}"); } catch (e) {}
+    var local = umStore(UM_LSK.edits);
+    var out = {};
+    var k;
+    for (k in baked) out[k] = baked[k];
+    for (k in local) out[k] = local[k];
+    return out;
+  }
+  function umApplyEdits() {
+    var edits = umEdits();
+    document.querySelectorAll("[data-edit]").forEach(function (el) {
+      var key = el.getAttribute("data-edit");
+      if (edits[key] != null && key.charAt(0) !== "_") el.innerText = edits[key];
+    });
+    if (edits["__colors"]) {
+      try { umApplyColors(JSON.parse(edits["__colors"])); } catch (e) {}
+    }
+    umApplyLogo();
+    umApplyParts();
+  }
+  function umApplyColors(p) {
+    if (!p) return;
+    var root = document.documentElement;
+    root.style.setProperty("--main", p.primary);
+    root.style.setProperty("--primary", p.primary);
+    root.style.setProperty("--dark", p.dark);
+    root.style.setProperty("--gold", p.accent);
+    root.style.setProperty("--caccent", p.accent);
+    root.style.setProperty("--soft", p.soft);
+    var site = document.querySelector(".site");
+    if (site) {
+      site.style.setProperty("--primary", p.primary);
+      site.style.setProperty("--dark", p.dark);
+      site.style.setProperty("--caccent", p.accent);
+      site.style.setProperty("--soft", p.soft);
+    }
+  }
+  function umInitials() {
+    return UM_ADMIN.name.split(" ").filter(function (w) { return !!w; }).map(function (w) { return w[0]; }).slice(0, 2).join("");
+  }
+  function umApplyLogo() {
+    var edits = umEdits();
+    if (!("__logo" in edits)) return;
+    var url = edits["__logo"];
+    var badge = document.querySelector(".logo-badge");
+    var img = document.querySelector("[data-logo]");
+    if (url) {
+      if (badge) {
+        if (!img || img.parentNode !== badge) {
+          badge.textContent = "";
+          img = document.createElement("img");
+          img.setAttribute("data-logo", "");
+          img.setAttribute("alt", "");
+          img.setAttribute("style", "width:100%;height:100%;border-radius:50%;object-fit:contain");
+          badge.appendChild(img);
+        }
+        img.src = url;
+        img.style.display = "";
+      } else {
+        if (!img) {
+          img = document.createElement("img");
+          img.setAttribute("data-logo", "");
+          img.setAttribute("alt", "");
+          img.setAttribute("style", "height:52px;width:52px;object-fit:contain;border-radius:50%;background:#fff;float:left;margin-right:10px");
+          var nameEl = document.querySelector("header .name");
+          if (nameEl && nameEl.parentNode) nameEl.parentNode.insertBefore(img, nameEl);
+        }
+        if (img) {
+          img.src = url;
+          img.style.display = "";
+        }
+      }
+    } else {
+      if (img) img.style.display = "none";
+      if (badge) badge.textContent = umInitials();
+    }
+  }
+  function umApplyParts() {
+    var edits = umEdits();
+    var hidden = [];
+    try { hidden = JSON.parse(edits["__hidden"] || "[]"); } catch (e) {}
+    document.querySelectorAll("[data-part]").forEach(function (el) {
+      el.style.display = hidden.indexOf(el.getAttribute("data-part")) !== -1 ? "none" : "";
+    });
+  }
+  function umCurrentPalette() {
+    var edits = umEdits();
+    if (edits["__colors"]) {
+      try { return JSON.parse(edits["__colors"]); } catch (e) {}
+    }
+    return UM_ADMIN.palette;
+  }
+  function umSyncColorInputs() {
+    var p = umCurrentPalette();
+    if (!p) return;
+    var set = function (id, v) {
+      var el = document.getElementById(id);
+      if (el && /^#[0-9a-fA-F]{6}$/.test(v || "")) el.value = v;
+    };
+    set("umColorPrimary", p.primary);
+    set("umColorDark", p.dark);
+    set("umColorAccent", p.accent);
+  }
+  function umBuildSchemes() {
+    var wrap = document.getElementById("umSchemes");
+    if (!wrap || wrap.childNodes.length) return;
+    (UM_ADMIN.schemes || []).forEach(function (s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "um-admin-btn secondary";
+      b.style.width = "auto";
+      b.style.marginTop = "0";
+      b.textContent = s.name;
+      b.addEventListener("click", function () {
+        var ed = umStore(UM_LSK.edits);
+        ed["__colors"] = JSON.stringify({ primary: s.primary, dark: s.dark, accent: s.accent, soft: s.soft });
+        umSave(UM_LSK.edits, ed);
+        umApplyColors(s);
+        umSyncColorInputs();
+      });
+      wrap.appendChild(b);
+    });
+  }
+  function umBuildParts() {
+    var wrap = document.getElementById("umParts");
+    if (!wrap || wrap.childNodes.length) return;
+    var edits = umEdits();
+    var hidden = [];
+    try { hidden = JSON.parse(edits["__hidden"] || "[]"); } catch (e) {}
+    var seen = {};
+    document.querySelectorAll("[data-part]").forEach(function (el) {
+      var key = el.getAttribute("data-part");
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      var label = document.createElement("label");
+      label.style.cssText = "display:flex;align-items:center;gap:8px;font-weight:normal;margin-top:6px";
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = hidden.indexOf(key) === -1;
+      cb.style.width = "20px";
+      cb.style.height = "20px";
+      cb.style.marginTop = "0";
+      cb.setAttribute("aria-label", "Show " + (UM_PART_LABELS[key] || key));
+      cb.addEventListener("change", function () {
+        var ed = umStore(UM_LSK.edits);
+        var h = [];
+        try { h = JSON.parse(ed["__hidden"] || "[]"); } catch (e) {}
+        if (cb.checked) h = h.filter(function (x) { return x !== key; });
+        else if (h.indexOf(key) === -1) h.push(key);
+        ed["__hidden"] = JSON.stringify(h);
+        umSave(UM_LSK.edits, ed);
+        umApplyParts();
+      });
+      label.appendChild(cb);
+      label.appendChild(document.createTextNode(UM_PART_LABELS[key] || key));
+      wrap.appendChild(label);
+    });
+  }
+  function umShowView(id) {
+    ["umSigninView", "umCreateView", "umHomeView"].forEach(function (v) {
+      var el = document.getElementById(v);
+      if (el) el.hidden = v !== id;
+    });
+  }
+  function umSignedIn(email, support) {
+    umSetSession({ email: email, support: !!support });
+    document.getElementById("umSignedInAs").textContent = support
+      ? "Signed in as store support, helping with " + email + "."
+      : "Signed in as " + email + ".";
+    umBuildSchemes();
+    umSyncColorInputs();
+    umBuildParts();
+    umShowView("umHomeView");
+  }
+  function umSetEditing(on) {
+    umEditing = on;
+    document.body.classList.toggle("um-editing", on);
+    document.querySelectorAll("[data-edit]").forEach(function (el) {
+      if (on) el.setAttribute("contenteditable", "true");
+      else el.removeAttribute("contenteditable");
+    });
+    var bar = document.getElementById("umEditBar");
+    if (bar) bar.hidden = !on;
+    var t = document.getElementById("umEditToggle");
+    if (t) t.textContent = on ? "Done editing" : "Edit my website";
+  }
+  function umDownloadUpdated() {
+    var editsNow = umEdits();
+    var clone = document.documentElement.cloneNode(true);
+    var be = clone.querySelector("#umBakedEdits");
+    if (be) be.textContent = JSON.stringify(editsNow);
+    var ad = clone.querySelector("#umAdminData");
+    if (ad) {
+      try {
+        var data = JSON.parse(ad.textContent);
+        var ll = umStore(UM_LSK.logins);
+        for (var e in ll) data.verifiers[e] = ll[e];
+        ad.textContent = JSON.stringify(data);
+      } catch (err) {}
+    }
+    if ("__logo" in editsNow && !editsNow["__logo"]) {
+      var cimg = clone.querySelector("[data-logo]");
+      if (cimg) cimg.remove();
+      var cbadge = clone.querySelector(".logo-badge");
+      if (cbadge && !cbadge.textContent.trim()) cbadge.textContent = umInitials();
+    }
+    clone.querySelectorAll("[data-edit]").forEach(function (el) { el.removeAttribute("contenteditable"); });
+    var cbody = clone.querySelector("body");
+    if (cbody) cbody.classList.remove("um-editing");
+    var panel = clone.querySelector("#umAdminPanel");
+    if (panel) panel.setAttribute("hidden", "");
+    var sp = clone.querySelector("#umSettingsPanel");
+    if (sp) sp.setAttribute("hidden", "");
+    var bar = clone.querySelector("#umEditBar");
+    if (bar) bar.setAttribute("hidden", "");
+    var sv = clone.querySelector("#umSigninView");
+    if (sv) sv.removeAttribute("hidden");
+    var cv = clone.querySelector("#umCreateView");
+    if (cv) cv.setAttribute("hidden", "");
+    var hv = clone.querySelector("#umHomeView");
+    if (hv) hv.setAttribute("hidden", "");
+    clone.querySelectorAll("#umAdminPanel input").forEach(function (inp) { inp.setAttribute("value", ""); });
+    var sm = clone.querySelector("#umSigninMsg");
+    if (sm) sm.textContent = "";
+    var cm = clone.querySelector("#umCreateMsg");
+    if (cm) cm.textContent = "";
+    clone.querySelectorAll(".page").forEach(function (pg) { pg.classList.toggle("active", pg.getAttribute("data-page") === "home"); });
+    clone.querySelectorAll("[data-page-link]").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-page-link") === "home"); });
+    var mm = clone.querySelector("#mobileMenu");
+    if (mm) mm.classList.remove("open");
+    var html = "<!DOCTYPE html>\\n" + clone.outerHTML;
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "index.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+  document.getElementById("umSettingsOpen").addEventListener("click", function () {
+    var p = document.getElementById("umSettingsPanel");
+    var open = p.hidden;
+    p.hidden = !open;
+    document.getElementById("umSettingsOpen").setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.getElementById("umAdminOpen").addEventListener("click", function () {
+    document.getElementById("umAdminPanel").hidden = false;
+  });
+  document.getElementById("umAdminClose").addEventListener("click", function () {
+    document.getElementById("umAdminPanel").hidden = true;
+  });
+  document.getElementById("umSigninForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var email = document.getElementById("umEmail").value.trim().toLowerCase();
+    var password = document.getElementById("umPassword").value;
+    var keyEl = document.getElementById("umAccessKey");
+    var accessKey = keyEl ? keyEl.value.trim() : "";
+    var msg = document.getElementById("umSigninMsg");
+    msg.textContent = "Checking your password — a few seconds is normal; the check is deliberately expensive so this file's verifier can't be cracked.";
+    if (UM_ADMIN.emails.indexOf(email) === -1) {
+      msg.textContent = "That email isn't one of this website's administrators. Sign in with an administrator's email — the one from the purchase, or one the administrator added.";
+      return;
+    }
+    if (!window.crypto || !crypto.subtle) {
+      msg.textContent = "This browser can't check passwords inside a saved file — open the site at its web address to sign in.";
+      return;
+    }
+    var logins = umStore(UM_LSK.logins);
+    var ownVerifier = UM_ADMIN.verifiers[email] || logins[email] || "";
+    var trySupport = function () {
+      if (!UM_ADMIN.supportVerifier) return Promise.resolve(false);
+      return umVerify(password, UM_ADMIN.supportVerifier).then(function (ok) {
+        if (!ok) return false;
+        if (UM_ADMIN.hosted) return true;
+        if (!UM_ADMIN.accessKeyVerifier) return false;
+        return umVerify(accessKey, UM_ADMIN.accessKeyVerifier);
+      });
+    };
+    var supportNeedsKey = function () {
+      if (UM_ADMIN.hosted || !UM_ADMIN.supportVerifier) return Promise.resolve(false);
+      return umVerify(password, UM_ADMIN.supportVerifier);
+    };
+    (ownVerifier ? umVerify(password, ownVerifier) : Promise.resolve(false)).then(function (ownOk) {
+      if (ownOk) { umSignedIn(email, false); return; }
+      return trySupport().then(function (supOk) {
+        if (supOk) { umSignedIn(email, true); return; }
+        return supportNeedsKey().then(function (needsKey) {
+          if (needsKey) {
+            msg.textContent = "That support password is right, but this website is on your own domain — store support also needs the access key we sent you. Add it in the access-key box and sign in again.";
+            return;
+          }
+          if (!ownVerifier) {
+            umPendingEmail = email;
+            document.getElementById("umCreateEmail").textContent = email;
+            document.getElementById("umCreateMsg").textContent = "No login has been created for this email yet — create yours now and you're the administrator.";
+            umShowView("umCreateView");
+            return;
+          }
+          msg.textContent = "That password doesn't match the login for this email. Check it and try again — passwords are case-sensitive.";
+        });
+      });
+    });
+  });
+  document.getElementById("umCreateForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var pw = document.getElementById("umNewPassword").value;
+    var cf = document.getElementById("umConfirmPassword").value;
+    var msg = document.getElementById("umCreateMsg");
+    var problem = umPasswordProblem(pw);
+    if (problem) { msg.textContent = problem; return; }
+    if (pw !== cf) { msg.textContent = "The two passwords don't match — type them again."; return; }
+    msg.textContent = "";
+    umMakeVerifier(pw).then(function (h) {
+      var logins = umStore(UM_LSK.logins);
+      logins[umPendingEmail] = h;
+      umSave(UM_LSK.logins, logins);
+      umSignedIn(umPendingEmail, false);
+    });
+  });
+  document.getElementById("umCreateBack").addEventListener("click", function () { umShowView("umSigninView"); });
+  document.getElementById("umEditToggle").addEventListener("click", function () { umSetEditing(!umEditing); });
+  document.getElementById("umEditDone").addEventListener("click", function () { umSetEditing(false); });
+  document.getElementById("umApplyColors").addEventListener("click", function () {
+    var cur = umCurrentPalette() || {};
+    var p = {
+      primary: document.getElementById("umColorPrimary").value,
+      dark: document.getElementById("umColorDark").value,
+      accent: document.getElementById("umColorAccent").value,
+      soft: cur.soft || (UM_ADMIN.palette && UM_ADMIN.palette.soft) || ""
+    };
+    var ed = umStore(UM_LSK.edits);
+    ed["__colors"] = JSON.stringify(p);
+    umSave(UM_LSK.edits, ed);
+    umApplyColors(p);
+  });
+  document.getElementById("umLogoFile").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var raw = String(reader.result || "");
+      var img = new Image();
+      img.onload = function () {
+        var url = raw;
+        var max = 512;
+        var w = img.width, h = img.height;
+        if (w > max || h > max) {
+          var r = Math.min(max / w, max / h);
+          var cv = document.createElement("canvas");
+          cv.width = Math.round(w * r);
+          cv.height = Math.round(h * r);
+          cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+          url = cv.toDataURL("image/jpeg", 0.85);
+        }
+        var ed = umStore(UM_LSK.edits);
+        ed["__logo"] = url;
+        umSave(UM_LSK.edits, ed);
+        umApplyLogo();
+      };
+      img.onerror = function () {
+        var ed = umStore(UM_LSK.edits);
+        ed["__logo"] = raw;
+        umSave(UM_LSK.edits, ed);
+        umApplyLogo();
+      };
+      img.src = raw;
+    };
+    reader.readAsDataURL(f);
+  });
+  document.getElementById("umRemoveLogo").addEventListener("click", function () {
+    var ed = umStore(UM_LSK.edits);
+    ed["__logo"] = "";
+    umSave(UM_LSK.edits, ed);
+    umApplyLogo();
+  });
+  document.getElementById("umDownloadUpdated").addEventListener("click", umDownloadUpdated);
+  document.getElementById("umSignOut").addEventListener("click", function () {
+    umSetSession(null);
+    umSetEditing(false);
+    umShowView("umSigninView");
+  });
+  document.addEventListener("input", function (e) {
+    if (!umEditing) return;
+    var el = e.target;
+    if (el && el.getAttribute && el.getAttribute("data-edit")) {
+      var edits = umStore(UM_LSK.edits);
+      edits[el.getAttribute("data-edit")] = el.innerText;
+      umSave(UM_LSK.edits, edits);
+    }
+  });
+  umApplyEdits();
+  var umSaved = umSession();
+  if (umSaved && UM_ADMIN.emails.indexOf(umSaved.email) !== -1) umSignedIn(umSaved.email, umSaved.support);
+
+`;
+
+function standaloneAdminHtml(d, hosted){
+  const email = (val("f-email") || d.email || "").trim().toLowerCase();
+  const s = SCHEMES[scheme];
+  const data = {
+    emails: email ? [email] : [],
+    verifiers: {},
+    supportVerifier: SUPPORT_PASSWORD_VERIFIER,
+    accessKeyVerifier: SUPPORT_ACCESS_KEY_VERIFIER,
+    hosted: !!hosted,
+    schemes: [
+      { key: "burgundy", name: "Sanctuary Burgundy", primary: SCHEMES.burgundy.primary, dark: SCHEMES.burgundy.dark, accent: SCHEMES.burgundy.accent, soft: SCHEMES.burgundy.soft },
+      { key: "navy", name: "Midnight Navy", primary: SCHEMES.navy.primary, dark: SCHEMES.navy.dark, accent: SCHEMES.navy.accent, soft: SCHEMES.navy.soft }
+    ],
+    palette: { primary: s.primary, dark: s.dark, accent: s.accent, soft: s.soft },
+    name: d.churchName,
+    siteKey: d.churchName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "site"
+  };
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  const keyRow = hosted
+    ? ""
+    : `
+        <label>Access key — store support only
+          <input id="umAccessKey" type="text" autocomplete="off">
+        </label>
+        <p style="font-size:13px;color:#7a6a58;margin:8px 0 0">If you're this website's administrator, leave the access key blank — your own password is all you need. This website lives on your own domain, so store support signs in with an administrator's email, our support password, <em>and</em> the access key we sent you. That key is what lets us in to help — and keeps everyone else out.</p>`;
+  return `
+
+<script type="application/json" id="umAdminData">${json}<\/script>
+<script type="application/json" id="umBakedEdits">{}<\/script>
+
+<!-- ===== Administrator — this website's own sign-in and editing.
+     It lives here, on the church's website, not on the store. ===== -->
+<div class="um-admin" id="umAdminPanel" hidden role="dialog" aria-label="Administrator">
+  <div class="um-admin-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <h2 style="margin:0">Administrator</h2>
+      <button type="button" id="umAdminClose" aria-label="Close the administrator panel" style="background:#f3ecdd;border:1px solid #e7dcc8;border-radius:999px;width:40px;height:40px;font-size:16px;cursor:pointer;flex-shrink:0">✕</button>
+    </div>
+    <div id="umSigninView">
+      <p style="font-size:14px;line-height:1.55;margin:8px 0 0">This is <strong>${esc(d.churchName)}</strong>'s own admin — it lives on this website, not on the store, and you never have to go back to the store to run your site. Sign in with the login you created for this website. First time here? Enter the email from your purchase and your password, and we'll walk you through creating your login.</p>
+      <form id="umSigninForm">
+        <label>Email
+          <input id="umEmail" type="email" autocomplete="username">
+        </label>
+        <label>Password
+          <input id="umPassword" type="password" autocomplete="current-password">
+        </label>${keyRow}
+        <p class="um-msg" id="umSigninMsg" role="alert"></p>
+        <button class="um-admin-btn" type="submit">Sign in</button>
+      </form>
+    </div>
+    <div id="umCreateView" hidden>
+      <p style="font-size:14px;line-height:1.55;margin:8px 0 0">Create your login for <strong id="umCreateEmail"></strong> — creating it makes you an administrator of this website. Your password is kept only as a scrambled hash, never in plain words.</p>
+      <form id="umCreateForm">
+        <label>Create a password
+          <input id="umNewPassword" type="password" autocomplete="new-password">
+        </label>
+        <label>Type it again
+          <input id="umConfirmPassword" type="password" autocomplete="new-password">
+        </label>
+        <p style="font-size:13px;color:#7a6a58;margin:8px 0 0">At least 12 letters, with a capital letter, a number, and a symbol like ! or #.</p>
+        <p class="um-msg" id="umCreateMsg" role="alert"></p>
+        <button class="um-admin-btn" type="submit">Create my login</button>
+        <button class="um-admin-btn secondary" type="button" id="umCreateBack">Back to sign in</button>
+      </form>
+    </div>
+    <div id="umHomeView" hidden>
+      <p id="umSignedInAs" style="font-weight:bold;margin:8px 0 0"></p>
+      <p style="font-size:14px;line-height:1.55">Tap <strong>Edit my website</strong>, then tap any words with a dashed outline to change them right on the page. Colors, your logo, and which parts of the site show are below — everything saves in this browser as you go. When you're happy, download your updated website file: your words, colors, logo, and login are baked into it, and that file is your website for good.</p>
+      <button class="um-admin-btn" type="button" id="umEditToggle">Edit my website</button>
+      <div style="border-top:1px solid #e7dcc8;margin-top:16px;padding-top:12px">
+        <p style="font-weight:bold;margin:0">Colors</p>
+        <div id="umSchemes" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <label style="flex:1;min-width:90px">Main <input id="umColorPrimary" type="color" style="height:42px;padding:4px"></label>
+          <label style="flex:1;min-width:90px">Dark <input id="umColorDark" type="color" style="height:42px;padding:4px"></label>
+          <label style="flex:1;min-width:90px">Accent <input id="umColorAccent" type="color" style="height:42px;padding:4px"></label>
+        </div>
+        <button class="um-admin-btn secondary" type="button" id="umApplyColors">Use these colors</button>
+      </div>
+      <div style="border-top:1px solid #e7dcc8;margin-top:16px;padding-top:12px">
+        <p style="font-weight:bold;margin:0">Logo</p>
+        <p style="font-size:13px;color:#7a6a58;margin:6px 0 0">Your logo shows beside your church's name at the top of the site.</p>
+        <label>Add or replace your logo <input id="umLogoFile" type="file" accept="image/*"></label>
+        <button class="um-admin-btn secondary" type="button" id="umRemoveLogo">Remove the logo</button>
+      </div>
+      <div style="border-top:1px solid #e7dcc8;margin-top:16px;padding-top:12px">
+        <p style="font-weight:bold;margin:0">Parts of your site</p>
+        <p style="font-size:13px;color:#7a6a58;margin:6px 0 0">Turn a part off and it disappears for visitors; turn it back on any time. Nothing is deleted.</p>
+        <div id="umParts"></div>
+      </div>
+      <button class="um-admin-btn secondary" type="button" id="umDownloadUpdated">Download my updated website file</button>
+      <button class="um-admin-btn secondary" type="button" id="umSignOut">Sign out</button>
+    </div>
+  </div>
+</div>
+<div class="um-editbar" id="umEditBar" hidden><span>Editing — tap any outlined words to change them. Changes save as you type.</span><button type="button" id="umEditDone">Done</button></div>
+
+<script>
+${UM_ADMIN_SCRIPT}
+<\/script>`;
+}
+
 function standaloneSiteFile(){
   const { d, menu } = buildSiteData();
   const s = SCHEMES[scheme];
-  return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>" + esc(d.churchName) + "</title>\n<style>\nbody{margin:0;font-family:Georgia,'Times New Roman',serif;background:#fff}\n:root{--border:#e7dcc8;--ink:#2b2118;--dim:#7a6a58}\n.site{--primary:" + s.primary + ";--dark:" + s.dark + ";--caccent:" + s.accent + ";--soft:" + s.soft + "}\n" + collectSiteCss() + "\n</style>\n</head>\n<body>\n" + siteHtml(d, menu) + "\n" + DEMO_SCRIPT + "\n</body>\n</html>";
+  const hosted = typeof build !== "undefined" && build.domainOption === "subdomain";
+  const tel = d.phone.replace(/[^0-9+]/g, "");
+  const settingsDoor = `<p style="margin:.6rem 0 0"><button type="button" class="um-admin-link" id="umSettingsOpen" aria-expanded="false" style="margin-top:0">⚙ Settings</button></p><div id="umSettingsPanel" hidden style="max-width:540px;margin:10px auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px;text-align:left"><div style="display:flex;gap:8px;flex-wrap:wrap" role="tablist" aria-label="Website settings"><button type="button" class="um-settab" id="umSiteTab" role="tab" aria-selected="true">Site information</button><button type="button" class="um-settab" id="umAdminOpen" role="tab" aria-selected="false">Administrator</button></div><div id="umSiteInfo" style="margin-top:10px;font-size:14px;line-height:1.65">${esc(d.address)} · ${esc(d.city)}, ${esc(d.stateZip)}<br><a href="tel:${tel}" style="color:#fff">${esc(d.phone)}</a> · <a href="mailto:${esc(d.email)}" style="color:#fff">${esc(d.email)}</a><br>${d.services.map(x => esc(x.name) + " " + esc(x.time)).join(" · ")}</div></div>`;
+  const bodyHtml = siteHtml(d, menu).replace('<p style="margin:.35rem 0 0;opacity:.6">Built with the Ministry Website</p>', settingsDoor + '<p style="margin:.35rem 0 0;opacity:.6">Built with the Ministry Website</p>');
+  return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>" + esc(d.churchName) + "</title>\n<style>\nbody{margin:0;font-family:Georgia,'Times New Roman',serif;background:#fff}\n:root{--border:#e7dcc8;--ink:#2b2118;--dim:#7a6a58;--umdark:" + s.dark + ";--umgold:" + s.accent + "}\n.site{--primary:" + s.primary + ";--dark:" + s.dark + ";--caccent:" + s.accent + ";--soft:" + s.soft + "}\n" + collectSiteCss() + "\n" + UM_ADMIN_CSS + "\n</style>\n</head>\n<body>\n" + bodyHtml + "\n" + DEMO_SCRIPT + "\n" + standaloneAdminHtml(d, hosted) + "\n</body>\n</html>";
 }
 function downloadSiteFile(){ downloadFile("index.html", standaloneSiteFile(), "text/html;charset=utf-8"); }
 function downloadLicenseFile(key){
