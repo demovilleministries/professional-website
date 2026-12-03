@@ -336,10 +336,32 @@
   <div class="sheet">
     <button type="button" class="x" onclick="closeOverlay('buildOverlay')">✕ Close</button>
     <h2 style="margin:.2rem 0">Build your website</h2>
-    <p class="muted" style="margin:.25rem 0 1rem" id="buildIntro">It starts with your account — the login your website will use. Your work is saved as you go, and you see your website with your own info in it before you pay.</p>
+    <p class="muted" style="margin:.25rem 0 1rem" id="buildIntro"><strong>Step one — pick your format.</strong> The website itself is $49 once — the cheapest part. Hosting with us is a subscription, and the extra features are the other add-ons. After you choose, you'll make your account, preview your selection, and finish the setup.</p>
+
+    <!-- STEP ONE — the format choice -->
+    <div id="buildFormat">
+      <div class="grid2" style="gap:.75rem">
+        <button type="button" class="card" style="text-align:left;cursor:pointer;width:100%" onclick="pickFormat('template')">
+          <span style="display:block;font-size:1.35rem;font-weight:700">Website Template</span>
+          <span class="small muted" style="display:block;margin-top:.15rem;font-weight:700">I have my own domain</span>
+          <span style="display:block;margin-top:.6rem;font-size:1.05rem;font-weight:700;color:var(--accent)">$49 once</span>
+          <span class="small" style="display:block;margin-top:.4rem;line-height:1.6">Your website, delivered as files for your own domain and hosting. No monthly fee to us — buy it once and it's yours outright.</span>
+          <span class="btn btn-main" style="display:inline-block;margin-top:.9rem;padding:.55rem 1.2rem;font-size:.9rem">Choose the Template →</span>
+        </button>
+        <button type="button" class="card" style="text-align:left;cursor:pointer;width:100%" onclick="pickFormat('hosted')">
+          <span style="display:block;font-size:1.35rem;font-weight:700">Website + Our Hosting</span>
+          <span class="small muted" style="display:block;margin-top:.15rem;font-weight:700">Subdomain under uttermostmission.com</span>
+          <span style="display:block;margin-top:.6rem;font-size:1.05rem;font-weight:700;color:var(--accent)">$49 once + hosting $5/month or $50/year</span>
+          <span class="small" style="display:block;margin-top:.4rem;line-height:1.6">Your site lives at a name you pick — <strong>yourname.uttermostmission.com</strong> — hosted by us. Hosting is a subscription (first month free, cancel any time); the website itself is still entirely yours.</span>
+          <span class="btn btn-main" style="display:inline-block;margin-top:.9rem;padding:.55rem 1.2rem;font-size:.9rem">Choose Hosted →</span>
+        </button>
+      </div>
+      <p class="small muted" style="margin-top:1rem">Changed your mind later? You can switch formats at the last step, before you pay.</p>
+    </div>
 
     <!-- START — the account the website will use -->
-    <div id="buildStart">
+    <div id="buildStart" hidden>
+      <p class="small" style="margin:0 0 .75rem"><span class="stepchip" style="background:var(--green);color:#fff" id="formatLine">✓ Format</span> <button type="button" style="background:none;border:none;color:var(--accent);font-weight:700;text-decoration:underline;padding:0;font-size:.875rem" onclick="changeFormat()">Change format</button></p>
       <form class="card" onsubmit="return startBuild(event)">
         <h3 style="margin:.2rem 0 .5rem;font-size:1.4rem">Start — your account</h3>
         <p class="small" style="margin:0;line-height:1.65">Create an account with your email and a password — or type the password of the account you made before, and your build is picked back up. This account is the login for your website: the moment you buy, your site is ready and you sign straight in with it. Use a password your browser or phone can save for you. Everything you enter from here is saved under your account as you go — leave whenever you like and come back to it exactly as you left it. Nothing is emailed to you; on this page your account and your build are saved in this browser, on this device.</p>
@@ -367,6 +389,7 @@
     <div id="buildMain" hidden>
       <p class="ok-banner" id="restoredNote" role="status" style="margin:0 0 1rem" hidden></p>
       <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem">
+        <span class="stepchip" style="background:var(--green);color:#fff" id="formatChip">✓ Format</span>
         <span class="stepchip" style="background:var(--green);color:#fff" id="acctChip">✓ Account</span>
         <span class="stepchip">1 · Add</span>
         <span class="stepchip">2 · Fill</span>
@@ -444,14 +467,15 @@
       <!-- STEP 3 — REVIEW -->
       <h3 style="margin:1.75rem 0 .25rem;font-size:1.3rem">3 · Review — look over your website</h3>
       <p class="muted small" style="margin:0 0 1rem;max-width:44rem">Your real website, with your info in it. Walk through it with its menu, like a visitor.</p>
+      <div class="card" style="padding:1rem 1.25rem;margin-bottom:1rem"><p class="small" style="margin:0" id="selectionSummary"></p></div>
       <div id="buildPreview"></div>
       <h3 style="margin:1.5rem 0 .25rem;font-size:1.2rem">Your menu</h3>
       <p class="muted small" style="margin:0 0 1rem;max-width:44rem">Rename, reorder, hide, or remove menu items. You can redo this later in your admin.</p>
       <div class="card" style="padding:1rem" id="menuEditor"></div>
 
       <!-- STEP 4 — PUBLISH -->
-      <h3 style="margin:1.75rem 0 .25rem;font-size:1.3rem">4 · Publish — your domain &amp; hosting</h3>
-      <p class="muted small" style="margin:0 0 1rem;max-width:44rem">Pick one. The website is yours in every case.</p>
+      <h3 style="margin:1.75rem 0 .25rem;font-size:1.3rem">4 · Publish — finish your setup &amp; pay</h3>
+      <p class="muted small" style="margin:0 0 1rem;max-width:44rem" id="publishIntro">You picked your format at step one — here are its details. Switch here if you've changed your mind; the website is yours in every case.</p>
       <label class="check"><input type="radio" name="domainopt" value="own" checked onchange="domainChanged()">
         <span><span class="t">I have my own domain &amp; hosting — $0</span><br><span class="d">We package your website as files. Download them from your admin and put them on your hosting.</span></span></label>
       <label class="check"><input type="radio" name="domainopt" value="later" onchange="domainChanged()">
@@ -902,7 +926,48 @@ const ADDONS = [
   { id:"multi-campus", name:"Multi-Campus Pages", price:39, blurb:"A page per location, each with its own times, address, and staff.", guide:"Add a page per location from the + Add a section panel at the bottom of your site — each gets its own times, address, and staff." }
 ];
 
-const build = { started:false, scheme:"burgundy", domainOption:"own", hosting:"monthly", coupon:null, email:"", name:"", logoData:"", customColors:{ primary:"", accent:"", dark:"" }, font:"classic", addons:[], menu:null, menuDirty:false };
+const build = { started:false, formatPicked:false, scheme:"burgundy", domainOption:"own", hosting:"monthly", coupon:null, email:"", name:"", logoData:"", customColors:{ primary:"", accent:"", dark:"" }, font:"classic", addons:[], menu:null, menuDirty:false };
+/* Step one of the Build: the format choice, made before the account.
+   "template" — the buyer has their own domain (domainOption "own");
+   "hosted" — our subdomain + hosting subscription (domainOption
+   "subdomain"). Picking a card sets the domain path; the buyer can
+   still change it at the Publish step. */
+function formatName(){
+  return build.domainOption === "subdomain" ? "Website + our hosting" : "Website Template";
+}
+function syncFormatUI(){
+  const line = document.getElementById("formatLine");
+  if (line) line.textContent = "✓ Format — " + (build.domainOption === "subdomain" ? "Website + hosting (yourname.uttermostmission.com)" : "Website Template (your own domain)");
+  const chip = document.getElementById("formatChip");
+  if (chip) chip.textContent = "✓ Format — " + formatName();
+  const sum = document.getElementById("selectionSummary");
+  if (sum) {
+    if (build.domainOption === "subdomain") sum.innerHTML = "<strong>Your selection:</strong> Website + our hosting — The Ministry Website, $49 once, plus hosting " + (build.hosting === "monthly" ? "$5/month" : "$50/year") + " at " + esc(subNameClean() || "yourname") + ".uttermostmission.com. Extra features you ticked are priced in the totals at the last step.";
+    else if (build.domainOption === "later") sum.innerHTML = "<strong>Your selection:</strong> Website Template — The Ministry Website, $49 once, delivered as files; you'll buy your domain at a registrar and add it later. Extra features you ticked are priced in the totals at the last step.";
+    else sum.innerHTML = "<strong>Your selection:</strong> Website Template — The Ministry Website, $49 once, delivered as files for your own domain" + (val("f-domain") ? " (" + esc(val("f-domain").toLowerCase()) + ")" : "") + " and hosting. Extra features you ticked are priced in the totals at the last step.";
+  }
+  const pi = document.getElementById("publishIntro");
+  if (pi) pi.innerHTML = "You picked <strong>" + (build.domainOption === "subdomain" ? "Website + our hosting" : "the Website Template") + "</strong> at step one — here are its details. Switch here if you've changed your mind; the website is yours in every case.";
+}
+function pickFormat(fmt){
+  const opt = fmt === "hosted" ? "subdomain" : "own";
+  const radio = document.querySelector(`input[name="domainopt"][value="${opt}"]`);
+  if (radio) radio.checked = true;
+  build.domainOption = opt;
+  build.formatPicked = true;
+  document.getElementById("buildFormat").hidden = true;
+  document.getElementById("buildStart").hidden = false;
+  document.getElementById("buildIntro").textContent = "Next, your account — the login your website will use. Your work is saved as you go, and you see your website with your own info in it before you pay.";
+  domainChanged();
+  syncFormatUI();
+  document.getElementById("buildOverlay").scrollTo(0, 0);
+}
+function changeFormat(){
+  document.getElementById("buildStart").hidden = true;
+  document.getElementById("buildFormat").hidden = false;
+  document.getElementById("buildIntro").innerHTML = "<strong>Step one — pick your format.</strong> The website itself is $49 once — the cheapest part. Hosting with us is a subscription, and the extra features are the other add-ons. After you choose, you'll make your account, preview your selection, and finish the setup.";
+  document.getElementById("buildOverlay").scrollTo(0, 0);
+}
 const FONT_STACKS = { classic:"Georgia, 'Times New Roman', serif", modern:"ui-sans-system, system-ui, 'Segoe UI', Roboto, sans-serif", simple:"Georgia, 'Times New Roman', serif" };
 
 function val(id){ const el = document.getElementById(id); return el ? el.value.trim() : ""; }
@@ -1391,6 +1456,7 @@ function domainChanged(){
   document.getElementById("df-sub").hidden = build.domainOption !== "subdomain";
   dnsVisibility();
   subStatusUpdate();
+  syncFormatUI();
   if (build.started) { renderTotals(); maybeRenderBuildButtons(); }
   saveDraft();
 }
@@ -1415,6 +1481,7 @@ function setHosting(h){
   build.hosting = h;
   document.getElementById("hp-monthly").setAttribute("aria-pressed", h === "monthly" ? "true" : "false");
   document.getElementById("hp-yearly").setAttribute("aria-pressed", h === "yearly" ? "true" : "false");
+  syncFormatUI();
   if (build.started) { renderTotals(); maybeRenderBuildButtons(); }
   saveDraft();
 }
@@ -1440,7 +1507,7 @@ document.addEventListener("input", e => {
   if (build.started) { renderTotals(); maybeRenderBuildButtons(); }
   if (e.target.closest && e.target.closest("#buildMain") && (e.target.classList.contains("min-name") || e.target.classList.contains("min-bio") || ["f-church","f-pastor","f-phone","f-address","f-city","f-statezip","f-svcname","f-svctime"].includes(e.target.id))) renderBuildPreview();
 });
-document.addEventListener("change", e => { saveDraft(); if (build.started) maybeRenderBuildButtons(); });
+document.addEventListener("change", e => { saveDraft(); syncFormatUI(); if (build.started) maybeRenderBuildButtons(); });
 </script>
 
 <script>
