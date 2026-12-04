@@ -20,9 +20,9 @@
   .font-display, h1, h2, h3, h4{font-family:"Fraunces",Georgia,serif}
   button{font-family:inherit;cursor:pointer;min-height:2.25rem}
   input, select, textarea{font-family:inherit;font-size:16px}
-  .wrap{max-width:1024px;margin:0 auto;padding:0 0 2rem}
+  .wrap{max-width:none;margin:0;padding:0 0 2rem}
   .pad{padding-left:1rem;padding-right:1rem}
-  @media(min-width:640px){.pad{padding-left:.5rem;padding-right:.5rem}.wrap{padding-top:1.5rem}}
+  @media(min-width:640px){.pad{padding-left:2rem;padding-right:2rem}.wrap{padding-top:0}}
   h1{font-size:2rem;line-height:1.15;margin:.5rem 0}
   @media(min-width:640px){h1{font-size:2.5rem}}
   .sub{font-size:1.125rem;color:var(--dim);margin:.5rem 0 0}
@@ -69,8 +69,8 @@
   .x{float:right;border-radius:999px;background:#fff;border:1px solid var(--border);padding:.45rem 1rem;font-weight:700}
   .stepchip{background:#efe6d2;color:#4a3d2f;border-radius:999px;padding:.35rem .8rem;font-size:.75rem;font-weight:700}
   .stepchip.on{background:var(--accent);color:#fff}
-  footer.store{text-align:center;color:var(--dim);font-size:.875rem;padding:1.5rem 1rem 2rem}
-  footer.store button{background:none;border:none;color:var(--accent);font-weight:700;text-decoration:underline;font-size:.875rem}
+  footer.store{text-align:center;background:#101d33;color:rgba(255,255,255,.7);font-size:.875rem;padding:2.5rem 1rem;margin-top:2.5rem}
+  footer.store button{background:none;border:none;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;font-size:.875rem}
   /* --- the demo church site --- */
   .site{--primary:#475569;--dark:#2b3546;--caccent:#b98a2f;--soft:#eceff3;background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:12px;overflow-x:clip;text-align:left}
   .site .strip{background:var(--dark);color:#fff;text-align:center;font-size:.8rem;padding:.45rem .75rem;font-weight:600;border-radius:11px 11px 0 0}
@@ -285,7 +285,7 @@
       <button type="button" onclick="openOverlay('manualOverlay')">The Pastor's Manual</button> ·
       <button type="button" onclick="openOverlay('termsOverlay')">Terms &amp; Conditions</button>
     </p>
-    <p>Questions? Owners get email support for their first 90 days — write to us at <a href="mailto:uttermostmission@muse.ai" style="color:var(--accent);font-weight:700">uttermostmission@muse.ai</a>.</p>
+    <p>Questions? Owners get email support for their first 90 days — write to us at <a href="mailto:uttermostmission@muse.ai" style="color:#fff;font-weight:700">uttermostmission@muse.ai</a>.</p>
   </footer>
 </div>
 
@@ -498,7 +498,7 @@
    The Ministry Website — static store snapshot.
    This file is a published snapshot of the store: previews, the Build
    flow, and checkout all run here with no server. Checkout is wired to
-   the store owner's PayPal (Client ID below — public by design, it
+   the Store dashboard's PayPal (Client ID below — public by design, it
    ships in PayPal's own checkout code). Refresh this snapshot from the
    store app on every store change.
    ===================================================================== */
@@ -506,7 +506,7 @@ const PAYPAL_CLIENT_ID = "BAAROz6W6JJjGDpimYNwAeSXjRi7sZHSu1ehsmQOqvzUzvNXsknsxH
 
 /* PAYPAL SUBSCRIPTION PLANS — subscriptions bill through real PayPal
    plans the buyer approves on the purchase-complete screen. The plans
-   live in the store owner's PayPal (UttermostMission), under the
+   live in the store's PayPal (UttermostMission), under the
    product "The Ministry Website" (PROD-80D99575HN269701P), each with
    a 1-month free trial (first month $0, billing from month two).
    Hosting is the store's ONLY subscription: $5/month and $50/year.
@@ -517,7 +517,7 @@ const PAYPAL_CLIENT_ID = "BAAROz6W6JJjGDpimYNwAeSXjRi7sZHSu1ehsmQOqvzUzvNXsknsxH
    charges for them; their free halves (the calendar page, the Bible
    reading plan on the site, the pastor's blog, the media library,
    and the church email lists) are included with every website. Their
-   plan IDs stay saved in the store app's owner setup, untouched, for
+   plan IDs stay saved in the store app's dashboard setup, untouched, for
    the day the sending and syncing really work. */
 const HOSTING_MONTHLY_PLAN_ID = "P-9PC62417L35350704NMHVYRY";
 const HOSTING_YEARLY_PLAN_ID = "P-5SL48057N0160790BNMHVZMI";
@@ -528,7 +528,7 @@ const HOSTING_YEARLY_PLAN_ID = "P-5SL48057N0160790BNMHVZMI";
 // the plain values are never on this page or in any file. These
 // verifiers are the ones current when this page was last refreshed
 // from the store (Dec 3, 2026); the store app is the source of truth,
-// and its owner area shows the owner the plain support password.
+// and its Store dashboard shows the owner the plain support password.
 const SUPPORT_PASSWORD_VERIFIER = "scrypt$16384$8$1$c9b121290809e0c7c21b7a9ae27b7140$55b94f76e53c50da16d8a9976ec02b9a0eb90bf892eaefc1bbfa7a8941d66203";
 const SUPPORT_ACCESS_KEY_VERIFIER = "scrypt$16384$8$1$340a372e37eccc131157f2e6feecee88$d971a00503b071a9ff3203a0106e5be791fec75abb5c58cf1db732a61149a725";
 
@@ -536,7 +536,7 @@ const SUPPORT_ACCESS_KEY_VERIFIER = "scrypt$16384$8$1$340a372e37eccc131157f2e6fe
    itself. Shape: { code, kind: "percent"|"dollars", amount,
    expires: "YYYY-MM-DD" or "", limit: number or 0 for none }.
    `uses` is counted in this visitor's browser only.
-   The one code below is the store owner's own free test code, put here
+   The one code below is the store's own free test code, put here
    at his direction (Dec 1, 2026) so he can test the live checkout. It
    is built from character codes at runtime on purpose: the code itself
    never appears as readable text anywhere in this page, so nobody
@@ -688,10 +688,13 @@ function siteHtml(d, menu){
       <p style="margin:0" data-edit="pastorWelcome">${esc(d.pastorWelcome).replace(/\n/g, "<br>")}</p>
     </section>
     <section class="blk" data-sec="give" data-part="give">
-      <h3 class="blk-t">Give</h3>
-      <p style="margin:0 0 .5rem"><strong>In the service</strong> — the offering plate is passed at every service.</p>
-      <p style="margin:0 0 .5rem"><strong>By mail</strong> — ${esc(d.churchName)}, ${esc(d.address)}, ${esc(d.city)}, ${esc(d.stateZip)}.</p>
-      <p style="margin:0"><strong>Online</strong> — the church adds its own giving link here.</p>
+      <h3 class="blk-t">Ways to Give</h3>
+      ${d.givingNote ? `<p style="margin:0 0 .5rem" data-edit="givingNote">${esc(d.givingNote)}</p>` : ""}
+      ${d.givingUrl ? `<p style="margin:0 0 .5rem"><strong>Give Online</strong> — give once, or set up a recurring gift, on our secure giving page. <a href="${esc(d.givingUrl)}" target="_blank" rel="noreferrer">${esc(d.givingButtonLabel || "Give Online")}</a></p>` : ""}
+      ${d.textToGiveNumber ? `<p style="margin:0 0 .5rem"><strong>Text to Give</strong> — text ${d.textToGiveKeyword ? `<strong>${esc(d.textToGiveKeyword)}</strong> ` : ""}to <strong>${esc(d.textToGiveNumber)}</strong> and follow the link in the reply.</p>` : ""}
+      ${(d.cashAppHandle || d.venmoHandle || d.zelleHandle) ? `<p style="margin:0 0 .5rem"><strong>Give by App</strong>${d.cashAppHandle ? ` — Cash App <strong>${esc(d.cashAppHandle)}</strong>` : ""}${d.venmoHandle ? ` · Venmo <strong>${esc(d.venmoHandle)}</strong>` : ""}${d.zelleHandle ? ` · Zelle <strong>${esc(d.zelleHandle)}</strong>` : ""}</p>` : ""}
+      <p style="margin:0 0 .5rem"><strong>In Person</strong> — give in person during any service; the offering plate is passed at every service.</p>
+      ${(d.givingMailAddress || d.address) ? `<p style="margin:0"><strong>By Mail</strong> — mail cash or a check (payable to ${esc(d.churchName)}) to ${esc(d.givingMailAddress || (d.churchName + ", " + d.address + ", " + d.city + ", " + d.stateZip)).replace(/\n/g, ", ")}.</p>` : ""}
     </section>
     <section class="blk alt" data-sec="visit" data-part="visit">
       <h3 class="blk-t">Plan Your Visit</h3>
@@ -892,7 +895,7 @@ const FEATURES = [
   { id:"ministries", label:"Ministries & programs", blurb:"Your ministries or school programs, each with the name of the person who leads it.", guide:"Each ministry gets its name, a line about it, and its leader. Add or remove them right on the site.", price:0, badge:"free", menu:"Ministries" },
   { id:"pastor", label:"Pastor's welcome", blurb:"A personal welcome from your pastor (or principal), with their name and title.", guide:"Your photo and a short welcome in your own words. Tap either one on the site to change it.", price:0, badge:"free", menu:"About" },
   { id:"staff", label:"Staff & leaders", blurb:"The people serving alongside — youth pastor, teachers, secretaries — with a line about each.", guide:"Add each person with their name, their role, and a line about them — right on the site.", price:0, badge:"free" },
-  { id:"giving", label:"Online giving", blurb:"A Give section that names how giving actually works — in the service, by mail, and online through your own giving link.", guide:"Tell people how giving works at your church and paste your online giving link — the section does the rest.", price:0, badge:"free", menu:"Give" },
+  { id:"giving", label:"Giving — every way your church gives", blurb:"A Give page that shows exactly the ways your church uses: your own online giving link (any provider — the money never passes through us), text-to-give, Cash App / Venmo / Zelle, in person, and by mail to your own mailing address. Fill in only what you use; each way shows only while it is filled in.", guide:"Open the Give page while editing and use its Giving setup at the bottom: paste your giving link, add any handles or a mailing address — each way appears on the page as you add it.", price:0, badge:"free", menu:"Give" },
   { id:"faith", label:"What we believe", blurb:"Your statement of faith, in your own words.", guide:"Type or paste your statement of faith — it appears exactly as you write it.", price:0, badge:"free" },
   { id:"visit", label:"Plan your visit", blurb:"Address, phone, what to expect step by step, and the questions visitors ask.", guide:"Your address, phone, and what a first visit is like, step by step. Edit the words right on the page.", price:0, badge:"free", menu:"Visit" },
   { id:"location", label:"Map & directions — find us", blurb:"Included free: your address with a map of it on the Plan Your Visit and Contact pages. Tap the map — or the Get directions button — and it opens directions straight to your door. The map is a free embed: no account, no key, no cost, ever.", guide:"The map shows the same address you type once on your site — tap the address in the Find Us section to change it and the map follows. Nothing else to set up.", price:0, badge:"free" },
