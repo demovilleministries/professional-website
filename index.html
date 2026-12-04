@@ -75,9 +75,11 @@
   .site{--primary:#6d1f2c;--dark:#471119;--caccent:#c19a3f;--soft:#f7ecec;background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:20px;overflow-x:clip;text-align:left}
   .site .strip{background:var(--dark);color:#fff;text-align:center;font-size:.8rem;padding:.45rem .75rem;font-weight:600;border-radius:19px 19px 0 0}
   .site header.site-head{background:var(--dark);color:#fff;padding:1rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;position:sticky;top:0;z-index:30}
-  .site .logobtn{display:flex;align-items:center;gap:.75rem;background:none;border:0;color:#fff;font-family:inherit;cursor:pointer;text-align:left;padding:0}
-  .site .logo-badge{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--caccent);color:#2b2118;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.15rem;flex-shrink:0}
-  .site header.site-head .nm{font-family:"Fraunces",serif;font-size:1.3rem;font-weight:700;line-height:1.1}
+  .site .logobtn{display:flex;align-items:center;gap:.75rem;background:none;border:0;color:#fff;font-family:inherit;cursor:pointer;text-align:left;padding:0;flex-shrink:0}
+  .site .logo-badge{width:3rem;height:3rem;border-radius:50%;background:var(--caccent);color:#2b2118;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.15rem;flex-shrink:0}
+  .site .nmwrap{display:flex;flex-direction:column}
+  .site header.site-head .nm{font-family:"Fraunces",serif;font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:700;line-height:1.12;white-space:nowrap}
+  .site header.site-head .tg{font-size:.8rem;opacity:.82;margin-top:.15rem;line-height:1.3}
   .site nav.menu{display:flex;gap:.35rem;flex-wrap:wrap;margin-left:auto;align-items:center}
   .site nav.menu span,.site nav.menu button{padding:.45rem .55rem;font-size:.95rem;font-weight:600;background:none;border:0;color:rgba(255,255,255,.85);font-family:inherit}
   .site nav.menu button{cursor:pointer}
@@ -99,7 +101,10 @@
     .site .mobilemenu .row{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.18);color:#fff;font-family:inherit;font-size:1.15rem;font-weight:700;text-align:left;padding:1rem 0;cursor:pointer;width:100%}
     .site .mobilemenu span.row{display:block}
   }
-  .site .hero{position:relative;min-height:15rem;display:flex;align-items:flex-end;background-size:cover;background-position:center}
+  .site .hero{position:relative;min-height:17rem;display:flex;align-items:flex-end;background-size:cover;background-position:center}
+  .site .split2{display:grid;gap:1rem}
+  @media(min-width:640px){.site .split2{grid-template-columns:1fr 1fr;align-items:center}}
+  .site .split2 img{width:100%;height:100%;max-height:20rem;object-fit:cover;display:block}
   .site .hero .shade{position:absolute;inset:0;background:rgba(30,10,14,.55)}
   .site .hero .inner{position:relative;color:#fff;padding:1.25rem}
   .site .hero h2{font-size:1.9rem;margin:.2rem 0;color:#fff}
@@ -604,6 +609,7 @@ let scheme = "burgundy";
 
 const DEMO = {
   churchName: "Grace Baptist Church",
+  tagline: "A place to belong, believe, and become",
   pastorName: "Pastor John Miller",
   phone: "(555) 123-4567",
   email: "office@gracebaptist.example",
@@ -647,7 +653,21 @@ function mapBlock(d, h){
   return `<p style="margin:0 0 .5rem"><a href="${dirUrl(d)}" target="_blank" rel="noreferrer" aria-label="Get directions to ${esc(d.churchName)}"><iframe title="Map of ${esc(d.churchName)} at ${esc(fullAddr(d))}" src="https://maps.google.com/maps?q=${encodeURIComponent(fullAddr(d))}&z=15&output=embed" style="width:100%;height:${h}px;border:0;pointer-events:none;display:block" loading="lazy"></iframe></a></p>`;
 }
 
+/* Words saved by an older version — or typed with the two characters
+   side by side — can carry a literal backslash-n where a line break
+   belongs; left as is, the page would print those two characters in
+   the middle of a sentence instead of breaking the line. Turn every
+   literal backslash-n in the church's words back into a real line
+   break before anything renders. */
+function realLineBreaks(v){
+  if (typeof v === "string") return v.replace(/\\n/g, "\n");
+  if (Array.isArray(v)) return v.map(realLineBreaks);
+  if (v && typeof v === "object") { const o = {}; for (const k in v) o[k] = realLineBreaks(v[k]); return o; }
+  return v;
+}
+
 function siteHtml(d, menu){
+  d = realLineBreaks(d);
   const items = menu || ["Home","Services","About","Sermons","Events","Ministries","Give","Visit","Contact"];
   const MENU_SEC = { "Home":"home", "Services":"services", "Sermons":"sermons", "Events":"events", "Ministries":"ministries", "About":"about", "Give":"give", "Visit":"visit", "Contact":"contact" };
   /* The desktop top bar: at most seven plain-word links, in the order a
@@ -662,11 +682,11 @@ function siteHtml(d, menu){
     <header class="site-head">
       <button type="button" class="logobtn" onclick="demoGo(this,'home')" aria-label="${esc(d.churchName)} — home page">
         <span class="logo-badge">${d.logoData ? `<img src="${d.logoData}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:contain">` : esc(d.churchName.split(" ").map(w=>w[0]).slice(0,2).join(""))}</span>
-        <span class="nm" data-edit="churchName">${esc(d.churchName)}</span>
+        <span class="nmwrap"><span class="nm" data-edit="churchName">${esc(d.churchName)}</span><span class="tg" data-edit="tagline">${esc(d.tagline || "")}</span></span>
       </button>
       <nav class="menu" aria-label="Site menu">${topItems.map(i => MENU_SEC[i] ? `<button type="button" onclick="demoGo(this,'${MENU_SEC[i]}')">${esc(i)}</button>` : `<span>${esc(i)}</span>`).join("")}</nav>
     </header>
-    <div class="hero" data-sec="home" data-part="home" style="background-image:url('assets/hero.jpg')">
+    <div class="hero" data-sec="home" data-part="home" style="background-image:url('assets/congregation.jpg')">
       <div class="shade"></div>
       <div class="inner">
         <h2 data-edit="heroHeadline">${esc(d.heroHeadline)}</h2>
@@ -681,7 +701,10 @@ function siteHtml(d, menu){
     </section>
     <section class="blk alt" data-sec="about" data-part="about">
       <h3 class="blk-t">A word of welcome</h3>
-      <p style="margin:0" data-edit="aboutText">${esc(d.aboutText)}</p>
+      <div class="split2">
+        <img src="assets/hero.jpg" alt="Inside the sanctuary — pews in the morning light">
+        <p style="margin:0" data-edit="aboutText">${esc(d.aboutText)}</p>
+      </div>
     </section>
     <section class="blk" data-sec="sermons" data-part="sermons">
       <h3 class="blk-t">Latest Sermon</h3>
@@ -705,7 +728,7 @@ function siteHtml(d, menu){
     <section class="blk alt" data-sec="pastor" data-part="pastor">
       <h3 class="blk-t">From Our Pastor</h3>
       <p style="margin:0 0 .5rem"><strong data-edit="pastorName">${esc(d.pastorName)}</strong> · Senior Pastor</p>
-      <p style="margin:0" data-edit="pastorWelcome">${esc(d.pastorWelcome)}</p>
+      <p style="margin:0" data-edit="pastorWelcome">${esc(d.pastorWelcome).replace(/\n/g, "<br>")}</p>
     </section>
     <section class="blk" data-sec="give" data-part="give">
       <h3 class="blk-t">Give</h3>
@@ -1187,8 +1210,11 @@ const UM_ADMIN_CSS = `
   .um-editbar button { background: #fff; color: var(--umdark); border: 0; border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: bold; cursor: pointer; flex-shrink: 0; }
   body.um-editing [data-edit] { outline: 2px dashed var(--umgold); outline-offset: 2px; cursor: text; }
 
-  .um-settab { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: bold; cursor: pointer; }
-  .um-settab[aria-selected="true"] { background: #fff; color: #2b2118; }
+  .um-settings { max-width: 560px; margin: 14px auto 0; background: #fff; color: #2b2118; border-radius: 10px; padding: 18px; text-align: left; box-shadow: 0 12px 32px rgba(0,0,0,.28); }
+  .um-settings[hidden] { display: none; }
+  .um-settings a { color: var(--umdark); }
+  .um-settab { background: #fff; color: var(--umdark); border: 1px solid #d8cbb2; border-radius: 999px; padding: 7px 16px; font: inherit; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .um-settab[aria-selected="true"] { background: var(--umdark); color: #fff; border-color: var(--umdark); }
 `;
 
 const UM_ADMIN_SCRIPT = `
@@ -1812,7 +1838,7 @@ function standaloneSiteFile(){
   const s = SCHEMES[scheme];
   const hosted = typeof build !== "undefined" && build.domainOption === "subdomain";
   const tel = d.phone.replace(/[^0-9+]/g, "");
-  const settingsDoor = `<p style="margin:.6rem 0 0"><button type="button" class="um-admin-link" id="umSettingsOpen" aria-expanded="false" style="margin-top:0">⚙ Settings</button></p><div id="umSettingsPanel" hidden style="max-width:540px;margin:10px auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px;text-align:left"><div style="display:flex;gap:8px;flex-wrap:wrap" role="tablist" aria-label="Website settings"><button type="button" class="um-settab" id="umSiteTab" role="tab" aria-selected="true">Site information</button><button type="button" class="um-settab" id="umAdminOpen" role="tab" aria-selected="false">Administrator</button></div><div id="umSiteInfo" style="margin-top:10px;font-size:14px;line-height:1.65">${esc(d.address)} · ${esc(d.city)}, ${esc(d.stateZip)}<br><a href="tel:${tel}" style="color:#fff">${esc(d.phone)}</a> · <a href="mailto:${esc(d.email)}" style="color:#fff">${esc(d.email)}</a><br>${d.services.map(x => esc(x.name) + " " + esc(x.time)).join(" · ")}</div></div>`;
+  const settingsDoor = `<p style="margin:.6rem 0 0"><button type="button" class="um-admin-link" id="umSettingsOpen" aria-expanded="false" style="margin-top:0">⚙ Settings</button></p><div class="um-settings" id="umSettingsPanel" hidden><div style="display:flex;gap:8px;flex-wrap:wrap" role="tablist" aria-label="Website settings"><button type="button" class="um-settab" id="umSiteTab" role="tab" aria-selected="true">Site information</button><button type="button" class="um-settab" id="umAdminOpen" role="tab" aria-selected="false">Administrator</button></div><div id="umSiteInfo" style="margin-top:12px;font-size:14.5px;line-height:1.65;color:#4a3d2f">${esc(d.address)} · ${esc(d.city)}, ${esc(d.stateZip)}<br><a href="tel:${tel}">${esc(d.phone)}</a> · <a href="mailto:${esc(d.email)}">${esc(d.email)}</a><br>${d.services.map(x => esc(x.name) + " " + esc(x.time)).join(" · ")}</div></div>`;
   const bodyHtml = siteHtml(d, menu).replace('<p style="margin:.35rem 0 0;opacity:.6">Built with the Ministry Website</p>', settingsDoor + '<p style="margin:.35rem 0 0;opacity:.6">Built with the Ministry Website</p>');
   return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>" + esc(d.churchName) + "</title>\n<style>\nbody{margin:0;font-family:Georgia,'Times New Roman',serif;background:#fff}\n:root{--border:#e7dcc8;--ink:#2b2118;--dim:#7a6a58;--umdark:" + s.dark + ";--umgold:" + s.accent + "}\n.site{--primary:" + s.primary + ";--dark:" + s.dark + ";--caccent:" + s.accent + ";--soft:" + s.soft + "}\n" + collectSiteCss() + "\n" + UM_ADMIN_CSS + "\n</style>\n</head>\n<body>\n" + bodyHtml + "\n" + DEMO_SCRIPT + "\n" + standaloneAdminHtml(d, hosted) + "\n</body>\n</html>";
 }
