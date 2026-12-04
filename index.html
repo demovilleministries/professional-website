@@ -151,7 +151,19 @@
   .laptop .cam i{position:absolute;top:.3rem;left:50%;transform:translateX(-50%);width:.4rem;height:.4rem;border-radius:50%;background:#3a3b40;display:block}
   .laptop .screen{position:relative;display:block;height:15rem;overflow:hidden;background:#fff}
   @media(min-width:640px){.laptop .screen{height:18rem}}
-  .laptop .screen .scale{position:absolute;top:0;left:0;width:940px;transform:scale(.62);transform-origin:top left;pointer-events:none}
+  /* ScaledSitePreview (static port of the store app's component): the
+     demo site renders at a fixed natural width of 1100px inside the
+     laptop screen, and fitScaledPreview() below scales it by exactly
+     screen width / 1100, so it fills the frame edge to edge at any
+     viewport — no white band on the right. Hidden until the first
+     measurement lands, so the unscaled site never flashes. */
+  .laptop .screen .scale{position:absolute;top:0;left:0;width:1100px;transform-origin:top left;pointer-events:none;visibility:hidden}
+  /* The design card follows the hero closely: the hero already ends
+     with its own bottom padding, so only a small gap separates them
+     (the store app's pt-6 / sm:pt-8) — a tall empty band here read as
+     a hole in the page. */
+  .after-hero{padding-top:1.5rem}
+  @media(min-width:640px){.after-hero{padding-top:2rem}}
   .laptop .base{display:block;position:relative;left:-3%;width:106%;height:.75rem;background:#26272c;border-radius:0 0 10px 10px}
   .devices .cap{margin:1.25rem 0 0;font-size:.9rem;color:rgba(255,255,255,.85)}
   .pricegrid{display:grid;gap:1rem;margin-top:1rem}
@@ -211,7 +223,7 @@
     </div>
   </section>
 
-  <div class="pad" style="padding-top:3.5rem">
+  <div class="pad after-hero">
     <article class="card" style="border-radius:4px;padding:2.5rem">
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:.5rem">
         <h2 style="font-size:1.9rem;margin:0">The Ministry Website</h2>
@@ -860,7 +872,36 @@ function paintSites(){
   applyScheme();
   paintRegistered();
   applyBars();
+  fitScaledPreview();
 }
+
+/* ScaledSitePreview — the static port of the store app's component of
+   the same name. The hero laptop's demo site is rendered at a natural
+   width of 1100px; this measures the laptop screen and scales the
+   site by screen width / 1100 so it fills the frame edge to edge at
+   any size, and a ResizeObserver on the screen keeps it fitted when
+   the window changes. Until the first measurement the scaled site
+   stays hidden (the CSS above), so it never flashes unscaled. */
+const SCALED_PREVIEW_NATURAL_WIDTH = 1100;
+function fitScaledPreview(){
+  const inner = document.getElementById("heroSite");
+  if (!inner) return;
+  const frame = inner.parentElement;
+  if (!frame) return;
+  const w = frame.clientWidth;
+  if (!w) return;
+  inner.style.transform = "scale(" + (w / SCALED_PREVIEW_NATURAL_WIDTH) + ")";
+  inner.style.visibility = "visible";
+}
+(function watchScaledPreview(){
+  const inner = document.getElementById("heroSite");
+  if (!inner || !inner.parentElement) return;
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(fitScaledPreview).observe(inner.parentElement);
+  } else {
+    window.addEventListener("resize", fitScaledPreview);
+  }
+})();
 function applyScheme(){
   const s = SCHEMES[scheme];
   document.querySelectorAll(".site").forEach(el => {
