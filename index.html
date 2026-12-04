@@ -39,7 +39,6 @@
   .swatches{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
   .swatch{border-radius:999px;padding:.45rem 1rem;font-size:.875rem;font-weight:700;background:#fff;border:1px solid var(--border)}
   .swatch[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .steps-line{margin:1.25rem 0 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.8rem 1rem;text-align:center;font-size:.9rem;font-weight:600;color:#4a3d2f}
   .ok-banner{background:var(--green-bg);color:var(--green);border-radius:16px;padding:.6rem 1rem;font-size:.875rem;font-weight:700}
   .warn-banner{background:var(--warn-bg);color:var(--warn-ink);border-radius:16px;padding:.6rem 1rem;font-size:.875rem;font-weight:700}
   .field{margin-bottom:1rem}
@@ -201,11 +200,10 @@
     <div class="veil" aria-hidden="true"></div>
     <div class="inner">
       <div class="rule" aria-hidden="true"></div>
-      <h1>Your church's website, live today.</h1>
-      <p class="lede">Church after church we've visited on deputation has no website at all, had theirs taken down, or lost the login to the one they have. This is the way back: your church's website at your own name — <strong>yourname.uttermostmission.com</strong> — with no domain to buy and no old access needed. And you update it yourself, in minutes: the admin lives right on your own site, so there's no one to call and no login to lose again.</p>
-      <p class="lede" style="margin-top:1rem">$39 once for the website, plus hosting $5/month or $50/year for your address. Answer five short questions when you buy — church name, main service, address, pastor, giving link — and your answers go straight into your website, so it opens already filled with your church, not a sample you'd have to strip out.</p>
+      <h1>A professional website for your church.</h1>
+      <p class="lede">$39 once, plus hosting $5/month or $50/year.</p>
       <div style="margin-top:2rem">
-        <button type="button" class="btn-hero" onclick="openBuild()">Build my website — $39</button>
+        <button type="button" class="btn-hero" onclick="openBuild()">Build my website</button>
         <p style="margin:.8rem 0 0"><button type="button" class="quietlink" onclick="openPreview()">or preview it live first</button></p>
       </div>
 
@@ -230,14 +228,13 @@
         <h2 style="font-size:1.9rem;margin:0">The Ministry Website</h2>
         <p class="price" style="font-size:2.4rem">$39 <small>once</small></p>
       </div>
-      <p style="margin:.75rem 0 0;max-width:48rem;font-size:1.05rem">Tell us your church — name, main service, address, pastor, giving link — and your answers go straight into your website, so it opens already filled with your church. Pick your features, then make it fully yours: your words, colors, logo, and photos.</p>
+      <p style="margin:.75rem 0 0;max-width:48rem;font-size:1.05rem">One complete website for your church — your words, colors, logo, and photos.</p>
       <div style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;margin-top:2rem">
         <button type="button" class="btn btn-main btn-box" onclick="openBuild()">Build my website — $39</button>
         <button type="button" style="background:none;border:none;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px;font-size:1rem;cursor:pointer" onclick="openPreview()">Preview it live</button>
       </div>
     </article>
 
-    <p class="steps-line">How it works: 1 · Tell us about your church — name, main service, address, pastor, giving link — 2 · Choose your features — 3 · Preview your website with your church already in it — 4 · Purchase, and it's live today at your name under uttermostmission.com. $39 once for the website, plus hosting $5/month or $50/year. Afterwards you update it yourself, in minutes, right on your own site.</p>
     <!-- Pricing — the whole model in one row: one price for the
          website, hosting only if we host the address, and a plain
          note on the only subscriptions the store sells. -->
@@ -314,7 +311,7 @@
   <div class="sheet">
     <button type="button" class="x" onclick="closeOverlay('buildOverlay')">✕ Close</button>
     <h2 style="margin:.2rem 0">Build your website</h2>
-    <p class="muted" style="margin:.25rem 0 1rem" id="buildIntro">Four short steps: <strong>tell us about your church</strong>, <strong>pick your features</strong>, <strong>preview</strong> it with your church in it, then <strong>purchase</strong>. The website is $39 once, plus hosting $5/month or $50/year for your address under uttermostmission.com — the only address this store sells. The short form below is the whole setup: your answers go straight into your website, so it opens already filled with your church, not a sample church you'd have to strip out.</p>
+    <p class="muted" style="margin:.25rem 0 1rem" id="buildIntro">Four short steps: <strong>tell us about your church</strong>, <strong>pick your features</strong>, <strong>preview</strong>, then <strong>purchase</strong>.</p>
 
     <!-- THE BUILD — one page, four steps: Your church · Features ·
          Preview · Purchase. Every website is hosted at the buyer's own
@@ -333,7 +330,7 @@
       <!-- STEP 1 — YOUR CHURCH: the short form. Five answers, poured
            into the preview below and into the bought site itself. -->
       <h3 style="margin:1.25rem 0 .25rem;font-size:1.3rem">1 · Your church — the short form</h3>
-      <p class="muted small" style="margin:0 0 1rem;max-width:44rem">Five answers go straight into your website, so it opens already filled with your church — name, pastor, main service, address, and giving link. Anything you leave blank starts blank on your site (never the sample church's), ready to add later in your admin.</p>
+      <p class="muted small" style="margin:0 0 1rem;max-width:44rem">Anything you leave blank starts blank on your site, ready to add later in your admin.</p>
       <div class="grid2">
         <div class="field"><label for="f-church">Your church's name</label><input type="text" id="f-church" maxlength="80" placeholder="Grace Baptist Church"></div>
         <div class="field"><label for="f-pastor">Your pastor's name</label><input type="text" id="f-pastor" maxlength="60" placeholder="Pastor John Miller"><p class="hint">As it should appear on the site — “Pastor John Miller”, or just the name.</p></div>
