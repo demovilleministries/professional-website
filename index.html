@@ -355,10 +355,6 @@
       <div id="featureList"></div>
       <p class="small" id="featureCount" role="status" style="font-weight:700;margin-top:.75rem"></p>
 
-      <h3 style="margin:1.75rem 0 .25rem;font-size:1.3rem">More add-ons — now or later</h3>
-      <p class="muted small" style="margin:0 0 1rem;max-width:44rem">Optional — your website needs none of these, and every one can be bought later from your admin. Every add-on here is <strong>one-time</strong>: pay once, yours forever.</p>
-      <div id="addonList" class="grid2" style="gap:.6rem"></div>
-
       <!-- STEP 2 — PREVIEW: a clean working demo of the chosen website.
            It stays on our store and does nothing for the buyer — no
            saving, no editing, no setup. Building happens after purchase. -->
@@ -925,14 +921,18 @@ const FEATURES = [
 const MENU_ORDER = ["Home","Services","About","Sermons","Events","Soulwinning","Plan of Salvation","School","Visit","Missions","Ministries","Give","Contact","Live"];
 const MENU_SEC = { "Services":"services", "Sermons":"sermons", "Events":"events", "Ministries":"ministries", "About":"about", "Give":"give", "Visit":"visit", "Contact":"contact" };
 
-/* Add-ons that aren't checklist features — also sold later from the
-   buyer's admin. All one-time. */
+/* Add-ons that aren't checklist features — EMPTY on purpose since the
+   Dec 3, 2026 add-on test: the five one-time add-ons that used to sit
+   here (Extra Design Pack, Ministry Layout Pack, Event Registration
+   Forms, Members Area, Multi-Campus Pages) were each bought end to
+   end with the owner's test code and checked against their promise,
+   and none of them unlocked anything — every layout is already in
+   every site's Look tab, ministry blocks already carry their
+   layouts, the events Register button is free and keeps no sign-up
+   list, and password pages and per-location campus pages don't
+   exist. Off sale until they're real; the store app refuses them
+   server-side too. */
 const ADDONS = [
-  { id:"design-pack", name:"Extra Design Pack", price:29, blurb:"Six more layouts and color themes in your Look tab — switch any time.", guide:"The extra layouts live in Settings → Look — tap one to switch your whole site to it, any time." },
-  { id:"ministry-layouts", name:"Ministry Layout Pack", price:19, blurb:"Four extra designs for ministry blocks: photo cards, timelines, rosters, and sign-up sheets.", guide:"The new ministry layouts show up when you edit a ministry on your site — pick the one that fits each ministry." },
-  { id:"event-registration", name:"Event Registration Forms", price:24, blurb:"Sign-up forms on your events — VBS, banquets, work days — with a printable list for the office.", guide:"Your events now carry a Register button with a sign-up form; who signed up waits in your admin, ready to print." },
-  { id:"members-area", name:"Members Area (Password Pages)", price:29, blurb:"Pages only your people can open with one shared password: directories, schedules, prayer lists.", guide:"Mark any page members-only while editing it — your people open it with the one shared password you set." },
-  { id:"multi-campus", name:"Multi-Campus Pages", price:39, blurb:"A page per location, each with its own times, address, and staff.", guide:"Add a page per location from the + Add a section panel at the bottom of your site — each gets its own times, address, and staff." }
 ];
 
 const build = { formatPicked:false, domainOption:"own", hosting:"monthly", coupon:null, addons:[] };
@@ -1013,7 +1013,9 @@ function featureToggled(){
 }
 function chosenFeatures(){ return FEATURES.filter(f => { const el = document.querySelector(`[data-feature="${f.id}"]`); return el && el.checked; }); }
 function renderAddons(){
-  document.getElementById("addonList").innerHTML = ADDONS.map(a => {
+  const list = document.getElementById("addonList");
+  if (!list) return;
+  list.innerHTML = ADDONS.map(a => {
     const on = build.addons.includes(a.id);
     return `
     <label class="check" style="margin-bottom:0"><input type="checkbox" data-addon="${a.id}" ${on ? "checked" : ""} onchange="addonToggled('${a.id}', this.checked)">
