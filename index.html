@@ -282,14 +282,14 @@
   <!-- ======================= THE DEMO ======================= -->
   <div class="pad" style="padding-top:4rem">
     <h2 style="font-size:1.6rem;margin:0">Try a real one</h2>
-    <p class="muted" style="margin:.25rem 0 1rem;max-width:44rem">This is the actual website, running with a sample church in it — scroll it, tap the menu, play a sermon. It's exactly what your church gets, in your words, your colors, and your photos.</p>
+    <p class="muted" style="margin:.25rem 0 1rem;max-width:44rem">This is the actual website, running with a sample church in it — scroll it, tap the menu, read the latest sermon. It's exactly what your church gets, in your words, your colors, and your photos.</p>
     <div id="demoSite"></div>
   </div>
 
   <!-- ==================== INTEGRATIONS ==================== -->
   <div class="pad" id="integrations" style="padding-top:1.5rem">
     <h2 style="font-size:1.6rem;margin:0">Add tools to a website you already have</h2>
-    <p class="muted" style="margin:.25rem 0 1rem;max-width:44rem">Already have a website — from us, or from anywhere else? These are one-time setups we do once and hand over: a giving button, a livestream page, social links, map listings, and merch printing. One payment each, yours from then on. (The blog, media library, and church email lists live inside the admin of a website bought here, under Blog, Media &amp; Email — and they're free, not subscriptions.)</p>
+    <p class="muted" style="margin:.25rem 0 1rem;max-width:44rem">Already have a website — from us, or from anywhere else? These are one-time setups we do once and hand over: a giving button, a livestream page, social links, and map listings. One payment each, yours from then on. (The blog, media library, and church email lists live inside the admin of a website bought here, under Blog, Media &amp; Email — and they're free, not subscriptions.)</p>
     <div id="integrationCards" class="grid2" style="gap:1rem"></div>
     <div id="integrationCheckout"></div>
     <p class="small muted" style="margin:1.25rem 0 0;max-width:44rem">Bought one of our websites? These same tools live inside your admin too — integrations bought here show up there.</p>
@@ -2143,8 +2143,10 @@ const INTEGRATIONS = [
   { id:"int-giving", category:"One-time setups", name:"Online Giving Button Setup", price:29, billing:"once", blurb:"We set up your giving provider (Tithe.ly, Givelify, or your own) and put a clear Give button on your website, wired and tested.", adds:"The button, the link, and a test gift run through with you — the money itself never passes through us." },
   { id:"int-livestream", category:"One-time setups", name:"Livestream Page Setup", price:24, billing:"once", blurb:"A Watch Live page on your existing website: your YouTube or Facebook stream embedded, with last Sunday's service underneath.", adds:"The page, the player, and the archive list — set up once, yours from then on." },
   { id:"int-social", category:"One-time setups", name:"Social Media Starter Pack", price:19, billing:"once", blurb:"Your Facebook, YouTube, Instagram, and X linked properly from your website, with matching names, photos, and a first month of post ideas.", adds:"The links and icons on your site, cleaned-up profiles, and a one-page posting plan in plain words." },
-  { id:"int-maps", category:"One-time setups", name:"Google & Apple Maps Listings Setup", price:29, billing:"once", blurb:"We claim and complete your church's Google Business Profile and Apple Business Connect listing — the map pins visitors actually find.", adds:"Both listings verified and filled in: address, service times, phone, website, and photos." },
-  { id:"int-print", category:"One-time setups", name:"Merch Printing via Printify", price:19, billing:"once", blurb:"Your church's designs — shirts, mugs, banners, books — printed for you through our Printify at church pricing, shipped to you or sold to your people.", adds:"Your designs set up in our Printify, honest per-item print pricing shown before anything is ordered, and the first design placed free." }
+  { id:"int-maps", category:"One-time setups", name:"Google & Apple Maps Listings Setup", price:29, billing:"once", blurb:"We claim and complete your church's Google Business Profile and Apple Business Connect listing — the map pins visitors actually find.", adds:"Both listings verified and filled in: address, service times, phone, website, and photos." }
+  // Merch Printing via Printify was pulled Dec 4, 2026 (same day as the
+  // store app): the store has no Printify connection or print pricing of
+  // its own behind it, so there was nothing real to hand over.
 ];
 let pickedInt = null, intCoupon = null;
 function renderIntegrations(){
@@ -2243,7 +2245,7 @@ function renderIntButtons(){
         const k = "coupon-uses-" + intCoupon.code.toUpperCase();
         localStorage.setItem(k, String(parseInt(localStorage.getItem(k) || "0", 10) + 1));
       }
-      document.getElementById("integrationCheckout").innerHTML = `<p class="ok-banner" role="status" style="margin-top:1.5rem">✓ ${pickedInt.name} is yours — recorded under ${esc(val("i-email")) || "your email"}. Nothing is emailed to you; if your site is one of ours, it also appears inside your admin, and setup happens with you from there.</p>`;
+      document.getElementById("integrationCheckout").innerHTML = `<p class="ok-banner" role="status" style="margin-top:1.5rem">✓ ${pickedInt.name} is yours — recorded under ${esc(val("i-email")) || "your email"}. Nothing is emailed to you. We set it up with you from the email and website address you gave.</p>`;
     }, m => { err.textContent = m; err.hidden = false; }))
     .catch(e => { err.textContent = e.message; err.hidden = false; });
 }
@@ -2252,7 +2254,7 @@ function completeIntFree(){
     const k = "coupon-uses-" + intCoupon.code.toUpperCase();
     localStorage.setItem(k, String(parseInt(localStorage.getItem(k) || "0", 10) + 1));
   }
-  document.getElementById("integrationCheckout").innerHTML = `<p class="ok-banner" role="status" style="margin-top:1.5rem">✓ ${pickedInt.name} is yours — $0.00 today${intCoupon ? ` with coupon ${esc(intCoupon.code.toUpperCase())}` : ""}; nothing was charged, so there is no PayPal receipt for this one. Nothing is emailed to you; if your site is one of ours, it also appears inside your admin, and setup happens with you from there.</p>`;
+  document.getElementById("integrationCheckout").innerHTML = `<p class="ok-banner" role="status" style="margin-top:1.5rem">✓ ${pickedInt.name} is yours — $0.00 today${intCoupon ? ` with coupon ${esc(intCoupon.code.toUpperCase())}` : ""}; nothing was charged, so there is no PayPal receipt for this one. Nothing is emailed to you. We set it up with you from the email and website address you gave.</p>`;
 }
 document.addEventListener("input", e => { if (e.target && ["i-church","i-email"].includes(e.target.id)) renderIntButtons(); });
 
