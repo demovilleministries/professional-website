@@ -12,7 +12,7 @@
     --bg:#faf6ef; --surface:#ffffff; --ink:#2b2118; --dim:#7a6a58; --border:#e7dcc8;
     --accent:#6d1f2c; --accent-dark:#471119; --gold:#c19a3f; --green:#3f5a36; --green-bg:#edf2e8;
     --warn-bg:#fdf6e0; --warn-ink:#6b5410; --radius:14px;
-    --primary:#6d1f2c; --dark:#471119; --caccent:#c19a3f; --soft:#f7ecec;
+    --primary:#475569; --dark:#2b3546; --caccent:#b98a2f; --soft:#eceff3;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -72,8 +72,8 @@
   footer.store{text-align:center;color:var(--dim);font-size:.875rem;padding:1.5rem 1rem 2rem}
   footer.store button{background:none;border:none;color:var(--accent);font-weight:700;text-decoration:underline;font-size:.875rem}
   /* --- the demo church site --- */
-  .site{--primary:#6d1f2c;--dark:#471119;--caccent:#c19a3f;--soft:#f7ecec;background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:20px;overflow-x:clip;text-align:left}
-  .site .strip{background:var(--dark);color:#fff;text-align:center;font-size:.8rem;padding:.45rem .75rem;font-weight:600;border-radius:19px 19px 0 0}
+  .site{--primary:#475569;--dark:#2b3546;--caccent:#b98a2f;--soft:#eceff3;background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:12px;overflow-x:clip;text-align:left}
+  .site .strip{background:var(--dark);color:#fff;text-align:center;font-size:.8rem;padding:.45rem .75rem;font-weight:600;border-radius:11px 11px 0 0}
   .site header.site-head{background:var(--dark);color:#fff;padding:1rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;position:sticky;top:0;z-index:30}
   .site .logobtn{display:flex;align-items:center;gap:.75rem;background:none;border:0;color:#fff;font-family:inherit;cursor:pointer;text-align:left;padding:0;flex-shrink:0}
   .site .logo-badge{width:3rem;height:3rem;border-radius:50%;background:var(--caccent);color:#2b2118;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.15rem;flex-shrink:0}
@@ -115,7 +115,7 @@
   .site .hbtn.registered{background:#3f5a36;border-color:#3f5a36;color:#fff;cursor:default}
   .site .livepanel{margin-top:.9rem;background:rgba(16,29,51,.85);border:1px solid rgba(255,255,255,.35);padding:.7rem .9rem;font-size:.9rem;max-width:34rem;color:#fff}
   .site .hbtn.ghost{color:#fff;background:transparent}
-  .site section.blk{padding:1.4rem 1.25rem;border-top:1px solid var(--border)}
+  .site section.blk{padding:3rem 1.25rem;border-top:1px solid var(--border)}
   .site section.blk.alt{background:#faf6ef}
   .site h3.blk-t{font-size:1.45rem;margin:.1rem 0 .8rem}
   .site .svc{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px dashed var(--border)}
@@ -126,58 +126,40 @@
   .site .mini .t{font-weight:700;font-family:"Fraunces",serif;font-size:1.05rem}
   .site .mini .m{font-size:.85rem;color:var(--dim)}
   .site .sermon{background:var(--soft);padding:1rem}
-  .site footer.site-foot{background:var(--dark);color:rgba(255,255,255,.88);padding:1.25rem;font-size:.875rem;border-radius:0 0 19px 19px}
+  .site footer.site-foot{background:var(--dark);color:rgba(255,255,255,.88);padding:2.5rem 1.25rem;font-size:.875rem;border-radius:0 0 11px 11px}
   .site footer.site-foot strong{color:#fff}
   .muted{color:var(--dim)}
   .small{font-size:.875rem}
   /* --- the storefront stage: a real church photograph, one huge
-     headline, the design in a laptop and a phone, floating glimpses --- */
+     headline, one clear action, and the design in one plain laptop
+     frame. Nothing else. --- */
   .stage{position:relative;overflow:hidden;background:#101d33;color:#fff}
   .stage .bgphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .stage .veil{position:absolute;inset:0;background:rgba(16,29,51,.48)}
-  .stage .inner{position:relative;padding:3rem 1.25rem 2.75rem;text-align:center}
-  @media(min-width:640px){.stage .inner{padding:4rem 2.5rem 3.25rem}}
+  .stage .veil{position:absolute;inset:0;background:rgba(16,29,51,.55)}
+  .stage .inner{position:relative;padding:4rem 1.25rem 3.5rem;text-align:center}
+  @media(min-width:640px){.stage .inner{padding:6rem 2.5rem 5rem}}
   .stage .rule{width:3.5rem;height:3px;background:#c9a227;margin:0 auto}
   .stage h1{font-size:2.7rem;line-height:1.03;margin:1.5rem auto 0;max-width:46rem;color:#fff;text-shadow:0 2px 28px rgba(16,29,51,.95)}
   @media(min-width:640px){.stage h1{font-size:4.5rem}}
   .stage .lede{margin:1.25rem auto 0;max-width:36rem;font-size:1.125rem;line-height:1.6;color:#fff;text-shadow:0 1px 16px rgba(16,29,51,.95)}
   .btn-hero{display:inline-block;border-radius:3px;background:#c9a227;color:#101d33;font-weight:700;font-size:1rem;padding:1rem 2.25rem;border:1px solid #c9a227;cursor:pointer}
   .stage .quietlink{background:none;border:none;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;font-size:.9rem;cursor:pointer;text-shadow:0 1px 12px rgba(16,29,51,.95)}
-  .devices{position:relative;max-width:48rem;margin:2.75rem auto 0}
-  .backscreen{position:absolute;top:2rem;width:58%;background:#fff;padding:.4rem;box-shadow:0 25px 50px rgba(0,0,0,.45)}
-  .backscreen .clip{position:relative;height:13rem;overflow:hidden}
-  .backscreen .scale{position:absolute;top:0;left:0;width:940px;transform:scale(.46);transform-origin:top left;pointer-events:none}
-  .backscreen img{width:100%;height:13rem;object-fit:cover;display:block}
+  .devices{position:relative;max-width:48rem;margin:3rem auto 0}
   .laptop{position:relative;z-index:3;display:block;width:100%;max-width:42rem;margin:0 auto;background:none;border:none;padding:0;text-align:left;cursor:pointer}
-  .laptop .lid{display:block;background:#17181c;border-radius:10px 10px 0 0;padding:.5rem .5rem 0;box-shadow:0 25px 50px rgba(0,0,0,.5)}
+  .laptop .lid{display:block;background:#17181c;border-radius:10px 10px 0 0;padding:.5rem .5rem 0}
   .laptop .cam{display:block;position:relative;height:1rem}
   .laptop .cam i{position:absolute;top:.3rem;left:50%;transform:translateX(-50%);width:.4rem;height:.4rem;border-radius:50%;background:#3a3b40;display:block}
   .laptop .screen{position:relative;display:block;height:15rem;overflow:hidden;background:#fff}
   @media(min-width:640px){.laptop .screen{height:18rem}}
   .laptop .screen .scale{position:absolute;top:0;left:0;width:940px;transform:scale(.62);transform-origin:top left;pointer-events:none}
-  .laptop .screen .tag{position:absolute;top:.5rem;right:.5rem;background:rgba(16,29,51,.92);color:#fff;border-radius:3px;padding:.4rem .75rem;font-size:.75rem;font-weight:700}
-  .laptop .base{display:block;position:relative;left:-3%;width:106%;height:.75rem;background:#26272c;border-radius:0 0 10px 10px;box-shadow:0 25px 50px rgba(0,0,0,.5)}
-  .phone{position:absolute;right:0;bottom:-1rem;z-index:4;width:8rem;display:none}
-  @media(min-width:768px){.phone{display:block}}
-  @media(min-width:1024px){.phone{right:-2rem}}
-  .phone .frame{background:#17181c;border-radius:1.7rem;padding:.4rem;box-shadow:0 25px 50px rgba(0,0,0,.5)}
-  .phone .screen{position:relative;height:15rem;overflow:hidden;border-radius:1.35rem;background:#fff}
-  .phone .notch{position:absolute;top:.3rem;left:50%;transform:translateX(-50%);width:2.5rem;height:.4rem;border-radius:999px;background:#17181c;z-index:2}
-  .phone .scale{position:absolute;top:0;left:0;width:940px;transform:scale(.128);transform-origin:top left;pointer-events:none}
-  .glimpse{position:absolute;z-index:5;background:#fff;color:var(--ink);border-radius:4px;box-shadow:0 18px 36px rgba(0,0,0,.4);padding:.6rem .9rem;text-align:left;max-width:12rem;display:none}
-  @media(min-width:1024px){.glimpse{display:block}}
-  .glimpse .k{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0}
-  .glimpse .v{font-size:.875rem;font-weight:700;line-height:1.35;margin:.15rem 0 0}
-  .glimpse.gold{background:#c9a227;color:#101d33}
+  .laptop .base{display:block;position:relative;left:-3%;width:106%;height:.75rem;background:#26272c;border-radius:0 0 10px 10px}
+  .devices .cap{margin:1.25rem 0 0;font-size:.9rem;color:rgba(255,255,255,.85)}
   .pricegrid{display:grid;gap:1rem;margin-top:1rem}
   @media(min-width:640px){.pricegrid{grid-template-columns:1fr 1fr 1fr}}
   .priceblock{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1.5rem;position:relative}
   .priceblock.best{border:2px solid #101d33}
   .priceblock .amt{font-family:"Fraunces",Georgia,serif;font-size:2.6rem;font-weight:700;line-height:1;margin:.75rem 0 0}
   .priceblock .amt small{font-size:1rem;color:var(--dim);font-weight:600}
-  .chiprow{position:absolute;top:-.8rem;left:1rem;display:flex;gap:.4rem}
-  .valchip{background:#101d33;color:#fff;border-radius:3px;padding:.2rem .6rem;font-size:.72rem;font-weight:700}
-  .valchip.save{background:#c9a227;color:#101d33}
   .photoband{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
   .photoband img{width:100%;height:13rem;object-fit:cover;display:block;border:1px solid var(--border)}
   @media(min-width:640px){.photoband img{height:18rem}}
@@ -200,9 +182,8 @@
 
   <!-- ======================= THE STORE ======================= -->
   <!-- The stage: a real church photograph as the full background, one
-       huge headline, one clear action, and the design shown the way
-       visitors will see it — in a laptop and a phone, with floating
-       glimpses of what they find. -->
+       huge headline, one clear action, and below it one quiet framed
+       picture of the site itself. Nothing else. -->
   <section class="stage" aria-label="A website for your church">
     <img class="bgphoto" src="assets/congregation.jpg" alt="" aria-hidden="true">
     <div class="veil" aria-hidden="true"></div>
@@ -216,60 +197,30 @@
       </div>
 
       <div class="devices">
-        <div class="backscreen" style="left:0;transform:rotate(-3deg)" aria-hidden="true">
-          <div class="clip"><span class="scale" id="altSite"></span></div>
-        </div>
-        <div class="backscreen" style="right:0;transform:rotate(3deg)" aria-hidden="true">
-          <img src="assets/exterior.jpg" alt="">
-        </div>
-        <div style="height:16rem" aria-hidden="true"></div>
-
-        <button type="button" class="laptop" style="margin-top:-14rem" onclick="openPreview()" aria-label="Preview The Ministry Website live">
+        <button type="button" class="laptop" onclick="openPreview()" aria-label="Preview The Ministry Website live">
           <span class="lid">
             <span class="cam"><i></i></span>
             <span class="screen">
               <span class="scale" id="heroSite" aria-hidden="true"></span>
-              <span class="tag">Tap to preview it live</span>
             </span>
           </span>
           <span class="base"></span>
         </button>
-
-        <div class="phone" aria-hidden="true">
-          <div class="frame">
-            <div class="screen">
-              <span class="notch"></span>
-              <span class="scale" id="phoneSite"></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="glimpse" style="top:.5rem;left:-.5rem" aria-hidden="true">
-          <p class="k">This Sunday</p>
-          <p class="v">Sunday School · 9:30 AM</p>
-        </div>
-        <div class="glimpse" style="right:-.75rem;bottom:6rem" aria-hidden="true">
-          <p class="k">Latest sermon</p>
-          <p class="v">He Restoreth My Soul — Psalm 23, Part 3</p>
-        </div>
-        <div class="glimpse gold" style="bottom:1.5rem;left:-.75rem" aria-hidden="true">
-          <p class="v" style="margin:0">Plan Your Visit</p>
-          <p style="font-size:.75rem;line-height:1.35;margin:.15rem 0 0">We'll save you a seat — and a ride, if you need one.</p>
-        </div>
+        <p class="cap">The real website, running — tap it to try it live.</p>
       </div>
     </div>
   </section>
 
-  <div class="pad" style="padding-top:1.5rem">
-    <article class="card" style="border-radius:4px">
+  <div class="pad" style="padding-top:3.5rem">
+    <article class="card" style="border-radius:4px;padding:2.5rem">
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:.5rem">
         <h2 style="font-size:1.9rem;margin:0">The Ministry Website</h2>
         <p class="price" style="font-size:2.4rem">$49 <small>once</small></p>
       </div>
       <p style="margin:.75rem 0 0;max-width:48rem;font-size:1.05rem">You pick the features; each one already has its place. Then you make it yours — your words, colors, logo, and photos.</p>
-      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem">
-        <button type="button" class="btn btn-box" onclick="openPreview()">Preview</button>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;margin-top:2rem">
         <button type="button" class="btn btn-main btn-box" onclick="openBuild()">Build my website — $49</button>
+        <button type="button" style="background:none;border:none;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px;font-size:1rem;cursor:pointer" onclick="openPreview()">Preview it live</button>
       </div>
     </article>
 
@@ -281,7 +232,7 @@
     <!-- Pricing — the whole model in one row: one price for the
          website, hosting only if we host the address, and a plain
          note on the only subscriptions the store sells. -->
-    <h2 style="font-size:1.9rem;margin:2rem 0 0">What it costs</h2>
+    <h2 style="font-size:1.9rem;margin:4rem 0 0">What it costs</h2>
     <p style="margin:.5rem 0 0;max-width:44rem;line-height:1.6">Building and previewing your website here is free — you pay only when you buy. There is one price for the website itself, and everything else is optional.</p>
     <div class="pricegrid">
       <div class="priceblock">
@@ -295,8 +246,8 @@
         <p class="small" style="margin:.75rem 0 0;line-height:1.55">Only if we host your address (yourname.uttermostmission.com). First month $0. Auto-renews at $5 per month, billed monthly through the PayPal subscription you approve at checkout.</p>
       </div>
       <div class="priceblock best">
-        <div class="chiprow"><span class="valchip">Best value</span><span class="valchip save">Save 17%</span></div>
         <p style="margin:0;font-weight:700;font-size:1.1rem">Hosted address — yearly</p>
+        <p style="margin:.25rem 0 0;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)">Best value — save 17%</p>
         <p class="amt">$50 <small>per year</small></p>
         <p class="small" style="margin:.75rem 0 0;line-height:1.55">The same hosted address, billed once a year — two months free next to monthly. Auto-renews at $50 per year, billed every 12 months through the PayPal subscription you approve at checkout.</p>
       </div>
@@ -305,7 +256,7 @@
   </div>
 
   <!-- Real churches, real photographs -->
-  <div class="pad" style="padding-top:1.5rem">
+  <div class="pad" style="padding-top:4rem">
     <div class="photoband">
       <img src="assets/exterior.jpg" alt="A white clapboard church with a steeple">
       <img src="assets/congregation.jpg" alt="A congregation gathered inside their church">
@@ -314,7 +265,7 @@
   </div>
 
   <!-- ======================= THE DEMO ======================= -->
-  <div class="pad" style="padding-top:1rem">
+  <div class="pad" style="padding-top:4rem">
     <h2 style="font-size:1.6rem;margin:0">Try a real one</h2>
     <p class="muted" style="margin:.25rem 0 1rem;max-width:44rem">This is the actual website, running with a sample church in it — scroll it, tap the menu, play a sermon. It's exactly what your church gets, in your words, your colors, and your photos.</p>
     <div id="demoSite"></div>
@@ -347,8 +298,8 @@
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
       <button type="button" class="btn btn-main" onclick="closeOverlay('previewOverlay');openBuild()">Buy this design — $49</button>
       <span class="swatches">
-        <button type="button" class="swatch" id="sw2-burgundy" aria-pressed="true" onclick="setScheme('burgundy')">Sanctuary Burgundy</button>
-        <button type="button" class="swatch" id="sw2-navy" aria-pressed="false" onclick="setScheme('navy')">Midnight Navy</button>
+        <button type="button" class="swatch" id="sw2-slate" aria-pressed="true" onclick="setScheme('slate')">Stone Slate</button>
+        <button type="button" class="swatch" id="sw2-forest" aria-pressed="false" onclick="setScheme('forest')">Olive Grove</button>
       </span>
     </div>
     <div id="previewSite"></div>
@@ -602,10 +553,10 @@ const COUPONS = [
 ];
 
 const SCHEMES = {
-  burgundy: { primary:"#6d1f2c", dark:"#471119", accent:"#c19a3f", soft:"#f7ecec" },
-  navy:     { primary:"#1e3a5f", dark:"#122740", accent:"#c9a227", soft:"#e9eef5" }
+  slate:  { primary:"#475569", dark:"#2b3546", accent:"#b98a2f", soft:"#eceff3" },
+  forest: { primary:"#3f5a36", dark:"#27391f", accent:"#d9a441", soft:"#edf2e8" }
 };
-let scheme = "burgundy";
+let scheme = "slate";
 
 const DEMO = {
   churchName: "Grace Baptist Church",
@@ -671,14 +622,20 @@ function siteHtml(d, menu){
   const items = menu || ["Home","Services","About","Sermons","Events","Ministries","Give","Visit","Contact"];
   const MENU_SEC = { "Home":"home", "Services":"services", "Sermons":"sermons", "Events":"events", "Ministries":"ministries", "About":"about", "Give":"give", "Visit":"visit", "Contact":"contact" };
   /* The desktop top bar: at most seven plain-word links, in the order a
-     visitor looks for them. Home is the logo and church name on the
-     left. Every item is in the mobile menu, so nothing is stranded. */
+     visitor looks for them — the same seven the buyer's site shows.
+     Home is the logo and church name on the left. The pages past the
+     seven sit in one quiet list in the footer, and every item is in
+     the mobile menu, so nothing is stranded and nothing is listed
+     twice. */
   const CANON = ["About","Services","Sermons","Events","Ministries","Give","Contact"];
   const topItems = CANON.filter(x => items.includes(x));
   for (const i of items) { if (topItems.length >= 7) break; if (i !== "Home" && !topItems.includes(i)) topItems.push(i); }
+  const restLinks = items.filter(i => i !== "Home" && !topItems.includes(i)).map(i => MENU_SEC[i]
+    ? `<button type="button" onclick="demoGo(this,'${MENU_SEC[i]}')" style="background:none;border:none;color:#fff;font:inherit;font-weight:600;cursor:pointer;padding:.15rem .3rem;text-decoration:underline;text-underline-offset:3px">${esc(i)}</button>`
+    : `<span style="padding:.15rem .3rem">${esc(i)}</span>`).join(" · ");
   const tel = d.phone.replace(/[^0-9+]/g, "");
   return `<div class="site">
-    <div class="strip">${d.services.map(s => esc(s.name) + " · " + esc(s.time)).join(" &nbsp;|&nbsp; ")} &nbsp;|&nbsp; ${esc(d.address)}, ${esc(d.city)} &nbsp;|&nbsp; <a href="tel:${tel}" style="color:#fff">${esc(d.phone)}</a></div>
+    <div class="strip"><button type="button" onclick="demoGo(this,'services')" style="background:none;border:none;color:#fff;font:inherit;font-weight:600;cursor:pointer;padding:.1rem .2rem">Service times</button> &nbsp;|&nbsp; <button type="button" onclick="demoGo(this,'visit')" style="background:none;border:none;color:#fff;font:inherit;font-weight:600;cursor:pointer;padding:.1rem .2rem">Plan your visit</button> &nbsp;|&nbsp; <a href="tel:${tel}" style="color:#fff">Call us</a></div>
     <header class="site-head">
       <button type="button" class="logobtn" onclick="demoGo(this,'home')" aria-label="${esc(d.churchName)} — home page">
         <span class="logo-badge">${d.logoData ? `<img src="${d.logoData}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:contain">` : esc(d.churchName.split(" ").map(w=>w[0]).slice(0,2).join(""))}</span>
@@ -740,20 +697,22 @@ function siteHtml(d, menu){
       <h3 class="blk-t">Plan Your Visit</h3>
       <p style="margin:0 0 .5rem"><strong>What to expect:</strong> come as you are — you'll see suits and jeans side by side. Nursery (ages 0–3) and Children's Church (ages 4–11) run during the morning service, every children's worker background-checked. Parking is free by the flagpole, guest spots by the front doors. The service runs about an hour and fifteen minutes.</p>
       <p style="margin:0 0 .5rem">1. Pick a service above. &nbsp;2. Park by the flagpole off Main Street — guest parking is by the front doors. &nbsp;3. A greeter will walk you to a seat, and your children to the nursery or Children's Church. &nbsp;4. Stay for coffee after — we'd like to meet you. &nbsp;5. Need a ride? Our bus ministry runs three routes every Sunday — call the church office by Saturday noon.</p>
-      <p style="margin:0 0 .5rem"><a href="tel:${d.phone.replace(/[^0-9+]/g, "")}">Call ${esc(d.phone)}</a> &nbsp;·&nbsp; <a href="https://www.google.com/maps/search/${encodeURIComponent(d.address + ", " + d.city + ", " + d.stateZip)}" target="_blank" rel="noreferrer">Get directions</a></p>
+      <p style="margin:0 0 .5rem"><a href="https://www.google.com/maps/search/${encodeURIComponent(d.address + ", " + d.city + ", " + d.stateZip)}" target="_blank" rel="noreferrer">Get directions</a></p>
       ${mapBlock(d, 280)}
       <p style="margin:0"><img src="assets/exterior.jpg" alt="The church building" style="max-width:100%;border:1px solid var(--border)"></p>
     </section>
     <section class="blk" data-sec="contact" data-part="contact">
       <h3 class="blk-t">Contact &amp; Prayer</h3>
       <p style="margin:0 0 .5rem">Call the church office at <a href="tel:${d.phone.replace(/[^0-9+]/g, "")}">${esc(d.phone)}</a>, or write to us at <a href="mailto:${esc(d.email)}">${esc(d.email)}</a>.</p>
-      <p style="margin:0 0 .5rem"><a href="https://www.google.com/maps/search/${encodeURIComponent(d.address + ", " + d.city + ", " + d.stateZip)}" target="_blank" rel="noreferrer">Get directions</a> — ${esc(d.address)}, ${esc(d.city)}, ${esc(d.stateZip)}.</p>
+      <p style="margin:0 0 .5rem">Office hours: Monday–Thursday · 9:00 AM–4:00 PM.</p>
+      <p style="margin:0 0 .5rem"><a href="https://www.google.com/maps/search/${encodeURIComponent(d.address + ", " + d.city + ", " + d.stateZip)}" target="_blank" rel="noreferrer">Get directions</a></p>
       ${mapBlock(d, 240)}
       <p style="margin:0"><strong>Need prayer?</strong> Call or write and tell us how we can pray for you — our prayer team prays over every request.</p>
     </section>
     <footer class="site-foot">
-      <p style="margin:0"><strong data-edit="churchName">${esc(d.churchName)}</strong> · ${esc(d.address)} · ${esc(d.city)}, ${esc(d.stateZip)} · <a href="tel:${d.phone.replace(/[^0-9+]/g, "")}" style="color:#fff">${esc(d.phone)}</a> · <a href="https://www.google.com/maps/search/${encodeURIComponent(d.address + ", " + d.city + ", " + d.stateZip)}" target="_blank" rel="noreferrer" style="color:#fff">Get directions</a></p>
-      <p style="margin:.35rem 0 0">${d.services.map(s => esc(s.name) + " " + esc(s.time)).join(" · ")} · Office hours: Monday–Thursday · 9:00 AM–4:00 PM</p>
+      <p style="margin:0"><strong data-edit="churchName">${esc(d.churchName)}</strong> · <a href="https://www.google.com/maps/search/${encodeURIComponent(d.address + ", " + d.city + ", " + d.stateZip)}" target="_blank" rel="noreferrer" style="color:#fff">Get directions</a> · <a href="tel:${d.phone.replace(/[^0-9+]/g, "")}" style="color:#fff">Call us</a></p>
+      ${restLinks ? `<p style="margin:.5rem 0 0">${restLinks}</p>` : ""}
+      <p style="margin:.5rem 0 0;opacity:.75">© ${new Date().getFullYear()} ${esc(d.churchName)}</p>
       <p style="margin:.35rem 0 0;opacity:.6">Built with the Ministry Website</p>
     </footer>
     <nav class="mobilebar" style="grid-template-columns:repeat(6,1fr)" aria-label="Main pages">
@@ -769,8 +728,7 @@ function siteHtml(d, menu){
         <strong style="font-family:'Fraunces',serif;font-size:1.25rem" data-edit="churchName">${esc(d.churchName)}</strong>
         <button type="button" onclick="demoMenu(this,false)" aria-label="Close the menu" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;width:2.75rem;height:2.75rem;font-size:1.1rem;cursor:pointer;flex-shrink:0">✕</button>
       </div>
-      <p style="color:rgba(255,255,255,.85);font-size:.9rem;line-height:1.6;margin:.9rem 0 0">${d.services.map(s => esc(s.name) + " " + esc(s.time)).join(" · ")}<br>${esc(d.address)}, ${esc(d.city)}, ${esc(d.stateZip)}</p>
-      <p style="margin:.9rem 0 .25rem"><a href="tel:${tel}" style="display:block;background:var(--caccent);color:#2b2118;font-weight:700;text-align:center;padding:.8rem;border-radius:6px;text-decoration:none">Call ${esc(d.phone)}</a></p>
+      <p style="margin:.9rem 0 .25rem"><a href="tel:${tel}" style="display:block;background:var(--caccent);color:#2b2118;font-weight:700;text-align:center;padding:.8rem;border-radius:6px;text-decoration:none">Call us</a></p>
       ${items.map(i => MENU_SEC[i] ? `<button type="button" class="row" onclick="demoGo(this,'${MENU_SEC[i]}')">${esc(i)}</button>` : `<span class="row">${esc(i)}</span>`).join("")}
     </div>
   </div>`;
@@ -895,8 +853,6 @@ function paintRegistered(){
 function paintSites(){
   const html = siteHtml(DEMO);
   document.getElementById("heroSite").innerHTML = html;
-  document.getElementById("phoneSite").innerHTML = html;
-  document.getElementById("altSite").innerHTML = html;
   document.getElementById("demoSite").innerHTML = html;
   document.getElementById("previewSite").innerHTML = html;
   applyScheme();
@@ -911,17 +867,8 @@ function applyScheme(){
     el.style.setProperty("--caccent", s.accent);
     el.style.setProperty("--soft", s.soft);
   });
-  // The angled back screen always shows the other color scheme.
-  const alt = document.querySelector("#altSite .site");
-  if (alt) {
-    const a = SCHEMES[scheme === "navy" ? "burgundy" : "navy"];
-    alt.style.setProperty("--primary", a.primary);
-    alt.style.setProperty("--dark", a.dark);
-    alt.style.setProperty("--caccent", a.accent);
-    alt.style.setProperty("--soft", a.soft);
-  }
-  ["sw-burgundy","sw2-burgundy","bw-burgundy"].forEach(id => { const b = document.getElementById(id); if (b) b.setAttribute("aria-pressed", scheme === "burgundy" ? "true" : "false"); });
-  ["sw-navy","sw2-navy","bw-navy"].forEach(id => { const b = document.getElementById(id); if (b) b.setAttribute("aria-pressed", scheme === "navy" ? "true" : "false"); });
+  ["sw-slate","sw2-slate","bw-slate"].forEach(id => { const b = document.getElementById(id); if (b) b.setAttribute("aria-pressed", scheme === "slate" ? "true" : "false"); });
+  ["sw-forest","sw2-forest","bw-forest"].forEach(id => { const b = document.getElementById(id); if (b) b.setAttribute("aria-pressed", scheme === "forest" ? "true" : "false"); });
 }
 function setScheme(name){ scheme = name; applyScheme(); if (typeof build !== "undefined" && build.formatPicked) renderBuildPreview(); }
 
@@ -1740,8 +1687,8 @@ function standaloneAdminHtml(d, hosted){
     accessKeyVerifier: SUPPORT_ACCESS_KEY_VERIFIER,
     hosted: !!hosted,
     schemes: [
-      { key: "burgundy", name: "Sanctuary Burgundy", primary: SCHEMES.burgundy.primary, dark: SCHEMES.burgundy.dark, accent: SCHEMES.burgundy.accent, soft: SCHEMES.burgundy.soft },
-      { key: "navy", name: "Midnight Navy", primary: SCHEMES.navy.primary, dark: SCHEMES.navy.dark, accent: SCHEMES.navy.accent, soft: SCHEMES.navy.soft }
+      { key: "slate", name: "Stone Slate", primary: SCHEMES.slate.primary, dark: SCHEMES.slate.dark, accent: SCHEMES.slate.accent, soft: SCHEMES.slate.soft },
+      { key: "forest", name: "Olive Grove", primary: SCHEMES.forest.primary, dark: SCHEMES.forest.dark, accent: SCHEMES.forest.accent, soft: SCHEMES.forest.soft }
     ],
     palette: { primary: s.primary, dark: s.dark, accent: s.accent, soft: s.soft },
     name: d.churchName,
