@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>The Ministry Website — a website for your church or ministry, $39 once</title>
-<meta name="description" content="Pick your features, add your info, see it live, then buy it. One design for churches and ministries — $39 once, yours for good. Checkout by PayPal, Apple Pay, or card.">
+<title>The Ministry Website — a website for your church, school, or yourself, $39 once</title>
+<meta name="description" content="One design for a church, a school, or an individual — $39 once, plus hosting $5/month or $50/year. Three clicks: pick who it's for, type the name, buy. Checkout by PayPal, Apple Pay, or card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
@@ -68,6 +68,13 @@
   .x{float:right;border-radius:999px;background:#fff;border:1px solid var(--border);padding:.45rem 1rem;font-weight:700}
   .stepchip{background:#efe6d2;color:#4a3d2f;border-radius:999px;padding:.35rem .8rem;font-size:.75rem;font-weight:700}
   .stepchip.on{background:var(--accent);color:#fff}
+  /* The buy flow's one-tap type pick — Church / School / Individual. */
+  .typegrid{display:grid;gap:.75rem;margin-top:.75rem}
+  @media(min-width:640px){.typegrid{grid-template-columns:1fr 1fr 1fr}}
+  .typecard{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--border);border-radius:16px;padding:1rem;cursor:pointer;color:var(--ink)}
+  .typecard[aria-pressed="true"]{border-color:var(--accent)}
+  .typecard .tt{font-family:"Fraunces",Georgia,serif;font-size:1.125rem;font-weight:700}
+  .typecard .tb{display:block;margin-top:.25rem;font-size:.875rem;color:var(--dim);line-height:1.45}
   footer.store{text-align:center;background:#101d33;color:rgba(255,255,255,.7);font-size:.875rem;padding:2.5rem 1rem;margin-top:2.5rem}
   footer.store button{background:none;border:none;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;font-size:.875rem}
   /* --- the demo church site --- */
@@ -200,7 +207,7 @@
     <div class="veil" aria-hidden="true"></div>
     <div class="inner">
       <div class="rule" aria-hidden="true"></div>
-      <h1>A professional website for your church.</h1>
+      <h1>A professional website for your church, school, or yourself.</h1>
       <p class="lede">$39 once, plus hosting $5/month or $50/year.</p>
       <div style="margin-top:2rem">
         <button type="button" class="btn-hero" onclick="openBuild()">Build my website</button>
@@ -228,18 +235,14 @@
         <h2 style="font-size:1.9rem;margin:0">The Ministry Website</h2>
         <p class="price" style="font-size:2.4rem">$39 <small>once</small></p>
       </div>
-      <p style="margin:.75rem 0 0;max-width:48rem;font-size:1.05rem">One complete website for your church — your words, colors, logo, and photos.</p>
-      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;margin-top:2rem">
-        <button type="button" class="btn btn-main btn-box" onclick="openBuild()">Build my website — $39</button>
-        <button type="button" style="background:none;border:none;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px;font-size:1rem;cursor:pointer" onclick="openPreview()">Preview it live</button>
-      </div>
+      <p style="margin:.75rem 0 0;max-width:48rem;font-size:1.05rem">One complete website — for a church, a school, or an individual. Your words, colors, logo, and photos.</p>
     </article>
 
     <!-- Pricing — the whole model in one row: one price for the
          website, hosting only if we host the address, and a plain
          note on the only subscriptions the store sells. -->
     <h2 style="font-size:1.9rem;margin:4rem 0 0">What it costs</h2>
-    <p style="margin:.5rem 0 0;max-width:44rem;line-height:1.6">The whole price, said plainly: $39 once for the website, plus $5 a month or $50 a year hosting for your address — that's the whole model. Building and previewing here is free; you pay only when you buy.</p>
+    <p style="margin:.5rem 0 0;max-width:44rem;line-height:1.6">The whole price, said plainly: $39 once for the website, plus $5 a month or $50 a year hosting for your address — that's the whole model. Three clicks: tap Build, pick church, school, or individual and type the name, then buy. Everything else is edited after, on your own site.</p>
     <div class="pricegrid">
       <div class="priceblock">
         <p style="margin:0;font-weight:700;font-size:1.1rem">The Ministry Website</p>
@@ -258,7 +261,7 @@
         <p class="small" style="margin:.75rem 0 0;line-height:1.55">The same hosted address, billed once a year — two months free next to monthly. Auto-renews at $50 per year, billed every 12 months through the PayPal subscription you approve at checkout.</p>
       </div>
     </div>
-    <p class="small" style="margin:1rem 0 0;max-width:48rem;line-height:1.6">Hosting is the store's only subscription — it bills through a PayPal plan you approve, first month $0 — and it is what keeps your address live. Everything else is one-time or free: the live page, the announcement playlist, the calendar page, the Bible reading plan, the map & directions, the pastor's blog, and the media library are all included with your website.</p>
+    <p class="small" style="margin:1rem 0 0;max-width:48rem;line-height:1.6">Hosting is the store's only subscription — it bills through a PayPal plan you approve, first month $0 — and it is what keeps your address live. Everything else is one-time or free: the live page, the announcement playlist, the calendar page, the Bible reading plan, the map & directions, the blog, and the media library are all included with your website.</p>
   </div>
 
   <!-- Real churches, real photographs — each one shown once on this
@@ -276,7 +279,7 @@
   <!-- ======================= THE DEMO ======================= -->
   <div class="pad" style="padding-top:4rem">
     <h2 style="font-size:1.6rem;margin:0">Try a real one</h2>
-    <p class="muted" style="margin:.25rem 0 1rem;max-width:44rem">This is the actual website, running with a sample church in it — scroll it, tap the menu, read the latest sermon. It's exactly what your church gets, in your words, your colors, and your photos.</p>
+    <p class="muted" style="margin:.25rem 0 1rem;max-width:44rem">This is the actual website, running with a sample church in it — scroll it, tap the menu, read the latest sermon. A school's site speaks of its principal and schedule; an individual's is a personal site — about, contact, blog, and media. Yours comes in your words, your colors, and your photos.</p>
     <div id="demoSite"></div>
   </div>
 
@@ -311,70 +314,48 @@
   <div class="sheet">
     <button type="button" class="x" onclick="closeOverlay('buildOverlay')">✕ Close</button>
     <h2 style="margin:.2rem 0">Build your website</h2>
-    <p class="muted" style="margin:.25rem 0 1rem" id="buildIntro">Four short steps: <strong>tell us about your church</strong>, <strong>pick your features</strong>, <strong>preview</strong>, then <strong>purchase</strong>.</p>
+    <p class="muted" style="margin:.25rem 0 1rem" id="buildIntro">Pick who it's for, type the name, and buy — that's all. Everything else (your pastor, principal, or your own name; the main service or schedule; your address; your giving link; features, colors, and photos) you edit after, on your own site, by tapping the words and photos themselves.</p>
 
-    <!-- THE BUILD — one page, four steps: Your church · Features ·
-         Preview · Purchase. Every website is hosted at the buyer's own
-         name under uttermostmission.com — subdomain only; there is no
-         format choice and no files version. The short form's answers
-         pour into the preview and into the bought site. -->
+    <!-- THE BUILD — three clicks, one screen: pick who the site is
+         for (one tap — it sets the site's wording and starter pages),
+         type just the name (the address under uttermostmission.com
+         fills itself in from it and stays editable), pick how hosting
+         is paid, and buy. There is no account to create first, no
+         form about the church, no feature checklist, and no preview
+         step: the leader's name, the main service or schedule, the
+         address, the giving link, features, colors, and photos are
+         all edited after purchase, on the buyer's own site. Every
+         website is hosted at the buyer's own name under
+         uttermostmission.com — subdomain only. -->
     <div id="buildMain">
-      <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem">
-        <span class="stepchip" style="background:var(--green);color:#fff">✓ Address — hosted under uttermostmission.com</span>
-        <span class="stepchip">1 · Your church</span>
-        <span class="stepchip">2 · Features</span>
-        <span class="stepchip">3 · Preview</span>
-        <span class="stepchip">4 · Purchase</span>
+      <h3 style="margin:1rem 0 0;font-size:1.3rem">Who is this website for?</h3>
+      <div class="typegrid" role="group" aria-label="Who is this website for">
+        <button type="button" class="typecard" id="tp-church" aria-pressed="true" onclick="setSiteType('church')"><span class="tt">Church</span><span class="tb">Pastor, main service, ministries, sermons, and giving.</span></button>
+        <button type="button" class="typecard" id="tp-school" aria-pressed="false" onclick="setSiteType('school')"><span class="tt">School</span><span class="tb">Principal, schedule, admissions, and school pages.</span></button>
+        <button type="button" class="typecard" id="tp-individual" aria-pressed="false" onclick="setSiteType('individual')"><span class="tt">Individual</span><span class="tb">A personal site — about, contact, blog, and media.</span></button>
       </div>
 
-      <!-- STEP 1 — YOUR CHURCH: the short form. Five answers, poured
-           into the preview below and into the bought site itself. -->
-      <h3 style="margin:1.25rem 0 .25rem;font-size:1.3rem">1 · Your church — the short form</h3>
-      <p class="muted small" style="margin:0 0 1rem;max-width:44rem">Anything you leave blank starts blank on your site, ready to add later in your admin.</p>
-      <div class="grid2">
-        <div class="field"><label for="f-church">Your church's name</label><input type="text" id="f-church" maxlength="80" placeholder="Grace Baptist Church"></div>
-        <div class="field"><label for="f-pastor">Your pastor's name</label><input type="text" id="f-pastor" maxlength="60" placeholder="Pastor John Miller"><p class="hint">As it should appear on the site — “Pastor John Miller”, or just the name.</p></div>
-        <div class="field"><label for="f-svcname">Main service</label><div style="display:flex;gap:.5rem"><input type="text" id="f-svcname" maxlength="80" placeholder="Sunday Morning Worship" value="Sunday Morning Worship" style="flex:1"><input type="text" id="f-svctime" maxlength="40" placeholder="10:45 AM" value="10:45 AM" style="width:7.5rem"></div><p class="hint">The service everything points to — Sunday morning, most churches.</p></div>
-        <div class="field"><label for="f-addr">Street address</label><input type="text" id="f-addr" maxlength="120" placeholder="123 Main Street"></div>
-        <div class="field"><label for="f-city">City</label><input type="text" id="f-city" maxlength="60" placeholder="Springfield"></div>
-        <div class="field"><label for="f-statezip">State &amp; ZIP</label><input type="text" id="f-statezip" maxlength="30" placeholder="MO 65801"></div>
-        <div class="field"><label for="f-give">Online giving link (optional)</label><input type="text" id="f-give" maxlength="500" placeholder="https://…" inputmode="url"><p class="hint">Your giving page at Tithe.ly, Givelify, or your own provider — gifts go straight there, never through us. Paste it and the Give Online button is live from day one.</p></div>
+      <div class="card" style="margin-top:1.25rem">
+        <div class="field"><label for="f-name" id="nameLabel">Your church's name</label><input type="text" id="f-name" maxlength="80" placeholder="Grace Baptist Church"></div>
+        <div class="field"><label for="f-sub">Your address</label>
+          <div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap"><input type="text" id="f-sub" maxlength="40" placeholder="gracechurch" inputmode="url" style="width:12rem;border:1px solid var(--border);border-radius:12px;padding:.65rem .8rem"><span style="font-weight:700;color:var(--dim)">.uttermostmission.com</span></div>
+          <p class="hint">It fills itself in from the name — change it if you like. Your site goes live at this address when you buy.</p>
+          <p class="small" id="subStatus" role="status" style="margin:.25rem 0 0;font-weight:700" hidden></p>
+        </div>
+        <p class="small" style="font-weight:700;margin:.5rem 0 .5rem">How would you like to pay for hosting?</p>
+        <div class="grid2" style="gap:.6rem">
+          <button type="button" class="swatch" id="hp-monthly" aria-pressed="true" onclick="setHosting('monthly')" style="text-align:left;border-radius:16px;padding:.9rem 1rem"><span style="font-size:1.05rem">Monthly — $5/month</span><br><span style="font-weight:400;font-size:.85rem">First month $0. Auto-renews at $5 per month, billed monthly through the PayPal subscription you approve at checkout. Cancel any time in PayPal.</span></button>
+          <button type="button" class="swatch" id="hp-yearly" aria-pressed="false" onclick="setHosting('yearly')" style="text-align:left;border-radius:16px;padding:.9rem 1rem"><span style="font-size:1.05rem">Yearly — $50/year</span> <span class="tagchip" style="background:#101d33;color:#fff">Best value</span> <span class="tagchip tag-free">Save 17%</span><br><span style="font-weight:400;font-size:.85rem">Two months free next to monthly. Auto-renews at $50 per year, billed every 12 months through the PayPal subscription you approve at checkout. Cancel any time in PayPal.</span></button>
+        </div>
+        <p class="small muted" style="margin:.75rem 0 0;line-height:1.6">The fee covers hosting and the secure connection. Cancel any time in PayPal. Full terms are in the <button type="button" style="background:none;border:none;color:var(--accent);font-weight:700;text-decoration:underline;padding:0;font-size:.875rem" onclick="openOverlay('termsOverlay')">Terms &amp; Conditions</button>.</p>
       </div>
 
-      <!-- STEP 1 — FEATURES -->
-      <h3 style="margin:1.75rem 0 .25rem;font-size:1.3rem">2 · Features — choose what your website includes</h3>
-      <p class="muted small" style="margin:0 0 1rem;max-width:44rem">Tick what you want. The main features are included; a few extras show their price on the box. The preview below updates as you go, and anything you skip can be added later, after you've bought, in your own admin.</p>
-      <div id="featureList"></div>
-      <p class="small" id="featureCount" role="status" style="font-weight:700;margin-top:.75rem"></p>
-
-      <!-- STEP 3 — PREVIEW: the full website with the features ticked
-           and the short form's answers poured in. It stays on our
-           store — nothing done in it is saved or edited; the bought
-           site is built from the same answers at purchase. -->
-      <h3 style="margin:1.75rem 0 .25rem;font-size:1.3rem">3 · Preview — your website, with your church in it</h3>
-      <p class="muted small" style="margin:0 0 1rem;max-width:44rem">The full website, running, with exactly the features you ticked and the answers you gave — your church's name, pastor, service time, and address are already in it. Walk through it with its menu, like a visitor. The words you didn't give are the starter words, and the colors are the design's own; yours — colors, logo, and every remaining word — go in after you buy, on your own website.</p>
-      <div class="card" style="padding:1rem 1.25rem;margin-bottom:1rem"><p class="small" style="margin:0" id="selectionSummary"></p></div>
-      <div id="buildPreview"></div>
-
-      <!-- STEP 4 — PURCHASE -->
-      <h3 style="margin:1.75rem 0 .25rem;font-size:1.3rem">4 · Purchase — finish &amp; pay</h3>
-      <p class="muted small" style="margin:0 0 1rem;max-width:44rem">Every website from this store lives at its own name under Uttermost Mission — hosted by us, yours to run. Here are its details.</p>
-
-          <div class="field"><label for="f-sub">Pick your name</label>
-            <div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap"><input type="text" id="f-sub" maxlength="40" placeholder="gracechurch" style="width:12rem;border:1px solid var(--border);border-radius:12px;padding:.65rem .8rem"><span style="font-weight:700;color:var(--dim)">.uttermostmission.com</span></div>
-            <p class="hint">Letters and numbers, at least 3 — your address becomes that name under uttermostmission.com.</p>
-            <p class="small" id="subStatus" role="status" style="margin:.25rem 0 0;font-weight:700" hidden></p>
-          </div>
-          <p class="small" style="font-weight:700;margin:.5rem 0 .5rem">How would you like to pay for hosting?</p>
-          <div class="grid2" style="gap:.6rem">
-            <button type="button" class="swatch" id="hp-monthly" aria-pressed="true" onclick="setHosting('monthly')" style="text-align:left;border-radius:16px;padding:.9rem 1rem"><span style="font-size:1.05rem">Monthly — $5/month</span><br><span style="font-weight:400;font-size:.85rem">First month $0. Auto-renews at $5 per month, billed monthly through the PayPal subscription you approve at checkout. Cancel any time in PayPal.</span></button>
-            <button type="button" class="swatch" id="hp-yearly" aria-pressed="false" onclick="setHosting('yearly')" style="text-align:left;border-radius:16px;padding:.9rem 1rem"><span style="font-size:1.05rem">Yearly — $50/year</span> <span class="tagchip" style="background:#101d33;color:#fff">Best value</span> <span class="tagchip tag-free">Save 17%</span><br><span style="font-weight:400;font-size:.85rem">Two months free next to monthly. Auto-renews at $50 per year, billed every 12 months through the PayPal subscription you approve at checkout.</span></button>
-          </div>
-          <p class="small muted" style="margin:.75rem 0 0;line-height:1.6">The fee covers hosting and the secure connection. Cancel any time in PayPal. Full terms are in the <button type="button" style="background:none;border:none;color:var(--accent);font-weight:700;text-decoration:underline;padding:0;font-size:.875rem" onclick="openOverlay('termsOverlay')">Terms &amp; Conditions</button>.</p>
-
-      <!-- FINISH — pay & it's yours -->
+      <!-- BUY — $39 once plus hosting, through PayPal. The buyer
+           creates their website login after purchase, on their own
+           site, with the email from this purchase — no account is
+           made here. -->
       <form class="card" style="margin-top:1.5rem" onsubmit="return false">
-        <h3 style="margin:.2rem 0 1rem;font-size:1.4rem">Finish — pay &amp; it's yours</h3>
+        <h3 style="margin:.2rem 0 1rem;font-size:1.4rem">Buy — $39 once, plus hosting</h3>
         <div class="grid2">
           <div class="field"><label for="f-buyer">Your name</label><input type="text" id="f-buyer" maxlength="60" placeholder="John Miller"></div>
           <div class="field"><label for="f-email">Your email</label><input type="email" id="f-email" maxlength="120" placeholder="pastor@yourchurch.com"><p class="hint">The email your purchase is recorded under. After you buy, you create your website's login with this same email — that's what makes you its administrator.</p></div>
@@ -395,9 +376,9 @@
         <p class="small" id="payHead" style="font-weight:700;margin:1rem 0 .25rem">Pay — three ways, one place</p>
         <p class="small muted" id="payBlurb" style="margin:0 0 .75rem">Pay with <strong>PayPal</strong>, with <strong>Apple Pay</strong> (on an iPhone it can pay straight from your Apple Cash balance), or by <strong>card</strong> — whichever suits you best.</p>
         <div id="paypalButtons"></div>
-        <p class="small muted" id="payHint">Fill in your church's name, your name, and your email above and tick the Terms box — the pay buttons appear right here.</p>
+        <p class="small muted" id="payHint">Fill in the name, your name, and your email above and tick the Terms box — the pay buttons appear right here.</p>
         <p class="small muted" id="payNote" style="margin-top:1rem;text-align:center" hidden>Your purchase completes the moment PayPal confirms your payment above — your license key and your website follow on the next screen.</p>
-        <p class="small muted" style="margin-top:1rem;text-align:center">Includes the admin editor, the pastor's manual, and email support for your first 90 days.</p>
+        <p class="small muted" style="margin-top:1rem;text-align:center">Includes your website live at your own name under uttermostmission.com, the admin editor, the manual, and email support for your first 90 days.</p>
       </form>
     </div>
 
@@ -445,10 +426,10 @@
     <div class="small" style="line-height:1.65">
       <p><strong>1 · Set up your site (about 20 minutes).</strong></p>
       <ol>
-        <li><strong>Answer the short form, then tick your features.</strong> Buying starts with five answers — your church's name, main service, address, pastor, and giving link — then the feature checklist — sermons, ministries, the bus ride form, the soulwinning page, and the rest, in plain words. Preview the whole website with your features and your church in it, then purchase. The site fills itself with exactly what you tick, and it opens with your church already in it — your name, main service, address, pastor, and giving link in place from the start. Colors, logo, and the rest of your words are yours to finish afterwards, on the site itself; anything left out can be added later with one tap.</li>
+        <li><strong>Buying takes three clicks.</strong> Tap “Build my website”, pick who the site is for — Church, School, or Individual (that one tap sets the site's wording and starter pages: pastor, service, ministries, sermons, and giving for a church; principal, schedule, and admissions for a school; about, contact, blog, and media for an individual) — type just the name (your address under Uttermost Mission fills itself in from it; you can change it), choose monthly or yearly hosting, and buy. Nothing else is asked before you pay: no account, no form, no checklist, no colors or photos to pick first.</li>
         <li><strong>Pick your address at purchase.</strong> Every website lives at a hosted name under Uttermost Mission (yourname.uttermostmission.com) for $5/month or $50/year — there is no own-domain option, and the name is checked before you pay, so a taken name is yours to change before anything is recorded.</li>
         <li><strong>Keep your license key.</strong> It's on the purchase-complete screen — nothing is emailed to you, so save it somewhere safe.</li>
-        <li><strong>Create your login and make it yours.</strong> No account is created before purchase — buying asks only for your name, your church's name, your email, and the short form's answers. After you buy, open your website, go to Settings → Administrator at the bottom, and create your login with that same purchase email and a password you choose; creating it makes you the administrator. Your site opens with your church already in it — the answers you gave at purchase — and the rest of the building happens on your own website: tap the words and type your own, and Start Here in Settings walks you through the rest — logo, colors, ministries, a sermon.</li>
+        <li><strong>Create your login, then make it yours.</strong> On your own site, tap Administrator in the footer and create your login with the email from your purchase — that makes you the administrator. Your site opens with your name in it and starter words for your kind of site. The five first edits wait for you in Start Here and on the site itself: your pastor, principal, or your own name; your main service or schedule; your address; your giving link; then features, colors, logo, and photos — every one done by tapping the words or the photo on the site and typing.</li>
         <li><strong>Tap Publish</strong> in Settings → Domain &amp; Publish. That's the whole setup. Everything after this is just editing.</li>
       </ol>
       <p><strong>Day to day.</strong> Sign in, and you're looking at your site exactly as visitors see it — tap any words to change them right there, tap a photo to replace it; changes save themselves. Every section carries ↑ ↓ buttons and a Hide button; the + Add a section panel at the bottom restores anything left out. Sermons, events, ministries, and staff are edited where they sit. Your menu lives in Settings → Menu &amp; Pages — rename, reorder, hide, add.</p>
@@ -858,145 +839,76 @@ function applyScheme(){
   ["sw-slate","sw2-slate","bw-slate"].forEach(id => { const b = document.getElementById(id); if (b) b.setAttribute("aria-pressed", scheme === "slate" ? "true" : "false"); });
   ["sw-forest","sw2-forest","bw-forest"].forEach(id => { const b = document.getElementById(id); if (b) b.setAttribute("aria-pressed", scheme === "forest" ? "true" : "false"); });
 }
-function setScheme(name){ scheme = name; applyScheme(); if (typeof buildReady !== "undefined" && buildReady) renderBuildPreview(); }
+function setScheme(name){ scheme = name; applyScheme(); }
 
 function openOverlay(id){ document.getElementById(id).classList.add("open"); document.body.style.overflow = "hidden"; }
 function closeOverlay(id){ document.getElementById(id).classList.remove("open"); document.body.style.overflow = ""; }
 function openPreview(){ openOverlay("previewOverlay"); }
 
 /* ------------------------- BUILD FLOW -------------------------
-   The Build mirrors the store app: pick the format, choose the
-   features, preview the clean demo, then purchase — all on one page
-   after the format choice. Nothing is built before purchase: no
-   account, no colors, no logo, no church information is asked for
-   here. The preview carries the sample church's words and the
-   design's own colors, and stays on this store; the buyer's login
-   is created after they buy, with the email from their purchase. */
-const FEATURES = [
-  { id:"services", label:"Service times & schedule", blurb:"Your weekly times — services or the school day — across the top of the site and in their own section.", guide:"Your times ride across the top of every page. Tap any time on your site to change it.", price:0, badge:"free", menu:"Services" },
-  { id:"welcome", label:"Welcome & about", blurb:"A warm welcome, the story of your church or school, a photo, and a verse on the home page.", guide:"Tap the words or the photo on your home page to make them yours — your story, in your words.", price:0, badge:"free" },
-  { id:"sermons", label:"Sermons & news", blurb:"The latest sermon with its date and preacher, the pastor's note about the series, and the archive of past messages.", guide:"Add a sermon right on the site: title, date, preacher, and a link to the audio if you have one.", price:0, badge:"free", menu:"Sermons" },
-  { id:"events", label:"Events calendar", blurb:"Dated events — fellowships, conferences, school nights — each with a Register button.", guide:"Add events right on the site — date, time, place. Visitors tap Register to sign up.", price:0, badge:"free", menu:"Events" },
-  { id:"ministries", label:"Ministries & programs", blurb:"Your ministries or school programs, each with the name of the person who leads it.", guide:"Each ministry gets its name, a line about it, and its leader. Add or remove them right on the site.", price:0, badge:"free", menu:"Ministries" },
-  { id:"pastor", label:"Pastor's welcome", blurb:"A personal welcome from your pastor (or principal), with their name and title.", guide:"Your photo and a short welcome in your own words. Tap either one on the site to change it.", price:0, badge:"free", menu:"About" },
-  { id:"staff", label:"Staff & leaders", blurb:"The people serving alongside — youth pastor, teachers, secretaries — with a line about each.", guide:"Add each person with their name, their role, and a line about them — right on the site.", price:0, badge:"free" },
-  { id:"giving", label:"Giving — every way your church gives", blurb:"A Give page that shows exactly the ways your church uses: your own online giving link (any provider — the money never passes through us), text-to-give, Cash App / Venmo / Zelle, in person, and by mail to your own mailing address. Fill in only what you use; each way shows only while it is filled in.", guide:"Open the Give page while editing and use its Giving setup at the bottom: paste your giving link, add any handles or a mailing address — each way appears on the page as you add it.", price:0, badge:"free", menu:"Give" },
-  { id:"faith", label:"What we believe", blurb:"Your statement of faith, in your own words.", guide:"Type or paste your statement of faith — it appears exactly as you write it.", price:0, badge:"free" },
-  { id:"visit", label:"Plan your visit", blurb:"Address, phone, what to expect step by step, and the questions visitors ask.", guide:"Your address, phone, and what a first visit is like, step by step. Edit the words right on the page.", price:0, badge:"free", menu:"Visit" },
-  { id:"location", label:"Map & directions — find us", blurb:"Included free: your address with a map of it on the Plan Your Visit and Contact pages. Tap the map — or the Get directions button — and it opens directions straight to your door. The map is a free embed: no account, no key, no cost, ever.", guide:"The map shows the same address you type once on your site — tap the address in the Find Us section to change it and the map follows. Nothing else to set up.", price:0, badge:"free" },
-  { id:"bus", label:"Bus ride form", blurb:"Visitors can ask for a bus pickup right on the Plan Your Visit section — requests land in your admin for the bus captain.", guide:"Visitors ask for a pickup on the Plan Your Visit page; the requests wait in your admin under Start Here for the bus captain.", price:0, badge:"free" },
-  { id:"soulwinning", label:"Soulwinning & outreach page", blurb:"A page for soulwinning, the bus ministry, jail and nursing-home outreach.", guide:"A page of its own for outreach times and testimonies. Edit the words right on the page.", price:0, badge:"free", menu:"Soulwinning" },
-  { id:"salvation", label:"Plan of salvation page", blurb:"The gospel in full, with the verses — the page your people will share.", guide:"The gospel page your people will share. The verses are already there — adjust the words any way you like.", price:0, badge:"free", menu:"Plan of Salvation" },
-  { id:"missions", label:"Missions page", blurb:"Faith-promise giving and the missionaries your church supports.", guide:"List the missionaries you support and your faith-promise plan, right on the page.", price:0, badge:"free", menu:"Missions" },
-  { id:"school", label:"School page — college, institute, or Christian school", blurb:"One page for your church's school, whichever kind it is: a Bible college, a Bible institute, or a Christian school — they all set up the same way, so they share one page. You pick which kind yours is right on the page.", guide:"On the School page, tap Bible College, Bible Institute, or Christian School to name it yours — then edit the classes, semesters, enrollment, and tours right on the page.", price:0, badge:"free", menu:"School" },
-  { id:"gallery", label:"Photo gallery", blurb:"Your photos on the home page — tap any of them later to swap in your own.", guide:"Three photo spots on your home page. Tap any photo to swap in your own — big photos shrink automatically.", price:0, badge:"free" },
-  { id:"blog", label:"Pastor's blog & devotionals", blurb:"Blog posts and devotionals, written in your admin and shown on the site. Free — a blog is just words on a page, so there's nothing to charge for.", guide:"Write a post in Settings → Blog, Media & Email and it appears here the moment you publish it.", price:0, badge:"free" },
-  { id:"media", label:"Media library", blurb:"Sermon audio and video, photos, and documents on the site. Free — each item is a link to a file that already lives on YouTube, your podcast host, or Google Drive, so no server of ours is needed.", guide:"Add each item's link in Settings → Blog, Media & Email and it appears here for your people.", price:0, badge:"free" },
-  { id:"members", label:"Member signup form", blurb:"Members sign up on the site for announcements, prayer requests, and event reminders. They land on your signup list in the admin, next to your whole-church roster — one Church Email area, two lists.", guide:"The signup form works as soon as this is on. Everyone who joins is on your signup list in Settings → Blog, Media & Email.", price:0, badge:"free" },
-  { id:"contact", label:"Contact & prayer form", blurb:"A form for questions and prayer requests — messages land in your admin, nothing is lost.", guide:"Messages and prayer requests from this form wait in your admin under Start Here — nothing is lost.", price:0, badge:"free", menu:"Contact" },
-  { id:"social", label:"Social media links", blurb:"Facebook, YouTube, Instagram, and X links in the footer of every page.", guide:"While editing, tap the footer and paste your Facebook, YouTube, Instagram, or X links — they show on every page.", price:0, badge:"free" },
-  { id:"subscribers", label:"Email signup form (Premium)", blurb:"The “Stay in the Loop” email signup section, powered by your own free Kit or Brevo account. The $29 premium add-on.", guide:"Paste your free Kit or Brevo form code in Settings → Subscribers and the signup box appears on your site.", price:29, badge:"premium" },
-  { id:"live", label:"Live page — watch the service live", blurb:"Included free: a page of its own where people watch your service live from your website. It's a placeholder for your own stream — paste your YouTube link and the service plays right on the page; paste your Facebook Live link and the page takes people straight to it.", guide:"Paste your YouTube or Facebook live link on the Live page while editing — the player does the rest.", price:0, badge:"free", menu:"Live" },
-  { id:"announce", label:"Announcement playlist", blurb:"Included free: a playlist under your site's header that plays your announcements one after another — photos you upload, videos from YouTube or Facebook, or plain words. You add and remove slides right on the site, and for a photo you choose how many seconds it stays up before the next slide.", guide:"Tap the playlist under your header while editing: add a photo, a video link, or words, set each photo's seconds, and drag the order with the arrows. It plays on every page.", price:0, badge:"free" },
-  { id:"calendar", label:"Calendar page — events & countdown", blurb:"Included free: your events on a calendar page with a live countdown to the next one, and an “Add to calendar” button on each event that hands visitors a file their own Outlook, Google, or Apple calendar opens — that part costs nothing and needs nothing from us. (A paid hookup that syncs your church's own work calendar automatically isn't ready yet, so it isn't sold.)", guide:"Your events appear on the Calendar page with a live countdown, each with its own Add to calendar button for visitors.", price:0, badge:"free" },
-  { id:"bibleplan", label:"Bible reading plan — a year of readings", blurb:"Included free: a year-long Bible reading plan on your Sermons page. You set the day your church's year starts; the site shows each day's reading — a passage a day, Old and New Testament together, Genesis to Revelation in a year — and the whole year is there to print or download.", guide:"Set the plan's start day on the Sermons page while editing. Today's reading shows there every day, with the full year one tap away.", price:0, badge:"free" }
-];
-/* The visitor menu, in the order the app builds it from the ticked
-   features. One School tab — the college, the institute, and the
-   Christian school share the one School page. */
-const MENU_ORDER = ["Home","Services","About","Sermons","Events","Soulwinning","Plan of Salvation","School","Visit","Missions","Ministries","Give","Contact","Live"];
-const MENU_SEC = { "Services":"services", "Sermons":"sermons", "Events":"events", "Ministries":"ministries", "About":"about", "Give":"give", "Visit":"visit", "Contact":"contact" };
+   The Build mirrors the store app's three-click buy flow: pick who
+   the site is for (one tap — Church, School, or Individual; the pick
+   sets the site's wording and starter pages), type just the name
+   (the address under uttermostmission.com fills itself in from it
+   and stays editable), pick how hosting is paid (monthly $5 by
+   default, yearly $50 the other choice), and buy — $39 once plus
+   hosting, through the PayPal checkout below. Nothing else is asked
+   before purchase: no account, no five-question form, no feature
+   checklist, and no preview step. The leader's name, the main
+   service or schedule, the address, the giving link, features,
+   colors, and photos are all edited after purchase, on the buyer's
+   own site, by tapping them; the buyer's login is created there,
+   with the email from their purchase. */
+const TYPE_META = {
+  church:     { label: "Your church's name", lower: "your church's name", placeholder: "Grace Baptist Church" },
+  school:     { label: "Your school's name", lower: "your school's name", placeholder: "Grace Christian Academy" },
+  individual: { label: "Your name",          lower: "your name",          placeholder: "Your full name" }
+};
 
-/* Add-ons that aren't checklist features — EMPTY on purpose since the
-   Dec 3, 2026 add-on test: the five one-time add-ons that used to sit
-   here (Extra Design Pack, Ministry Layout Pack, Event Registration
-   Forms, Members Area, Multi-Campus Pages) were each bought end to
-   end with the owner's test code and checked against their promise,
-   and none of them unlocked anything — every layout is already in
-   every site's Look tab, ministry blocks already carry their
-   layouts, the events Register button is free and keeps no sign-up
-   list, and password pages and per-location campus pages don't
-   exist. Off sale until they're real; the store app refuses them
-   server-side too. */
-const ADDONS = [
-];
-
-const build = { hosting:"monthly", coupon:null, addons:[] };
+const build = { type: "church", hosting: "monthly", coupon: null, subEdited: false };
 /* The Build has no format choice: every website is hosted at the
    buyer's own name under uttermostmission.com — subdomain only. There
    is no own-domain or downloadable-files path, and no account step:
    the buyer's login is created after they buy, with the email from
-   their purchase. `buildReady` turns true once the Build's feature
-   list has rendered (openBuild), so the totals/preview/pay buttons
-   only run while the Build is actually open. */
+   their purchase. `buildReady` turns true once the Build has opened
+   (openBuild), so the totals/pay buttons only run while the Build is
+   actually open. */
 let buildReady = false;
-function updateSelectionSummary(){
-  const sum = document.getElementById("selectionSummary");
-  if (sum) {
-    sum.innerHTML = "<strong>Your selection:</strong> The Ministry Website, $39 once, plus hosting " + (build.hosting === "monthly" ? "$5/month" : "$50/year") + " at " + esc(subNameClean() || "yourname") + ".uttermostmission.com — filled with your church from the answers above. Extra features you ticked are priced in the totals at the last step.";
+/* The address fills itself in from the name — the same slug the
+   store app makes: lowercase, every run of other characters becomes
+   one hyphen, no leading or trailing hyphen, at most 40 characters.
+   It follows the name only until the buyer edits the address itself;
+   from then on the address is theirs and stops following. */
+function slugFromName(name){
+  return String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 40).replace(/-+$/, "");
+}
+function setSiteType(t){
+  build.type = t;
+  ["church", "school", "individual"].forEach(x => {
+    const b = document.getElementById("tp-" + x);
+    if (b) b.setAttribute("aria-pressed", x === t ? "true" : "false");
+  });
+  const m = TYPE_META[t] || TYPE_META.church;
+  const lab = document.getElementById("nameLabel");
+  if (lab) lab.textContent = m.label;
+  const inp = document.getElementById("f-name");
+  if (inp) {
+    inp.placeholder = m.placeholder;
+    // For an individual the site's name and the buyer's name are both
+    // "your name" — the screen reader tells them apart this way.
+    inp.setAttribute("aria-label", t === "individual" ? "Your name for the site" : m.label);
   }
+  if (buildReady) refreshBuild();
 }
 
 function val(id){ const el = document.getElementById(id); return el ? el.value.trim() : ""; }
 function setVal(id, v){ const el = document.getElementById(id); if (el && typeof v === "string") el.value = v; }
 
-/* --------------------- FEATURES & ADD-ONS --------------------- */
-function featureBadge(f){
-  if (f.badge === "free") return `<span class="tagchip tag-free">Free · included</span>`;
-  if (f.badge === "premium") return `<span class="tagchip tag-sub">Premium · +$29</span>`;
-  return `<span class="tagchip tag-sub">Paid extra · $${f.price} one time</span>`;
-}
-function renderFeatures(){
-  document.getElementById("featureList").innerHTML = FEATURES.map(f => `
-    <label class="check"><input type="checkbox" data-feature="${f.id}" ${f.badge === "free" ? "checked" : ""} onchange="featureToggled()">
-      <span style="flex:1"><span class="t">${f.label}</span> ${featureBadge(f)}<span class="feat-on" style="color:var(--green);font-weight:700;font-size:.875rem" hidden> ✓ Included</span><br><span class="d">${f.blurb}</span><span class="guidebox feat-guide" hidden>How you'll use it: ${f.guide}</span></span>
-      <span class="p">${f.price === 0 ? "$0" : "$" + f.price}</span></label>`).join("");
-  featureToggled();
-}
-function featureToggled(){
-  document.querySelectorAll("[data-feature]").forEach(el => {
-    const card = el.closest(".check");
-    const on = el.checked;
-    card.querySelector(".feat-on").hidden = !on;
-    card.querySelector(".feat-guide").hidden = !on;
-    card.style.borderColor = on ? "var(--accent)" : "";
-    card.style.borderWidth = on ? "2px" : "";
-  });
-  const n = chosenFeatures().length;
-  document.getElementById("featureCount").textContent = n + " of " + FEATURES.length + " features included — anything you leave out can be added later from your admin with one tap. Nothing is lost.";
-  refreshBuild();
-}
-function chosenFeatures(){ return FEATURES.filter(f => { const el = document.querySelector(`[data-feature="${f.id}"]`); return el && el.checked; }); }
-function renderAddons(){
-  const list = document.getElementById("addonList");
-  if (!list) return;
-  list.innerHTML = ADDONS.map(a => {
-    const on = build.addons.includes(a.id);
-    return `
-    <label class="check" style="margin-bottom:0"><input type="checkbox" data-addon="${a.id}" ${on ? "checked" : ""} onchange="addonToggled('${a.id}', this.checked)">
-      <span style="flex:1"><span class="t">${a.name}</span> <span class="tagchip tag-once">One-time · $${a.price}</span><br><span class="d">${a.blurb}</span>${on ? `<span class="guidebox">How you'll use it: ${a.guide}</span>` : ""}</span>
-      <span class="p">$${a.price}</span></label>`;
-  }).join("");
-}
-function addonToggled(id, on){
-  build.addons = on ? [...new Set([...build.addons, id])] : build.addons.filter(x => x !== id);
-  renderAddons();
-  refreshBuild();
-}
-function chosenAddons(){
-  const fromFeatures = chosenFeatures().filter(f => f.price > 0).map(f => ({ id: f.id, name: f.label, price: f.price, premium: f.badge === "premium", monthly: false }));
-  const extra = ADDONS.filter(a => build.addons.includes(a.id)).map(a => ({ id: a.id, name: a.name, price: a.price, premium: false, monthly: false }));
-  return [...fromFeatures, ...extra];
-}
-
-/* --------------------------- THE MENU ---------------------------
-   The preview's menu is built from the ticked features alone — the
-   menu itself is arranged later, after purchase, in the buyer's own
-   admin (Settings → Menu & Pages), never before they buy. */
-function currentMenu(){
-  const labels = new Set(chosenFeatures().map(f => f.menu).filter(Boolean));
-  return MENU_ORDER.filter(l => l === "Home" || labels.has(l));
-}
+/* Features are not chosen before purchase anymore: every site
+   opens with the starter sections and pages for its kind (church,
+   school, or individual), and the buyer turns features on and off
+   after purchase, on their own site. The paid add-ons and the
+   integrations stay off sale, exactly as in the store app. */
 
 function couponDiscount(subtotal){
   const c = build.coupon; if (!c) return 0;
@@ -1010,26 +922,21 @@ function findCoupon(code){
   return { coupon: c };
 }
 function buildTotals(){
-  const paid = chosenAddons();
-  const once = paid.reduce((s, a) => s + a.price * 100, 0);
-  // Today's total is the one-time part ONLY. The one recurring charge
-  // this checkout can carry — hosting — bills through the PayPal
-  // subscription the buyer approves on the purchase-complete screen
-  // (first month $0, the charge from month two). If the buyer never
-  // approves it, nothing is billed for it.
-  const subtotal = 3900 + once;
+  // Today's total is the one-time part ONLY: $39 for the website.
+  // Hosting — the one recurring charge this checkout can carry —
+  // bills through the PayPal subscription the buyer approves on the
+  // purchase-complete screen (first month $0, the charge from month
+  // two). If the buyer never approves it, nothing is billed for it.
+  const subtotal = 3900;
   const discount = couponDiscount(subtotal);
   const hostingMonthly = build.hosting === "monthly" ? 500 : 0;
-  return { paid, subtotal, discount, total: subtotal - discount, monthly: hostingMonthly, hostingMonthly };
+  return { subtotal, discount, total: subtotal - discount, monthly: hostingMonthly, hostingMonthly };
 }
 function renderTotals(){
   const t = buildTotals();
-  const rows = [`<div class="row"><span>The Ministry Website design (basic) — one time, yours for good</span><strong>$39.00</strong></div>`];
-  if (build.hosting === "monthly") rows.push(`<div class="row"><span>Hosted subdomain ${esc(subNameClean() || "yourname")}.uttermostmission.com — hosting, billed by subscription ($5/mo, first month $0)</span><strong>$0.00 today</strong></div>`);
-  if (build.hosting === "yearly") rows.push(`<div class="row"><span>Hosted subdomain ${esc(subNameClean() || "yourname")}.uttermostmission.com — hosting, billed by subscription ($50/yr)</span><strong>$0.00 today</strong></div>`);
-  t.paid.forEach(a => rows.push(a.premium
-    ? `<div class="row"><span>Premium subscriber option</span><strong>$29.00</strong></div>`
-    : `<div class="row"><span>${a.name} (one-time)</span><strong>$${a.price}.00</strong></div>`));
+  const rows = [`<div class="row"><span>The Ministry Website — one time, yours for good</span><strong>$39.00</strong></div>`];
+  if (build.hosting === "monthly") rows.push(`<div class="row"><span>Hosted address ${esc(subNameClean() || "yourname")}.uttermostmission.com — hosting, billed by subscription ($5/mo, first month $0)</span><strong>$0.00 today</strong></div>`);
+  if (build.hosting === "yearly") rows.push(`<div class="row"><span>Hosted address ${esc(subNameClean() || "yourname")}.uttermostmission.com — hosting, billed by subscription ($50/yr)</span><strong>$0.00 today</strong></div>`);
   if (t.discount > 0 && build.coupon) rows.push(`<div class="row" style="color:var(--green);font-weight:700"><span>Coupon ${esc(build.coupon.code)}</span><strong>−${money(t.discount)}</strong></div>`);
   rows.push(`<div class="row grand"><span>Total today</span><strong>${money(t.total)}</strong></div>`);
   if (t.monthly > 0) rows.push(`<div class="row" style="color:var(--accent);font-weight:600"><span>Then ${money(t.monthly)}/month from month two — billed only through the PayPal subscription you approve next. First month $0; cancel any time in PayPal.</span></div>`);
@@ -1038,52 +945,9 @@ function renderTotals(){
 }
 function subNameClean(){ return val("f-sub").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\.uttermostmission\.com$/, ""); }
 function subNameValid(){ const s = subNameClean(); return s.length >= 3 && /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(s); }
-function buildSiteData(){
-  // The preview: the sample church's words and the design's own
-  // colors, with exactly the features the buyer ticked — and the
-  // short form's answers poured over the sample, so the buyer sees
-  // their own church in it. What they typed is theirs in the preview;
-  // what they left blank stays the starter words, exactly as their
-  // bought site will open. The bought site is built from these same
-  // answers at purchase (in the store app, by the purchase itself).
-  const d = JSON.parse(JSON.stringify(DEMO));
-  const church = val("f-church"), pastor = val("f-pastor"), addr = val("f-addr"), city = val("f-city"), zip = val("f-statezip"), give = val("f-give");
-  if (church) d.churchName = church;
-  if (pastor) d.pastorName = pastor;
-  if (addr) d.address = addr;
-  if (city) d.city = city;
-  if (zip) d.stateZip = zip;
-  if (give) d.givingUrl = give;
-  const svc = val("f-svcname"), svt = val("f-svctime");
-  if (svc) {
-    const idx = d.services.findIndex(x => x.name.toLowerCase() === svc.toLowerCase());
-    if (idx >= 0) { if (svt) d.services[idx].time = svt; }
-    else d.services = [{ name: svc, time: svt || "10:45 AM" }, ...d.services.slice(1)];
-  }
-  let j = JSON.stringify(d);
-  if (church && church !== DEMO.churchName) j = j.split("Grace Baptist Church").join(church).split("Grace Baptist").join(church);
-  if (pastor && pastor !== DEMO.pastorName) {
-    const surname = pastor.split(/\s+/).pop() || "";
-    const short = /^pastor/i.test(pastor) ? "Pastor " + surname : pastor;
-    j = j.split("Pastor John Miller").join(pastor).split("Pastor Miller").join(short);
-  }
-  if (addr) {
-    const full = [addr, city, zip].filter(Boolean).join(", ");
-    j = j.split("123 Main Street, Springfield, MO 65801").join(full).split("123 Main Street").join(addr);
-  }
-  return { d: JSON.parse(j), menu: currentMenu() };
-}
-function renderBuildPreview(){
-  const { d, menu } = buildSiteData();
-  document.getElementById("buildPreview").innerHTML = siteHtml(d, menu);
-  applyScheme();
-  paintRegistered();
-}
 function refreshBuild(){
   if (!buildReady) return;
-  updateSelectionSummary();
   renderTotals();
-  renderBuildPreview();
   maybeRenderBuildButtons();
 }
 
@@ -1106,7 +970,7 @@ function downloadLicenseFile(key){
   const lines = [
     "Uttermost Mission — The Ministry Website", "",
     "License key: " + key,
-    "Church: " + (val("f-church") || ""),
+    (build.type === "school" ? "School" : build.type === "individual" ? "Name" : "Church") + ": " + (val("f-name") || ""),
     "Buyer: " + (val("f-buyer") || ""),
     "Purchase email: " + (val("f-email") || ""),
     "Design: The Ministry Website",
@@ -1120,11 +984,7 @@ function downloadLicenseFile(key){
 }
 function openBuild(){
   openOverlay("buildOverlay");
-  if (!buildReady) {
-    buildReady = true;
-    renderFeatures();
-    renderAddons();
-  }
+  buildReady = true;
   refreshBuild();
 }
 function setHosting(h){
@@ -1144,12 +1004,13 @@ function subStatusUpdate(){
     el.textContent = "✓ Your address will be " + subNameClean() + ".uttermostmission.com. The name is checked before you buy — if it's already taken, the checkout says so and you pick another — and when you buy, the store creates the address and puts your site live on it automatically. (The live name check runs in the store itself; this page checks the name's format, and the store confirms it's free before your purchase is recorded.)";
   } else {
     el.style.color = "var(--accent)";
-    el.textContent = "That name needs at least 3 letters or numbers (dashes are fine in the middle).";
+    el.textContent = "That name needs at least 3 letters or numbers — lowercase letters, digits, and hyphens only (dashes are fine in the middle).";
   }
 }
 document.addEventListener("input", e => {
   if (!e.target) return;
-  if (e.target.id === "f-sub") subStatusUpdate();
+  if (e.target.id === "f-name" && !build.subEdited) { setVal("f-sub", slugFromName(e.target.value)); subStatusUpdate(); }
+  if (e.target.id === "f-sub") { build.subEdited = true; subStatusUpdate(); }
   if (buildReady) refreshBuild();
 });
 document.addEventListener("change", e => { if (buildReady) maybeRenderBuildButtons(); });
@@ -1244,10 +1105,11 @@ function renderSubApproval(hostId, planId, customId, doneText){
 /* ------------------- BUILD CHECKOUT BUTTONS ------------------- */
 function buildDetailsReady(){
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("f-email"));
-  return Boolean(val("f-church") && val("f-buyer") && emailOk && subNameValid() && document.getElementById("f-terms").checked);
+  return Boolean(val("f-name") && val("f-buyer") && emailOk && subNameValid() && document.getElementById("f-terms").checked);
 }
 function validateDetails(){
-  if (!val("f-church") || !val("f-buyer") || !val("f-email")) return "Fill in your church's name, your name, and your email.";
+  const nameLabel = (TYPE_META[build.type] || TYPE_META.church).lower;
+  if (!val("f-name") || !val("f-buyer") || !val("f-email")) return "Fill in " + nameLabel + ", your name, and your email.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("f-email"))) return "That email doesn't look right — check it and try again.";
   if (!subNameValid()) return "Pick a name for your address — at least 3 letters or numbers, like gracechurch — so it reads yourname.uttermostmission.com.";
   if (!document.getElementById("f-terms").checked) return "Please tick the box agreeing to the Terms & Conditions — they say plainly what you're buying, what stays yours, and how the hosting plan works.";
@@ -1325,7 +1187,7 @@ function onBuildPaid(){
   const email = val("f-email");
   const addr = subNameClean() + ".uttermostmission.com";
 
-  const addrHtml = `<p style="margin:.5rem 0">You picked <strong>${esc(addr)}</strong> as your site's address. The store creates that address automatically with your purchase and puts your website live on it — give it a few minutes, then visit the address itself to see your site there. Your admin's Domain &amp; Publish page shows its real status, checked against the address itself, and never calls it live before it really serves. If the address isn't answering within a few hours, write to uttermostmission@muse.ai and we'll sort it out. Your website itself is ready right now — it's the site on this page, with your church already in it: the name, pastor, main service, address, and giving link from your answers, ready for you to build in your admin.</p>`;
+  const addrHtml = `<p style="margin:.5rem 0">You picked <strong>${esc(addr)}</strong> as your site's address. The store creates that address and puts your site live on it — give it a few minutes, then visit the address itself to see your site there. Your admin's Domain &amp; Publish page shows its real status, checked against the address itself, and never calls it live before it really serves. You run your site from its own <strong>Administrator</strong> button in the footer: you never have to come back to this store to build or edit it. If the address isn't answering within a few hours, write to uttermostmission@muse.ai and we'll sort it out.</p>`;
 
   const receiptLine = t.total > 0
     ? "no delivery email, and your only receipt is the one PayPal itself sends for your payment"
@@ -1348,7 +1210,7 @@ function onBuildPaid(){
     ${addrHtml}
     <p style="margin:.5rem 0"><button type="button" class="dlbtn" style="color:var(--ink)" onclick="downloadLicenseFile('${key}')">Download my license key</button></p>
     ${subHtml}
-    <p class="small muted" style="margin:.75rem 0 0"><strong>Your next step:</strong> nothing is emailed to you — ${receiptLine}. Everything you need is on this screen: your license key is above — keep it. Your website is created — now <strong>make your login</strong>: open your site at <strong>${esc(addr)}</strong>, go to <strong>Settings → Administrator</strong> at the bottom, and create your login with <strong>${esc(email)}</strong> — the email from this purchase — and a password you choose. Creating it makes you the administrator. Then start building: your colors, logo, ministries, and every word go in there, on your own website.</p>`;
+    <p class="small muted" style="margin:.75rem 0 0"><strong>Your next step:</strong> nothing is emailed to you — ${receiptLine}. Everything you need is on this screen: your license key is above — keep it. Your website is created — now <strong>make your login</strong>: open your website at <strong>${esc(addr)}</strong>, tap <strong>Administrator</strong> in the footer at the bottom, and create your login with <strong>${esc(email)}</strong> — the email from this purchase — and a password you choose. Creating it makes you the administrator. Your name is already in it. Then make the rest yours, right on your own website: your pastor, principal, or your own name, the main service or schedule, your address, your giving link, colors, logo, photos, and every word — tap them on the site and type.</p>`;
   document.getElementById("buildMain").hidden = true;
   document.getElementById("buildSuccess").hidden = false;
   document.getElementById("buildOverlay").scrollTo(0, 0);
